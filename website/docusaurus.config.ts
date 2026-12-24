@@ -98,7 +98,7 @@ const config: Config = {
           ],
         },
         {
-          title: 'HyperSDK Platform',
+          title: 'Transiva Platform',
           items: [
             {label: '30-day PoC', href: 'https://zyvor.dev/poc?utm_source=github-pages&utm_medium=transiva'},
             {label: 'Book a demo', href: 'https://zyvor.dev/contact?intent=demo&utm_source=github-pages&utm_medium=transiva'},
