@@ -30,4 +30,4 @@ Every page in this repository's `docs/` folder. Back to the [README](../README.m
 ## Published site pages
 
 The `docs/` folder is also published as a static site: `index.html`, `getting-started.html`,
-`installation-guide.html`, `zyvor-enterprise.html` and `helm-charts/`.
+`installation-guide.html` and `zyvor-enterprise.html`.
