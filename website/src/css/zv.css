@@ -690,3 +690,14 @@
     transition: none;
   }
 }
+
+/* Edition comparison */
+.zv-compare { overflow-x: auto; margin: 2.5rem auto 1.5rem; max-width: 960px; }
+.zv-compare table { display: table; width: 100%; border-collapse: collapse; text-align: left; margin: 0; }
+.zv-compare tr { background: transparent; border: 0; }
+.zv-compare th, .zv-compare td { border: 0; border-bottom: 1px solid rgba(134, 134, 139, 0.28); padding: 1rem 0.9rem; vertical-align: top; }
+.zv-compare thead th { font-size: 1.05rem; }
+.zv-compare thead th:last-child { color: var(--zv-blue); }
+.zv-compare tbody th { font-weight: 600; width: 26%; }
+.zv-compare td { color: var(--zv-grey); }
+.zv-compare td:last-child { color: var(--zv-ink); font-weight: 500; }

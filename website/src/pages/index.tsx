@@ -12,6 +12,7 @@ import {
   Grad,
   Headline,
   List,
+  StatBar,
   Steps,
   SubNav,
   Terminal,
@@ -21,8 +22,8 @@ const SUB_LINKS = [
   {to: '#why', label: 'Why'},
   {to: '#capabilities', label: 'Capabilities'},
   {to: '#flow', label: 'How it flows'},
-  {to: '#open', label: 'Open'},
-  {to: '#estate', label: 'Estate'},
+  {to: '#enterprise', label: 'Enterprise'},
+  {to: '#open', label: 'Licence'},
 ];
 
 function Hero() {
@@ -41,7 +42,7 @@ function Hero() {
         lede="A Go control plane that discovers, inventories and orchestrates workload exports from VMware vSphere and Nutanix AHV, hands the artifacts to h2kvm for conversion, and runs fleet jobs over REST. Zyvor Production Licence v2.0."
       />
       <Actions>
-        <Btn to="https://github.com/zyvorai/transiva#60-second-quick-start">Get started</Btn>
+        <Btn to="https://github.com/zyvorai/zyvor-transiva#60-second-quick-start">Get started</Btn>
         <Btn to="#capabilities" variant="ghost">
           See what it does
         </Btn>
@@ -112,10 +113,10 @@ function Capabilities() {
       />
       <Bento
         tiles={[
-          {title: 'vSphere and Nutanix AHV', body: 'Discover, inventory and export from both through the same CLI, jobs and output layout.', to: 'https://github.com/zyvorai/transiva', variant: 'dark', more: 'Source on GitHub ›'},
-          {title: 'CLI, REST and dashboard', body: 'hyperexport for interactive runs, a daemon with a REST API for fleet jobs, and a web dashboard.', to: 'https://github.com/zyvorai/transiva#60-second-quick-start', variant: 'blue', more: 'Quick start ›'},
+          {title: 'vSphere and Nutanix AHV', body: 'Discover, inventory and export from both through the same CLI, jobs and output layout.', to: 'https://github.com/zyvorai/zyvor-transiva', variant: 'dark', more: 'Source on GitHub ›'},
+          {title: 'CLI, REST and dashboard', body: 'hyperexport for interactive runs, a daemon with a REST API for fleet jobs, and a web dashboard.', to: 'https://github.com/zyvorai/zyvor-transiva#60-second-quick-start', variant: 'blue', more: 'Quick start ›'},
           {title: 'Offline artifacts', body: 'A qcow2 plus artifact-manifest.json. The source VM is never modified.', to: '/docs/nutanix', more: 'Nutanix guide ›'},
-          {title: 'Hand-off to h2kvm', body: 'h2kvm repairs the guest offline, converts it and lands it on KVM, KubeVirt, Kairon or Machina.', to: 'https://github.com/zyvorai/h2kvm', more: 'About h2kvm ›'},
+          {title: 'Hand-off to h2kvm', body: 'h2kvm repairs the guest offline, converts it and lands it on KVM, KubeVirt, Kairon or Machina.', to: 'https://github.com/zyvorai/zyvor-h2kvm', more: 'About h2kvm ›'},
         ]}
       />
     </Band>
@@ -145,6 +146,80 @@ function Flow() {
   );
 }
 
+function Enterprise() {
+  const rows: [string, string, string][] = [
+    ['Sources', 'vSphere, Nutanix AHV', 'Adds Hyper-V, AWS, Azure, GCP, Proxmox and OpenStack'],
+    ['Conversion and guest repair', 'Hand-off to h2kvm', 'Built into the job: boot files and drivers fixed'],
+    ['Boot check', '—', 'Optional per job for Linux guests'],
+    ['Where it lands', 'Exported artifacts', 'libvirt, KubeVirt or OpenStack'],
+    ['Sign-in', 'Local accounts and API keys', 'Adds LDAP, OIDC and SAML'],
+    ['AI agents', '—', 'Read-only MCP server'],
+    ['Dashboard', 'Export and jobs', 'Redesigned, light and dark: migrate, infrastructure, observe'],
+    ['Support', 'GitHub Issues', 'Subscription with response targets, up to 24x7 critical intake'],
+  ];
+  return (
+    <>
+      <Band tone="black" glow center id="enterprise">
+        <Headline
+          eyebrow="Transiva Platform · Enterprise"
+          title={
+            <>
+              All of it.
+              <br />
+              <Grad>One job.</Grad>
+            </>
+          }
+          lede="This repository proves the export. The enterprise version runs the whole move: more sources, the guest repaired and converted in the same job, and your company sign-in."
+        />
+        <StatBar
+          stats={[
+            {value: 8, label: 'source platforms', note: 'This repository has 2.'},
+            {value: 1, label: 'job, end to end', note: 'Export, repair, convert, deploy.'},
+            {value: 3, label: 'sign-in standards', note: 'LDAP, OIDC and SAML.'},
+          ]}
+        />
+      </Band>
+      <Band tone="light" center>
+        <Headline
+          eyebrow="Compare"
+          title={
+            <>
+              What is <Grad>different.</Grad>
+            </>
+          }
+        />
+        <div className="zv-compare">
+          <table>
+            <thead>
+              <tr>
+                <th aria-label="Feature" />
+                <th scope="col">This repository</th>
+                <th scope="col">Enterprise</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([name, open, ent]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  <td>{open}</td>
+                  <td>{ent}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="zv-note">Both editions use the Zyvor Production Licence v2.0: production use needs a paid order.</p>
+        <Actions>
+          <Btn to="https://zyvor.dev/contact?intent=demo&utm_source=github-pages&utm_medium=transiva">Book a Platform demo</Btn>
+          <Btn to="https://zyvor.dev/pricing" variant="ghost">
+            See pricing
+          </Btn>
+        </Actions>
+      </Band>
+    </>
+  );
+}
+
 function Open() {
   return (
     <Band tone="soft" id="open" center>
@@ -159,7 +234,7 @@ function Open() {
       />
       <Actions>
         <Btn to="https://zyvor.dev/pricing">See pricing</Btn>
-        <Btn to="https://github.com/zyvorai/transiva" variant="ghost">
+        <Btn to="https://github.com/zyvorai/zyvor-transiva" variant="ghost">
           View on GitHub
         </Btn>
       </Actions>
@@ -172,24 +247,14 @@ export default function Home(): ReactNode {
     <Layout
       title="Transiva — Enterprise Workload Mobility & Migration Control Plane"
       description="Go control plane that discovers, inventories, and orchestrates workload exports from VMware vSphere and Nutanix AHV. Zyvor Production Licence v2.0.">
-      <SubNav title="Transiva" links={SUB_LINKS} cta={{to: 'https://github.com/zyvorai/transiva#60-second-quick-start', label: 'Get started'}} />
+      <SubNav title="Transiva" links={SUB_LINKS} cta={{to: 'https://github.com/zyvorai/zyvor-transiva#60-second-quick-start', label: 'Get started'}} />
       <main>
         <Hero />
         <Why />
         <Capabilities />
         <Flow />
+        <Enterprise />
         <Open />
-        <Band tone="light" id="estate" center>
-          <Headline
-            eyebrow="Moving an estate, not a lab?"
-            title={
-              <>
-                This repo proves export. <Grad>Platform moves the estate.</Grad>
-              </>
-            }
-            lede="If you're moving 50 to 10,000+ VMs, HyperSDK Platform adds CBT incremental sync, wave planning, SSO/RBAC and a direct line to Zyvor on cutover night: 10 to 11 source providers instead of 2, and KubeVirt as a deploy target."
-          />
-        </Band>
         <CtaBand title="Start with one VM." lede="Prove the export in your own lab, then plan the wave.">
           <Btn to="https://zyvor.dev/poc?utm_source=github-pages&utm_medium=transiva">Start a 30-day PoC</Btn>
           <Btn to="https://zyvor.dev/contact?intent=demo&utm_source=github-pages&utm_medium=transiva" variant="ghost">

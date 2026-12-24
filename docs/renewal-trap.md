@@ -33,7 +33,7 @@ Every hypervisor renewal buries your VMs deeper in someone else’s proprietary 
 
 **Export with Transiva → convert with [h2kvm](https://github.com/zyvorai/h2kvm) → assure with [GuestKit](https://github.com/zyvorai/guestkit) → operate on [Zeus OS](https://zyvor.dev/zeus-os?utm_source=github&utm_medium=transiva&utm_campaign=readme_suite).**
 
-> **Maturity (honest):** this repository covers **two sources** and **full exports** (no CBT, no multi-provider dashboard). Ten-plus providers, waves, SSO, and cutover-night support are **Transiva Platform**.
+> **Maturity (honest):** this repository covers **two sources** and **full exports** (no CBT, no multi-provider dashboard). More sources, built-in conversion, company sign-in and supported releases are [**Transiva Platform**](https://github.com/zyvorai/zyvor-transiva#enterprise).
 
 ## Why teams start here
 

@@ -19,7 +19,7 @@
 
 **2 source hypervisors** · **1 workflow for both** · **0 guest agents** · **Resumable export jobs** · **CLI + REST**
 
-[**Platform docs**](https://zyvor.dev/docs/transiva-platform?utm_source=github&utm_medium=transiva&utm_campaign=readme_hero) · [**Nutanix guide**](docs/nutanix.md) · [**OpenAPI**](openapi.yaml) · [**Paid license**](#what-the-paid-license-includes)
+[**Platform docs**](https://zyvor.dev/docs/transiva-platform?utm_source=github&utm_medium=transiva&utm_campaign=readme_hero) · [**Nutanix guide**](docs/nutanix.md) · [**OpenAPI**](openapi.yaml) · [**Enterprise: what is different**](#enterprise)
 
 </div>
 
@@ -138,17 +138,32 @@ Artifacts flow into h2kvm and GuestKit, then KVM, KubeVirt and Zeus OS.<br>
 
 ---
 
-## What the paid license includes
+<a id="enterprise"></a>
 
-**Transiva runs the hypervisor-exit program.** A commercial license is required for production use.
+## Transiva Enterprise: what is different
 
-| | **[Transiva Platform](https://zyvor.dev/transiva?utm_source=github&utm_medium=transiva&utm_campaign=readme_edition)** |
-|---|---|
-| **Who it is for** | Platform / SRE leads · **50–10,000+ VMs** |
-| **Sources** | **10–11 providers** — vSphere, Nutanix AHV, Hyper-V, AWS, Azure, GCP, OCI, OpenStack, Proxmox, KubeVirt, … |
-| **Incremental** | **CBT** + smart fallback — windows that fit change freeze |
-| **Security** | Vault · **SSO/OIDC/SAML** · RBAC · audit · air-gap packs |
-| **Support** | **SLA** · workshops · hypervisor-exit PS |
+This repository proves the export. **[Transiva Platform](https://zyvor.dev/transiva?utm_source=github&utm_medium=transiva&utm_campaign=readme_edition)**, the enterprise version, runs the whole move: more sources, the guest repaired and converted in the same job, and your company sign-in.
+
+<table>
+<tr>
+<td align="center" width="33%"><h2>8</h2>source platforms<br><sub>this repository: 2</sub></td>
+<td align="center" width="33%"><h2>1 job</h2>export, repair, convert, deploy<br><sub>this repository: export, then hand off</sub></td>
+<td align="center" width="33%"><h2>SSO</h2>LDAP, OIDC and SAML<br><sub>for the dashboard and API</sub></td>
+</tr>
+</table>
+
+| | **This repository** | **Transiva Platform (Enterprise)** |
+|---|---|---|
+| **Sources** | vSphere, Nutanix AHV | vSphere, Nutanix AHV, **Hyper-V, AWS, Azure, GCP, Proxmox, OpenStack** |
+| **Conversion and guest repair** | Hand-off to [h2kvm](https://github.com/zyvorai/zyvor-h2kvm) | **Built into the job**: boot files and drivers fixed, qcow2 or raw out |
+| **Boot check** | — | **Optional per job** for Linux guests: the job fails if the converted disk does not boot |
+| **Where it lands** | Exported artifacts | **libvirt, KubeVirt or OpenStack** |
+| **Sign-in** | Local accounts and API keys | Adds **LDAP, OIDC and SAML** |
+| **AI agents** | — | **Read-only MCP server** |
+| **Dashboard** | Export and jobs | **Redesigned**, light and dark: migrate, infrastructure, observe |
+| **Support** | GitHub Issues | **Enterprise subscription** with response targets, up to 24x7 critical intake |
+
+Both editions use the Zyvor Production Licence v2.0: production use needs a paid order. Plans: [docs/SUBSCRIPTION-MODEL.md](docs/SUBSCRIPTION-MODEL.md).
 
 **Bring us your worst estate.** [30-day PoC](https://zyvor.dev/poc?utm_source=github&utm_medium=transiva&utm_campaign=readme_footer) · [Platform demo](https://zyvor.dev/contact?intent=demo&utm_source=github&utm_medium=transiva&utm_campaign=readme_footer) · [Pricing](https://zyvor.dev/pricing?utm_source=github&utm_medium=transiva&utm_campaign=readme_footer)
 
@@ -190,7 +205,7 @@ Transiva is source-available, maintained by **Susant Sahani** at [Zyvor AI Labs]
 
 ## Maturity
 
-> **Maturity (honest):** this repository covers **two sources** and **full exports** (no CBT, no multi-provider dashboard). Ten-plus providers, waves, SSO, and cutover-night support are **Transiva Platform**.
+> **Maturity (honest):** this repository covers **two sources** and **full exports** (no CBT, no multi-provider dashboard). More sources, built-in conversion, company sign-in and supported releases are [**Transiva Platform**](#enterprise).
 
 Legacy `hyper*` binaries remain compatibility aliases for at least one major release.
 

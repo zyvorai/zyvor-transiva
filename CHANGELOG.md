@@ -5,6 +5,13 @@ All notable changes to Transiva are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-24
+
+### Changed
+- README and project site now set out what the enterprise version adds, and no
+  longer list features it was described as having that are not part of it.
+- Updated Zyvor logo files.
+
 ### Added (round 3: pre-flight and bundle hygiene, see docs/RESEARCH.md)
 
 - `-assess-manifest` / `POST /artifacts/assess`: metadata-only readiness
