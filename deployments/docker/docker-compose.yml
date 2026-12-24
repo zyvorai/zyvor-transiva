@@ -11,7 +11,7 @@ services:
   # ============================================================================
   hypervisord:
     # Option 1: Use pre-built image from GitHub Container Registry (uncomment to use)
-    # image: ghcr.io/ssahani/transiva-hypervisord:${VERSION:-latest}
+    # image: ghcr.io/zyvorai/transiva-hypervisord:${VERSION:-latest}
 
     # Option 2: Build locally (default)
     build:

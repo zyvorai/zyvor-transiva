@@ -4,8 +4,8 @@
 set -euo pipefail
 
 # ==============================================================================
-# HyperSDK Kubernetes Deployment Script
-# Deploys HyperSDK to Kubernetes using Kustomize
+# Transiva Kubernetes Deployment Script
+# Deploys Transiva to Kubernetes using Kustomize
 # ==============================================================================
 
 # Colors for output
@@ -49,7 +49,7 @@ usage() {
     cat << EOF
 Usage: $0 [ENVIRONMENT] [OPTIONS]
 
-Deploy HyperSDK to Kubernetes using Kustomize
+Deploy Transiva to Kubernetes using Kustomize
 
 ENVIRONMENTS:
     development    Deploy to development environment (default)
@@ -175,7 +175,7 @@ deploy_app() {
         exit 1
     fi
 
-    log_step "Deploying HyperSDK to ${ENVIRONMENT} environment..."
+    log_step "Deploying Transiva to ${ENVIRONMENT} environment..."
 
     local kubectl_args=()
 

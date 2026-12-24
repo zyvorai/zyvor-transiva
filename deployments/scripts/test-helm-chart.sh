@@ -2,7 +2,7 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-# HyperSDK Helm Chart Testing Script
+# Transiva Helm Chart Testing Script
 # Tests the Helm chart for syntax, rendering, and deployment validation
 
 set -e
@@ -29,7 +29,7 @@ usage() {
     cat <<EOF
 Usage: $0 [options]
 
-Test the HyperSDK Helm chart for correctness and deployability.
+Test the Transiva Helm chart for correctness and deployability.
 
 Options:
     -h, --help              Show this help message
@@ -300,7 +300,7 @@ main() {
 
     echo ""
     echo "========================================"
-    echo "  HyperSDK Helm Chart Test Suite"
+    echo "  Transiva Helm Chart Test Suite"
     echo "========================================"
     echo ""
 

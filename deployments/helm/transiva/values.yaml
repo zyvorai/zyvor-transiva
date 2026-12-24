@@ -6,9 +6,9 @@
 replicaCount: 1
 
 image:
-  repository: ghcr.io/ssahani/transiva-hypervisord
+  repository: ghcr.io/zyvorai/transiva-hypervisord
   pullPolicy: IfNotPresent
-  tag: "latest"
+  tag: ""  # defaults to the chart appVersion
 
 imagePullSecrets: []
 nameOverride: ""
@@ -102,7 +102,7 @@ openshift:
   scc:
     enabled: false
     annotations: {}
-      # kubernetes.io/description: "Custom SCC for HyperSDK"
+      # kubernetes.io/description: "Custom SCC for Transiva"
 
 resources:
   requests:
@@ -262,13 +262,13 @@ monitoring:
     enabled: false
     labels: {}
     rules: []
-    # - alert: HyperSDKDown
+    # - alert: TransivaDown
     #   expr: up{job="transiva"} == 0
     #   for: 5m
     #   labels:
     #     severity: critical
     #   annotations:
-    #     summary: "HyperSDK is down"
+    #     summary: "Transiva is down"
 
 # Network Policy
 networkPolicy:
@@ -313,6 +313,7 @@ initContainers:
         mountPath: /exports
     securityContext:
       runAsUser: 0
+      runAsNonRoot: false
 
 # Extra environment variables
 extraEnv: []

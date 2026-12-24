@@ -3,9 +3,9 @@
 # shellcheck shell=bash
 # Assemble HyperSDK user tarball (shared by remote pack and GitHub release).
 #
-# Usage: package_hypersdk_client_bundle STAGE BUILD_DIR VERSION
+# Usage: package_transiva_client_bundle STAGE BUILD_DIR VERSION
 
-package_hypersdk_client_bundle() {
+package_transiva_client_bundle() {
     local stage="$1" build_dir="$2" version="$3"
     local lib="${build_dir}/scripts/lib"
 
@@ -13,7 +13,7 @@ package_hypersdk_client_bundle() {
     mkdir -p "${stage}/bin" "${stage}/dashboard"
 
     if [[ ! -d "${build_dir}/build" ]] || [[ -z "$(ls -A "${build_dir}/build" 2>/dev/null)" ]]; then
-        echo "package_hypersdk_client_bundle: build/ empty — run make build first" >&2
+        echo "package_transiva_client_bundle: build/ empty — run make build first" >&2
         return 1
     fi
 
@@ -33,7 +33,7 @@ ENV_EOF
 
     for f in package-install.sh package-client-install.sh package-client-test.sh; do
         if [[ ! -f "${lib}/${f}" ]]; then
-            echo "package_hypersdk_client_bundle: missing ${lib}/${f}" >&2
+            echo "package_transiva_client_bundle: missing ${lib}/${f}" >&2
             return 1
         fi
     done
@@ -119,7 +119,7 @@ README_EOF
         install-client-deps.sh test-package.sh bin/hypervisord config.example.yaml \
         LEGAL-INDEX.txt ZYVOR-COMPANY-TERMS.md LICENSE; do
         if [[ ! -e "${stage}/${req}" ]]; then
-            echo "package_hypersdk_client_bundle: bundle missing ${req}" >&2
+            echo "package_transiva_client_bundle: bundle missing ${req}" >&2
             return 1
         fi
     done
@@ -133,7 +133,7 @@ README_EOF
     echo "User bundle OK"
 }
 
-package_hypersdk_client_tarball() {
+package_transiva_client_tarball() {
     local out_dir="$1" artifact="$2" stage="$3"
     mkdir -p "${out_dir}"
     (

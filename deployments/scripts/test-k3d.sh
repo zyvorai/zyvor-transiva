@@ -2,9 +2,9 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 # =============================================================================
-# HyperSDK k3d Test Script
+# Transiva k3d Test Script
 # =============================================================================
-# Validates HyperSDK deployment on k3d cluster
+# Validates Transiva deployment on k3d cluster
 #
 # Usage:
 #   ./test-k3d.sh [OPTIONS]
@@ -293,7 +293,7 @@ test_rbac_configured() {
 # =============================================================================
 
 echo ""
-log_info "HyperSDK k3d Test Suite"
+log_info "Transiva k3d Test Suite"
 echo ""
 echo "Cluster: $CLUSTER_NAME"
 echo "Date: $(date)"
@@ -361,7 +361,7 @@ fi
 # Save results to file if requested
 if [ -n "$OUTPUT_FILE" ]; then
     cat > "$OUTPUT_FILE" <<EOF
-# HyperSDK k3d Test Results
+# Transiva k3d Test Results
 
 **Date**: $(date)
 **Cluster**: $CLUSTER_NAME

@@ -1,13 +1,11 @@
-# HyperSDK Helm Chart
+# Transiva Helm Chart
 
-Official Helm chart for deploying HyperSDK to Kubernetes.
+Official Helm chart for deploying Transiva to Kubernetes.
 
 ## TL;DR
 
 ```bash
-helm repo add transiva https://ssahani.github.io/transiva/helm-charts
-helm repo update
-helm install my-transiva transiva/transiva
+helm install my-transiva oci://ghcr.io/zyvorai/charts/transiva --version 0.2.0
 ```
 
 Or install from local chart:
@@ -22,7 +20,7 @@ helm install my-transiva ./deployments/helm/transiva \
 
 ## Introduction
 
-This chart bootstraps a HyperSDK deployment on a Kubernetes cluster using the Helm package manager.
+This chart bootstraps a Transiva deployment on a Kubernetes cluster using the Helm package manager.
 
 ## Prerequisites
 
@@ -33,18 +31,14 @@ This chart bootstraps a HyperSDK deployment on a Kubernetes cluster using the He
 
 ## Installing the Chart
 
-### From Helm Repository (Recommended)
+### From the OCI Registry (Recommended)
 
 ```bash
-# Add Helm repository
-helm repo add transiva https://ssahani.github.io/transiva/helm-charts
-helm repo update
-
-# Search available charts
-helm search repo transiva
+# Show the chart
+helm show chart oci://ghcr.io/zyvorai/charts/transiva
 
 # Install latest version
-helm install my-transiva transiva/transiva \
+helm install my-transiva oci://ghcr.io/zyvorai/charts/transiva \
   --create-namespace \
   --namespace transiva \
   --set credentials.vsphere.enabled=true \
@@ -53,7 +47,7 @@ helm install my-transiva transiva/transiva \
   --set credentials.vsphere.password="your-password"
 
 # Install specific version
-helm install my-transiva transiva/transiva \
+helm install my-transiva oci://ghcr.io/zyvorai/charts/transiva \
   --version 0.2.0 \
   --create-namespace \
   --namespace transiva
@@ -63,7 +57,7 @@ helm install my-transiva transiva/transiva \
 
 ```bash
 # Clone repository
-git clone https://github.com/zyvorai/transiva.git
+git clone https://github.com/zyvorai/zyvor-transiva.git
 cd transiva
 
 # Install from local path
@@ -119,7 +113,7 @@ ingress:
 EOF
 
 # Install with custom values
-helm install my-transiva transiva/transiva \
+helm install my-transiva oci://ghcr.io/zyvorai/charts/transiva \
   -f my-values.yaml \
   --namespace transiva \
   --create-namespace
@@ -138,7 +132,7 @@ helm install my-transiva ./deployments/helm/transiva \
 
 ## Accessing the Application
 
-HyperSDK exposes a web server on port 8080 and metrics on port 8081.
+Transiva exposes a web server on port 8080 and metrics on port 8081.
 
 ### Kubernetes (Ingress)
 
@@ -172,7 +166,7 @@ ingress:
 ```bash
 # Get route URL
 ROUTE_URL=$(oc get route my-transiva -n transiva -o jsonpath='{.spec.host}')
-echo "HyperSDK Web Server: https://${ROUTE_URL}"
+echo "Transiva Web Server: https://${ROUTE_URL}"
 
 # Access in browser
 firefox https://${ROUTE_URL}
@@ -253,7 +247,7 @@ This removes all the Kubernetes components associated with the chart and deletes
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `replicaCount` | Number of replicas (use >1 only with PostgreSQL) | `1` |
-| `image.repository` | Image repository | `ghcr.io/ssahani/transiva-hypervisord` |
+| `image.repository` | Image repository | `ghcr.io/zyvorai/transiva-hypervisord` |
 | `image.tag` | Image tag | `latest` |
 | `image.pullPolicy` | Image pull policy | `IfNotPresent` |
 
@@ -357,7 +351,7 @@ config:
 
 Install:
 ```bash
-helm install dev transiva/transiva \
+helm install dev oci://ghcr.io/zyvorai/charts/transiva \
   -f dev-values.yaml \
   --namespace transiva-dev \
   --create-namespace
@@ -452,7 +446,7 @@ kubectl create secret generic vsphere-prod-credentials \
   -n transiva
 
 # Install chart
-helm install prod transiva/transiva \
+helm install prod oci://ghcr.io/zyvorai/charts/transiva \
   -f prod-values.yaml \
   --namespace transiva \
   --create-namespace
@@ -553,12 +547,12 @@ OpenShift requires specific configurations for Routes and SecurityContextConstra
 
 ```bash
 # Install with OpenShift-specific values
-helm install transiva transiva/transiva \
-  -f https://raw.githubusercontent.com/ssahani/transiva/main/deployments/helm/transiva/examples/openshift-values.yaml \
+helm install transiva oci://ghcr.io/zyvorai/charts/transiva \
+  -f https://raw.githubusercontent.com/zyvorai/zyvor-transiva/main/deployments/helm/transiva/examples/openshift-values.yaml \
   -n transiva --create-namespace
 
 # Or with custom route hostname
-helm install transiva transiva/transiva \
+helm install transiva oci://ghcr.io/zyvorai/charts/transiva \
   -f examples/openshift-values.yaml \
   --set route.host=transiva.apps.$(oc get ingresses.config.openshift.io cluster -o jsonpath='{.spec.domain}') \
   -n transiva
@@ -584,7 +578,7 @@ Version 0.2.0 introduces breaking changes:
 
 Upgrade:
 ```bash
-helm upgrade my-transiva transiva/transiva \
+helm upgrade my-transiva oci://ghcr.io/zyvorai/charts/transiva \
   -f my-values.yaml \
   --namespace transiva
 ```

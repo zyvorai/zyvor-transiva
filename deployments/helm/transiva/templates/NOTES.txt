@@ -7,7 +7,7 @@ To learn more about the release, try:
   $ helm status {{ .Release.Name }} -n {{ .Release.Namespace }}
   $ helm get all {{ .Release.Name }} -n {{ .Release.Namespace }}
 
-HyperSDK has been deployed successfully!
+Transiva has been deployed successfully!
 
 1. Get the application URL:
 {{- if .Values.route.enabled }}
@@ -34,7 +34,7 @@ HyperSDK has been deployed successfully!
   echo "http://$SERVICE_IP:{{ .Values.externalService.port }}"
 {{- else if contains "ClusterIP" .Values.service.type }}
   kubectl port-forward -n {{ .Release.Namespace }} svc/{{ include "transiva.fullname" . }} 8080:8080
-  echo "Visit http://127.0.0.1:8080 to access HyperSDK"
+  echo "Visit http://127.0.0.1:8080 to access Transiva"
 {{- end }}
 
 2. Check the API health:
@@ -138,7 +138,7 @@ OpenShift:
 {{- end }}
 
 Documentation:
-  https://github.com/ssahani/transiva
+  https://github.com/zyvorai/zyvor-transiva
 
 For support and issues:
-  https://github.com/ssahani/transiva/issues
+  https://github.com/zyvorai/zyvor-transiva/issues

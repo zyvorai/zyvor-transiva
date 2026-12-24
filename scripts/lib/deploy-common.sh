@@ -17,20 +17,20 @@ DEPLOY_UI_HEALTH_PATH="/api/v1/health"
 # shellcheck source=deploy-ui.sh
 source "$_DEPLOY_LIB_DIR/deploy-ui.sh"
 
-hypersdk_info()  { deploy_ui_info "$@"; }
-hypersdk_warn()  { deploy_ui_warn "$@"; }
-hypersdk_error() { deploy_ui_error "$@"; }
-hypersdk_print_banner() { deploy_ui_banner "$@"; }
-hypersdk_step_start() { deploy_ui_step_start "$@"; }
-hypersdk_step_finish() { deploy_ui_step_finish; }
-hypersdk_spinner_start() { deploy_ui_spinner_start "$@"; }
-hypersdk_spinner_stop() { deploy_ui_spinner_stop; }
-hypersdk_print_success_art() {
+transiva_info()  { deploy_ui_info "$@"; }
+transiva_warn()  { deploy_ui_warn "$@"; }
+transiva_error() { deploy_ui_error "$@"; }
+transiva_print_banner() { deploy_ui_banner "$@"; }
+transiva_step_start() { deploy_ui_step_start "$@"; }
+transiva_step_finish() { deploy_ui_step_finish; }
+transiva_spinner_start() { deploy_ui_spinner_start "$@"; }
+transiva_spinner_stop() { deploy_ui_spinner_stop; }
+transiva_print_success_art() {
     deploy_ui_success "$1" "$2" "./scripts/deploy remote --quick"
 }
 
 # ── Build metadata ────────────────────────────────────────────────────────────
-hypersdk_build_metadata() {
+transiva_build_metadata() {
     local repo_dir="$1"
     HYPERSDK_VERSION=$(git -C "$repo_dir" describe --tags --always --dirty 2>/dev/null || echo 'dev')
     HYPERSDK_COMMIT=$(git -C "$repo_dir" rev-parse --short HEAD 2>/dev/null || echo 'unknown')
@@ -46,7 +46,7 @@ hypersdk_build_metadata() {
 }
 
 # All Go binaries we ship
-hypersdk_binary_cmds() {
+transiva_binary_cmds() {
     cat <<'EOF'
 hypervisord:cmd/hypervisord
 hyperctl:cmd/hyperctl
@@ -60,45 +60,45 @@ EOF
 }
 
 # ── Preflight ─────────────────────────────────────────────────────────────────
-hypersdk_preflight_local() {
+transiva_preflight_local() {
     local repo_dir="$1"
-    command -v go &>/dev/null || hypersdk_error "Go is required. Install: https://go.dev/dl/"
-    hypersdk_preflight_deploy_sources "$repo_dir"
+    command -v go &>/dev/null || transiva_error "Go is required. Install: https://go.dev/dl/"
+    transiva_preflight_deploy_sources "$repo_dir"
 }
 
 # Remote deploy: laptop only needs rsync + ssh; Go/npm build on the server.
-hypersdk_preflight_deploy_sources() {
+transiva_preflight_deploy_sources() {
     local repo_dir="$1"
-    [ -f "$repo_dir/go.mod" ] || hypersdk_error "Not in transiva repo: $repo_dir"
+    [ -f "$repo_dir/go.mod" ] || transiva_error "Not in transiva repo: $repo_dir"
 }
 
-hypersdk_preflight_remote_tools() {
+transiva_preflight_remote_tools() {
     local need_pass="$1"
     if [ "$need_pass" = "true" ] && ! command -v sshpass &>/dev/null; then
-        hypersdk_error "sshpass required for password auth (dnf install sshpass / brew install sshpass)"
+        transiva_error "sshpass required for password auth (dnf install sshpass / brew install sshpass)"
     fi
-    command -v rsync &>/dev/null || hypersdk_error "rsync is required"
-    command -v ssh &>/dev/null || hypersdk_error "ssh is required"
+    command -v rsync &>/dev/null || transiva_error "rsync is required"
+    command -v ssh &>/dev/null || transiva_error "ssh is required"
 }
 
-hypersdk_parse_target() { deploy_ui_parse_target "$@"; }
+transiva_parse_target() { deploy_ui_parse_target "$@"; }
 
 # ── Spinner / step timer ──────────────────────────────────────────────────────
 
-hypersdk_step_start() {
+transiva_step_start() {
     HYPERSDK_CURRENT_STEP="$1"
     deploy_ui_step_start "$1"
 }
 
-hypersdk_step_finish() { deploy_ui_step_finish; }
+transiva_step_finish() { deploy_ui_step_finish; }
 
 # ── Parallel Go build ─────────────────────────────────────────────────────────
-hypersdk_build_go_binaries() {
+transiva_build_go_binaries() {
     local repo_dir="$1" build_dir="$2" goos="${3:-}" goarch="${4:-}"
     local parallel="${5:-true}"
     mkdir -p "$build_dir"
     cd "$repo_dir" || return 1
-    hypersdk_build_metadata "$repo_dir"
+    transiva_build_metadata "$repo_dir"
 
     local -a env_prefix=()
     [ -n "$goos" ] && env_prefix+=(GOOS="$goos")
@@ -127,14 +127,14 @@ hypersdk_build_go_binaries() {
         else
             _build_one "$name" "$pkg" || failed=$((failed + 1))
         fi
-    done < <(hypersdk_binary_cmds)
+    done < <(transiva_binary_cmds)
 
     if [ "$parallel" = "true" ]; then
         local i=0
         for pid in "${pids[@]}"; do
             if ! wait "$pid"; then
                 failed=$((failed + 1))
-                hypersdk_warn "${names[$i]} failed"
+                transiva_warn "${names[$i]} failed"
             fi
             i=$((i + 1))
         done
@@ -145,18 +145,18 @@ hypersdk_build_go_binaries() {
 }
 
 # ── Dashboard build ───────────────────────────────────────────────────────────
-hypersdk_build_dashboard() {
+transiva_build_dashboard() {
     local repo_dir="$1"
     local dashboard_dir="$repo_dir/web/dashboard-react"
     local static_dir="$repo_dir/daemon/dashboard/static-react"
 
     if [ ! -f "$dashboard_dir/package.json" ]; then
-        hypersdk_warn "Dashboard package.json not found — skipping"
+        transiva_warn "Dashboard package.json not found — skipping"
         return 0
     fi
 
   if ! command -v npm &>/dev/null; then
-        hypersdk_warn "npm not found — skipping dashboard build"
+        transiva_warn "npm not found — skipping dashboard build"
         return 0
     fi
 
@@ -167,7 +167,7 @@ hypersdk_build_dashboard() {
         npm install --silent 2>&1 | tail -1
     fi
     if npm run build 2>&1 | tail -5; then
-        hypersdk_info "Dashboard → $static_dir"
+        transiva_info "Dashboard → $static_dir"
         cd - >/dev/null || true
         return 0
     fi
@@ -176,12 +176,12 @@ hypersdk_build_dashboard() {
 }
 
 # Top-level trees required for `go list -deps ./cmd/...` (keep rsync small — do not push whole repo).
-hypersdk_deploy_source_dirs() {
+transiva_deploy_source_dirs() {
     printf '%s\n' cmd internal pkg daemon providers config network logger manifest progress retry
 }
 
 # Remote deploy: npm build (embed FS) + make build on the SSH host.
-hypersdk_remote_build_go_body() {
+transiva_remote_build_go_body() {
     local remote_dir="$1"
     local skip_dashboard="${2:-0}"
     cat <<EOF
@@ -254,7 +254,7 @@ EOF
 }
 
 # System + toolchain deps for remote package builds (same family as deploy-remote full install).
-hypersdk_package_install_build_deps() {
+transiva_package_install_build_deps() {
     cat <<'EOF'
 set -euo pipefail
 SUDO=""
@@ -283,38 +283,38 @@ EOF
 }
 
 # Build Go + dashboard in parallel (local install only)
-hypersdk_build_all_parallel() {
+transiva_build_all_parallel() {
     local repo_dir="$1" build_dir="$2" goos="${3:-}" goarch="${4:-}"
     local go_ok=1 dash_ok=1
 
-    hypersdk_spinner_start "Building Go binaries + dashboard in parallel"
+    transiva_spinner_start "Building Go binaries + dashboard in parallel"
     (
-        hypersdk_build_go_binaries "$repo_dir" "$build_dir" "$goos" "$goarch" true
+        transiva_build_go_binaries "$repo_dir" "$build_dir" "$goos" "$goarch" true
     ) &
     local pid_go=$!
   (
-        hypersdk_build_dashboard "$repo_dir"
+        transiva_build_dashboard "$repo_dir"
     ) &
     local pid_dash=$!
 
     wait "$pid_go" || go_ok=0
     wait "$pid_dash" || dash_ok=0
-    hypersdk_spinner_stop 0
+    transiva_spinner_stop 0
 
-    [ "$go_ok" -eq 1 ] || hypersdk_warn "Some Go binaries failed to build"
-    [ "$dash_ok" -eq 1 ] || hypersdk_warn "Dashboard build failed or skipped"
+    [ "$go_ok" -eq 1 ] || transiva_warn "Some Go binaries failed to build"
+    [ "$dash_ok" -eq 1 ] || transiva_warn "Dashboard build failed or skipped"
     [ "$go_ok" -eq 1 ]
 }
 
 # ── Last deploy target (no secrets) ───────────────────────────────────────────
-hypersdk_deploy_state_file() { deploy_ui_deploy_state_file "$1"; }
-hypersdk_save_deploy_last() {
+transiva_deploy_state_file() { deploy_ui_deploy_state_file "$1"; }
+transiva_save_deploy_last() {
     deploy_ui_save_deploy_last "$1" "$2" "$3" "$4" "${HYPERSDK_VERSION:-}" "${HYPERSDK_COMMIT:-}"
 }
-hypersdk_load_deploy_last() { deploy_ui_load_deploy_last "$1"; }
+transiva_load_deploy_last() { deploy_ui_load_deploy_last "$1"; }
 
 # Open dashboard/API port on firewalld, ufw, or raw iptables (EL sysconfig).
-hypersdk_open_dashboard_port() {
+transiva_open_dashboard_port() {
     local port="${DEPLOY_UI_PORT:-5080}" opened=false iptables_cmd=""
 
     if command -v firewall-cmd &>/dev/null && ${SUDO:-} firewall-cmd --state &>/dev/null 2>&1; then
@@ -353,7 +353,7 @@ hypersdk_open_dashboard_port() {
     fi
 }
 
-hypersdk_open_dashboard_port_script() {
+transiva_open_dashboard_port_script() {
     cat <<'FWSCRIPT'
 port=5080
 opened=false
@@ -389,7 +389,7 @@ FWSCRIPT
 }
 
 # ── Smoke tests (run on target machine via shell, not SSH) ──────────────────────
-hypersdk_smoke_tests_script() {
+transiva_smoke_tests_script() {
     cat <<'SMOKE'
 pass=0
 fail=0

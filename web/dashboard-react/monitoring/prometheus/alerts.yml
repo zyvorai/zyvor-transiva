@@ -1,14 +1,14 @@
 groups:
-  - name: hypersdk_alerts
+  - name: transiva_alerts
     interval: 30s
     rules:
       # Job Failure Rate Alerts
       - alert: HighJobFailureRate
         expr: |
           (
-            rate(hypersdk_jobs_failed_total[5m])
+            rate(transiva_jobs_failed_total[5m])
             /
-            (rate(hypersdk_jobs_completed_total[5m]) + rate(hypersdk_jobs_failed_total[5m]))
+            (rate(transiva_jobs_completed_total[5m]) + rate(transiva_jobs_failed_total[5m]))
           ) > 0.1
         for: 5m
         labels:
@@ -21,9 +21,9 @@ groups:
       - alert: CriticalJobFailureRate
         expr: |
           (
-            rate(hypersdk_jobs_failed_total[5m])
+            rate(transiva_jobs_failed_total[5m])
             /
-            (rate(hypersdk_jobs_completed_total[5m]) + rate(hypersdk_jobs_failed_total[5m]))
+            (rate(transiva_jobs_completed_total[5m]) + rate(transiva_jobs_failed_total[5m]))
           ) > 0.25
         for: 2m
         labels:
@@ -35,7 +35,7 @@ groups:
 
       # Memory Usage Alerts
       - alert: HighMemoryUsage
-        expr: hypersdk_memory_bytes > 2147483648
+        expr: transiva_memory_bytes > 2147483648
         for: 5m
         labels:
           severity: warning
@@ -45,7 +45,7 @@ groups:
           description: "Memory usage is {{ $value | humanize1024 }}B (threshold: 2GB)"
 
       - alert: CriticalMemoryUsage
-        expr: hypersdk_memory_bytes > 4294967296
+        expr: transiva_memory_bytes > 4294967296
         for: 2m
         labels:
           severity: critical
@@ -56,7 +56,7 @@ groups:
 
       # Queue Backlog Alerts
       - alert: LargeJobQueue
-        expr: hypersdk_queue_length > 50
+        expr: transiva_queue_length > 50
         for: 10m
         labels:
           severity: warning
@@ -66,7 +66,7 @@ groups:
           description: "Job queue has {{ $value }} pending jobs (threshold: 50)"
 
       - alert: MassiveJobQueue
-        expr: hypersdk_queue_length > 100
+        expr: transiva_queue_length > 100
         for: 5m
         labels:
           severity: critical
@@ -77,7 +77,7 @@ groups:
 
       # Goroutine Leak Detection
       - alert: GoroutineLeakSuspected
-        expr: hypersdk_goroutines > 1000
+        expr: transiva_goroutines > 1000
         for: 15m
         labels:
           severity: warning
@@ -87,7 +87,7 @@ groups:
           description: "Goroutine count is {{ $value }} (threshold: 1000)"
 
       - alert: GoroutineLeak
-        expr: hypersdk_goroutines > 2000
+        expr: transiva_goroutines > 2000
         for: 5m
         labels:
           severity: critical
@@ -100,9 +100,9 @@ groups:
       - alert: HighHTTPErrorRate
         expr: |
           (
-            rate(hypersdk_http_errors_total[5m])
+            rate(transiva_http_errors_total[5m])
             /
-            rate(hypersdk_http_requests_total[5m])
+            rate(transiva_http_requests_total[5m])
           ) > 0.05
         for: 5m
         labels:
@@ -116,7 +116,7 @@ groups:
       - alert: SlowAPIResponses
         expr: |
           histogram_quantile(0.95,
-            rate(hypersdk_http_response_time_seconds_bucket[5m])
+            rate(transiva_http_response_time_seconds_bucket[5m])
           ) > 1
         for: 5m
         labels:
@@ -128,7 +128,7 @@ groups:
 
       # WebSocket Connection Issues
       - alert: NoWebSocketClients
-        expr: hypersdk_websocket_clients == 0
+        expr: transiva_websocket_clients == 0
         for: 5m
         labels:
           severity: info
@@ -141,9 +141,9 @@ groups:
       - alert: ProviderJobFailures
         expr: |
           (
-            rate(hypersdk_provider_jobs_failed[5m])
+            rate(transiva_provider_jobs_failed[5m])
             /
-            rate(hypersdk_provider_jobs_total[5m])
+            rate(transiva_provider_jobs_total[5m])
           ) > 0.2
         for: 5m
         labels:
@@ -166,7 +166,7 @@ groups:
 
       # Connection Pool Alerts (if metrics exist)
       - alert: ConnectionPoolExhausted
-        expr: hypersdk_connection_pool_active >= hypersdk_connection_pool_max
+        expr: transiva_connection_pool_active >= transiva_connection_pool_max
         for: 5m
         labels:
           severity: warning

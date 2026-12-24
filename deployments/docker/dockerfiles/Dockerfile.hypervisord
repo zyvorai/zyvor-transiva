@@ -1,6 +1,6 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
-# Multi-stage Dockerfile for HyperSDK hypervisord daemon
+# Multi-stage Dockerfile for Transiva hypervisord daemon
 # Optimized for production use with security hardening
 
 # ==============================================================================
@@ -30,9 +30,13 @@ COPY . .
 ARG VERSION=dev
 ARG COMMIT_SHA=unknown
 ARG BUILD_DATE
+ARG TARGETARCH=amd64
 
-RUN CGO_ENABLED=1 GOOS=linux GOARCH=amd64 go build \
-    -ldflags="-s -w \
+# Link statically: this stage uses musl and the runtime image uses glibc, so a
+# dynamically linked binary cannot start there.
+RUN CGO_ENABLED=1 GOOS=linux GOARCH=${TARGETARCH} go build \
+    -tags netgo,osusergo,sqlite_omit_load_extension \
+    -ldflags="-s -w -linkmode external -extldflags '-static' \
     -X main.version=${VERSION} \
     -X main.commitSHA=${COMMIT_SHA} \
     -X main.buildDate=${BUILD_DATE}" \
@@ -48,10 +52,10 @@ RUN ls -lh hypervisord
 # ==============================================================================
 FROM registry.fedoraproject.org/fedora-minimal:43
 
-LABEL maintainer="HyperSDK Team"
-LABEL org.opencontainers.image.title="HyperSDK hypervisord"
+LABEL maintainer="Transiva Team"
+LABEL org.opencontainers.image.title="Transiva hypervisord"
 LABEL org.opencontainers.image.description="Multi-cloud VM export daemon with REST API"
-LABEL org.opencontainers.image.source="https://github.com/ssahani/transiva"
+LABEL org.opencontainers.image.source="https://github.com/zyvorai/zyvor-transiva"
 LABEL org.opencontainers.image.base.name="registry.fedoraproject.org/fedora-minimal:43"
 
 # Install runtime dependencies
@@ -80,7 +84,7 @@ RUN mkdir -p \
 
 # Copy binary from builder
 COPY --from=builder --chown=transiva:transiva /build/hypervisord /usr/local/bin/hypervisord
-RUN chmod +x /usr/local/bin/hypervisord
+RUN chmod +x /usr/local/bin/hypervisord && /usr/local/bin/hypervisord --version
 
 # Copy default config (optional)
 COPY --chown=transiva:transiva config.example.yaml /config/config.yaml.example

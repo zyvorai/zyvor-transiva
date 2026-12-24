@@ -24,12 +24,12 @@ tests:
   - it: should use correct image with tag
     set:
       image:
-        repository: ghcr.io/ssahani/transiva
+        repository: ghcr.io/zyvorai/transiva-hypervisord
         tag: "1.0.0"
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: ghcr.io/ssahani/transiva:1.0.0
+          value: ghcr.io/zyvorai/transiva-hypervisord:1.0.0
 
   - it: should use appVersion as tag when not specified
     chart:

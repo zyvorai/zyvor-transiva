@@ -1,12 +1,12 @@
 # Deployment Scripts
 
-Automation scripts for deploying and managing HyperSDK across different environments.
+Automation scripts for deploying and managing Transiva across different environments.
 
 ## Available Scripts
 
 ### build-images.sh
 
-Build all HyperSDK container images.
+Build all Transiva container images.
 
 **Usage:**
 ```bash
@@ -29,7 +29,7 @@ Build all HyperSDK container images.
 ./build-images.sh --version v0.2.0
 
 # Build and push to registry
-./build-images.sh --version v0.2.0 --registry ghcr.io/ssahani --push
+./build-images.sh --version v0.2.0 --registry ghcr.io/zyvorai --push
 
 # Build with Podman
 ./build-images.sh --builder podman
@@ -37,7 +37,7 @@ Build all HyperSDK container images.
 
 ### deploy-helm.sh
 
-Deploy HyperSDK to Kubernetes using Helm (recommended).
+Deploy Transiva to Kubernetes using Helm (recommended).
 
 **Usage:**
 ```bash
@@ -104,7 +104,7 @@ Deploy HyperSDK to Kubernetes using Helm (recommended).
 
 ### deploy-k8s.sh
 
-Deploy HyperSDK to Kubernetes cluster using Kustomize.
+Deploy Transiva to Kubernetes cluster using Kustomize.
 
 **Usage:**
 ```bash
@@ -131,7 +131,7 @@ Deploy HyperSDK to Kubernetes cluster using Kustomize.
 
 ### deploy-k3d.sh
 
-Create k3d cluster and deploy HyperSDK automatically.
+Create k3d cluster and deploy Transiva automatically.
 
 **Usage:**
 ```bash
@@ -173,7 +173,7 @@ Create k3d cluster and deploy HyperSDK automatically.
 **What it does:**
 1. Checks dependencies (k3d, kubectl, docker)
 2. Creates k3d cluster with specified configuration
-3. Deploys HyperSDK to the cluster
+3. Deploys Transiva to the cluster
 4. Creates secrets (with placeholder values)
 5. Waits for deployment to be ready
 6. Shows access information and quick reference commands
@@ -186,7 +186,7 @@ Create k3d cluster and deploy HyperSDK automatically.
 
 ### test-k3d.sh
 
-Validate HyperSDK deployment on k3d cluster.
+Validate Transiva deployment on k3d cluster.
 
 **Usage:**
 ```bash
@@ -234,7 +234,7 @@ Validate HyperSDK deployment on k3d cluster.
 
 ### test-helm-chart.sh
 
-Comprehensive test suite for the HyperSDK Helm chart.
+Comprehensive test suite for the Transiva Helm chart.
 
 **Usage:**
 ```bash
@@ -295,77 +295,10 @@ Comprehensive test suite for the HyperSDK Helm chart.
 **CI/CD Integration:**
 This script is used in `.github/workflows/helm-test.yml` for automated testing.
 
-### package-helm-chart.sh
+### Publishing the chart
 
-Package and publish HyperSDK Helm charts to the Helm repository.
-
-**Usage:**
-```bash
-./package-helm-chart.sh [OPTIONS]
-```
-
-**Options:**
-- `-h, --help` - Show help message
-- `-c, --chart PATH` - Path to Helm chart (default: deployments/helm/transiva)
-- `-o, --output DIR` - Output directory for packages (default: deployments/helm/packages)
-- `-r, --repo-url URL` - Helm repository URL (default: https://ssahani.github.io/transiva/helm-charts)
-- `-s, --sign` - Sign the chart package with GPG
-- `-u, --update-index` - Update Helm repository index
-- `-p, --publish` - Publish to GitHub Pages
-- `-v, --version VERSION` - Override chart version
-- `--skip-lint` - Skip Helm lint before packaging
-- `--skip-test` - Skip chart tests before packaging
-
-**Examples:**
-```bash
-# Package chart
-./package-helm-chart.sh
-
-# Package and sign chart
-./package-helm-chart.sh --sign
-
-# Package, update index, and publish
-./package-helm-chart.sh --publish
-
-# Override chart version
-./package-helm-chart.sh --version 0.3.0 --publish
-
-# Skip tests for faster packaging
-./package-helm-chart.sh --skip-test --publish
-```
-
-**Workflow:**
-1. Validates chart (lint + tests)
-2. Packages chart to `.tgz` file
-3. Updates Helm repository index (if `--update-index`)
-4. Creates GitHub Pages files (if `--publish`)
-5. Provides next steps for git commit/push
-
-**Output:**
-- Package file: `deployments/helm/packages/transiva-X.Y.Z.tgz`
-- Repository index: `deployments/helm/packages/index.yaml`
-- GitHub Pages: `docs/helm-charts/*` (if `--publish`)
-
-**Publishing Workflow:**
-```bash
-# Package and publish
-./package-helm-chart.sh --publish
-
-# Commit and push
-git add docs/helm-charts deployments/helm/packages
-git commit -m "helm: Publish chart version X.Y.Z"
-git push origin main
-
-# Enable GitHub Pages in repository settings
-# Settings → Pages → Source: main branch, /docs folder
-```
-
-**CI/CD Integration:**
-This script is used in `.github/workflows/helm-release.yml` for automated chart publishing on version tags.
-
-**See Also:**
-- [Publishing Guide](../helm/PUBLISHING.md) - Complete publishing documentation
-- [Helm Chart README](../helm/transiva/README.md) - Chart usage documentation
+`.github/workflows/helm-release.yml` tests, packages and publishes the chart to
+`oci://ghcr.io/zyvorai/charts/transiva` on every `v*.*.*` tag, or on demand from the Actions tab.
 
 ### health-check.sh
 
@@ -627,8 +560,8 @@ k3d cluster start transiva  # if stopped
 
 ```bash
 # Import image to k3d
-docker pull ghcr.io/ssahani/transiva-hypervisord:latest
-k3d image import ghcr.io/ssahani/transiva-hypervisord:latest -c transiva
+docker pull ghcr.io/zyvorai/transiva-hypervisord:latest
+k3d image import ghcr.io/zyvorai/transiva-hypervisord:latest -c transiva
 
 # Or build locally
 ./build-images.sh
@@ -666,4 +599,4 @@ When adding new scripts:
 
 ## License
 
-All scripts are licensed under the Zyvor Production Licence v2.0, same as HyperSDK.
+All scripts are licensed under the Zyvor Production Licence v2.0, same as Transiva.

@@ -1,12 +1,12 @@
-# HyperSDK Grafana Dashboards
+# Transiva Grafana Dashboards
 
-Pre-built Grafana dashboards for monitoring HyperSDK deployments.
+Pre-built Grafana dashboards for monitoring Transiva deployments.
 
 ## Available Dashboards
 
-### 1. HyperSDK Overview (`transiva-overview.json`)
+### 1. Transiva Overview (`transiva-overview.json`)
 
-**Purpose**: Comprehensive operational dashboard for monitoring HyperSDK application health and performance.
+**Purpose**: Comprehensive operational dashboard for monitoring Transiva application health and performance.
 
 **Panels**:
 - **Running Instances**: Gauge showing number of healthy instances
@@ -81,7 +81,7 @@ grafana:
       providers:
         - name: 'transiva'
           orgId: 1
-          folder: 'HyperSDK'
+          folder: 'Transiva'
           type: file
           disableDeletion: false
           editable: true
@@ -116,13 +116,13 @@ helm upgrade --install prometheus-stack prometheus-community/kube-prometheus-sta
 
 The dashboards expect the following Prometheus metrics:
 
-**Application Metrics** (from HyperSDK):
+**Application Metrics** (from Transiva):
 ```
-hypersdk_http_requests_total
-hypersdk_http_request_duration_seconds_bucket
-hypersdk_active_jobs
-hypersdk_jobs_completed_total{status="success|failed"}
-hypersdk_export_duration_seconds_bucket
+transiva_http_requests_total
+transiva_http_request_duration_seconds_bucket
+transiva_active_jobs
+transiva_jobs_completed_total{status="success|failed"}
+transiva_export_duration_seconds_bucket
 ```
 
 **System Metrics** (from kube-state-metrics and node-exporter):
@@ -189,8 +189,8 @@ sum(rate(container_fs_writes_bytes_total{namespace="transiva"}[5m]))
 
 **Database Connections** (if exposing custom metrics):
 ```promql
-hypersdk_database_connections_active
-hypersdk_database_connections_idle
+transiva_database_connections_active
+transiva_database_connections_idle
 ```
 
 ## Troubleshooting
@@ -241,8 +241,8 @@ The cost dashboard provides estimates based on resource **requests**, not actual
 
 ## Support
 
-- **Issues**: https://github.com/zyvorai/transiva/issues
-- **Discussions**: https://github.com/zyvorai/transiva/discussions
+- **Issues**: https://github.com/zyvorai/zyvor-transiva/issues
+- **Discussions**: https://github.com/zyvorai/zyvor-transiva/discussions
 - **Grafana Docs**: https://grafana.com/docs/grafana/latest/
 
 ---

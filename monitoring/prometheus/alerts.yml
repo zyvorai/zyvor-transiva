@@ -1,12 +1,12 @@
 # Prometheus alert rules for HyperSDK
 
 groups:
-  - name: hypersdk_alerts
+  - name: transiva_alerts
     interval: 30s
     rules:
       # Job failure rate alert
       - alert: HighJobFailureRate
-        expr: rate(hypersdk_jobs_failed_total[5m]) > 0.1
+        expr: rate(transiva_jobs_failed_total[5m]) > 0.1
         for: 5m
         labels:
           severity: warning
@@ -17,7 +17,7 @@ groups:
 
       # Memory usage alert
       - alert: HighMemoryUsage
-        expr: hypersdk_memory_bytes > 2147483648
+        expr: transiva_memory_bytes > 2147483648
         for: 5m
         labels:
           severity: warning
@@ -28,7 +28,7 @@ groups:
 
       # Critical memory usage
       - alert: CriticalMemoryUsage
-        expr: hypersdk_memory_bytes > 4294967296
+        expr: transiva_memory_bytes > 4294967296
         for: 2m
         labels:
           severity: critical
@@ -39,7 +39,7 @@ groups:
 
       # Queue backlog alert
       - alert: QueueBacklog
-        expr: hypersdk_queue_length > 50
+        expr: transiva_queue_length > 50
         for: 10m
         labels:
           severity: warning
@@ -50,7 +50,7 @@ groups:
 
       # Critical queue backlog
       - alert: CriticalQueueBacklog
-        expr: hypersdk_queue_length > 100
+        expr: transiva_queue_length > 100
         for: 5m
         labels:
           severity: critical
@@ -72,7 +72,7 @@ groups:
 
       # High HTTP error rate
       - alert: HighHTTPErrorRate
-        expr: rate(hypersdk_http_errors_total[5m]) > 10
+        expr: rate(transiva_http_errors_total[5m]) > 10
         for: 5m
         labels:
           severity: warning
@@ -83,7 +83,7 @@ groups:
 
       # Slow HTTP responses
       - alert: SlowHTTPResponses
-        expr: hypersdk_http_request_duration_seconds{quantile="0.95"} > 1
+        expr: transiva_http_request_duration_seconds{quantile="0.95"} > 1
         for: 10m
         labels:
           severity: warning
@@ -94,7 +94,7 @@ groups:
 
       # Goroutine leak detection
       - alert: PossibleGoroutineLeak
-        expr: rate(hypersdk_goroutines[1h]) > 100
+        expr: rate(transiva_goroutines[1h]) > 100
         for: 30m
         labels:
           severity: warning
@@ -105,7 +105,7 @@ groups:
 
       # No job completions
       - alert: NoJobCompletions
-        expr: rate(hypersdk_jobs_completed_total[30m]) == 0 and hypersdk_jobs_active > 0
+        expr: rate(transiva_jobs_completed_total[30m]) == 0 and transiva_jobs_active > 0
         for: 30m
         labels:
           severity: warning
@@ -116,7 +116,7 @@ groups:
 
       # Provider errors
       - alert: ProviderErrors
-        expr: sum by (provider) (rate(hypersdk_provider_errors_total[5m])) > 0.5
+        expr: sum by (provider) (rate(transiva_provider_errors_total[5m])) > 0.5
         for: 5m
         labels:
           severity: warning
@@ -127,7 +127,7 @@ groups:
 
       # Webhook failures
       - alert: WebhookDeliveryFailures
-        expr: rate(hypersdk_webhook_failures_total[5m]) > 0.1
+        expr: rate(transiva_webhook_failures_total[5m]) > 0.1
         for: 5m
         labels:
           severity: warning
@@ -138,14 +138,14 @@ groups:
 
       # Connection pool exhaustion
       - alert: ConnectionPoolExhausted
-        expr: hypersdk_connection_pool_active >= hypersdk_connection_pool_max
+        expr: transiva_connection_pool_active >= transiva_connection_pool_max
         for: 5m
         labels:
           severity: warning
           component: connection_pool
         annotations:
           summary: "Connection pool exhausted"
-          description: "All connections in pool are active ({{ $value }} / {{ hypersdk_connection_pool_max }})"
+          description: "All connections in pool are active ({{ $value }} / {{ transiva_connection_pool_max }})"
 
       # Disk space low (requires node exporter)
       - alert: LowDiskSpace

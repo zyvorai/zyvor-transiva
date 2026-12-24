@@ -10,8 +10,8 @@ Pull and run pre-built images (no build required):
 
 ```bash
 # Pull images from GitHub Container Registry
-docker pull ghcr.io/ssahani/transiva-hypervisord:latest
-docker pull ghcr.io/ssahani/transiva-hyperexport:latest
+docker pull ghcr.io/zyvorai/transiva-hypervisord:latest
+docker pull ghcr.io/zyvorai/transiva-hyperexport:latest
 
 # Run hypervisord
 docker run -d \
@@ -20,7 +20,7 @@ docker run -d \
   -p 8081:8081 \
   -v transiva-data:/data \
   -v transiva-exports:/exports \
-  ghcr.io/ssahani/transiva-hypervisord:latest
+  ghcr.io/zyvorai/transiva-hypervisord:latest
 
 # Access dashboard
 open http://localhost:8080/web/dashboard/

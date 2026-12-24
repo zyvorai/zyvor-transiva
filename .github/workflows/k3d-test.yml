@@ -66,7 +66,7 @@ jobs:
             --from-literal=insecure="1" \
             -n transiva
 
-      - name: Deploy HyperSDK
+      - name: Deploy Transiva
         run: |
           export KUBECONFIG="$(k3d kubeconfig write transiva-test)"
           kubectl apply -k deployments/kubernetes/overlays/development

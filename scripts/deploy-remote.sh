@@ -80,8 +80,8 @@ HOST="${POSITIONAL[0]:-${DEPLOY_HOST:-}}"
 USER="${POSITIONAL[1]:-${DEPLOY_USER:-root}}"
 PASS="${POSITIONAL[2]:-${DEPLOY_PASS:-}}"
 
-hypersdk_parse_target HOST USER
-if [ -z "$HOST" ] && hypersdk_load_deploy_last "$REPO_DIR"; then
+transiva_parse_target HOST USER
+if [ -z "$HOST" ] && transiva_load_deploy_last "$REPO_DIR"; then
     HOST="${HOST:-}"
     info "Using .deploy-last → ${USER}@${HOST}"
 fi
@@ -89,9 +89,9 @@ fi
 [[ "$TRANSIVA_PORT" =~ ^[0-9]+$ ]] || error "TRANSIVA_PORT must be numeric"
 [[ "$HOST" =~ ^[A-Za-z0-9.:-]+$ ]] || error "invalid host: $HOST"
 
-hypersdk_preflight_deploy_sources "$REPO_DIR"
+transiva_preflight_deploy_sources "$REPO_DIR"
 command -v ssh &>/dev/null || error "ssh is required"
-hypersdk_preflight_remote_tools "$([ -n "$PASS" ] && echo true || echo false)"
+transiva_preflight_remote_tools "$([ -n "$PASS" ] && echo true || echo false)"
 
 SUDO=""
 [ "$USER" != "root" ] && SUDO="sudo"
@@ -140,7 +140,7 @@ if $DRY_RUN; then
     exit 0
 fi
 
-hypersdk_build_metadata "$REPO_DIR"
+transiva_build_metadata "$REPO_DIR"
 deploy_ui_banner "Remote Deploy" "${HYPERSDK_VERSION} (${HYPERSDK_COMMIT}) → ${USER}@${HOST}"
 deploy_ui_kv "🎯" "Target" "${USER}@${HOST}"
 deploy_ui_kv "🔐" "Auth" "$([ -n "$PASS" ] && echo 'password' || echo 'SSH key')"
@@ -176,7 +176,7 @@ deploy_ui_step_finish
 
 if $REBUILD_WEB; then
     step "Build: React dashboard (npm, local)"
-    hypersdk_build_dashboard "$REPO_DIR" || error "dashboard build failed"
+    transiva_build_dashboard "$REPO_DIR" || error "dashboard build failed"
     deploy_ui_step_finish
 fi
 [ -f "$REPO_DIR/daemon/dashboard/static-react/index.html" ] \
@@ -321,5 +321,5 @@ info "Dashboard title: ${TITLE#<title>}"
 [ "$HEALTH" = "200" ] || error "health check returned '${HEALTH}' — see: ssh ${USER}@${HOST} journalctl -u transivad"
 [ "$DASH" = "200" ] || error "dashboard returned '${DASH}'"
 
-hypersdk_save_deploy_last "$REPO_DIR" "$HOST" "$USER" "full"
+transiva_save_deploy_last "$REPO_DIR" "$HOST" "$USER" "full"
 info "Dashboard: ${SCHEME}://${HOST}:${TRANSIVA_PORT}/web/dashboard/"

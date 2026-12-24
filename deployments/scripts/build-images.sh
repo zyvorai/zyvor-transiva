@@ -4,8 +4,8 @@
 set -euo pipefail
 
 # ==============================================================================
-# HyperSDK Container Image Build Script
-# Builds Docker/Podman images for all HyperSDK components
+# Transiva Container Image Build Script
+# Builds Docker/Podman images for all Transiva components
 # ==============================================================================
 
 # Colors for output
@@ -51,7 +51,7 @@ usage() {
     cat << EOF
 Usage: $0 [OPTIONS]
 
-Build HyperSDK container images
+Build Transiva container images
 
 OPTIONS:
     -v, --version VERSION     Image version (default: git describe or 'dev')

@@ -1,5 +1,5 @@
 groups:
-  - name: hypersdk_alerts
+  - name: transiva_alerts
     interval: 30s
     rules:
       # Service availability
@@ -15,7 +15,7 @@ groups:
 
       # Job failures
       - alert: HighJobFailureRate
-        expr: rate(hypersdk_job_completions_total{status="failed"}[5m]) > 0.1
+        expr: rate(transiva_job_completions_total{status="failed"}[5m]) > 0.1
         for: 5m
         labels:
           severity: warning
@@ -25,7 +25,7 @@ groups:
           description: "Job failure rate is {{ $value | humanizePercentage }} over the last 5 minutes"
 
       - alert: JobStuckInRunning
-        expr: (time() - hypersdk_job_start_time{status="running"}) > 3600
+        expr: (time() - transiva_job_start_time{status="running"}) > 3600
         for: 10m
         labels:
           severity: warning
@@ -35,7 +35,7 @@ groups:
           description: "Job {{ $labels.job_id }} has been running for more than 1 hour"
 
       - alert: QueueBacklog
-        expr: hypersdk_job_queue_length > 100
+        expr: transiva_job_queue_length > 100
         for: 10m
         labels:
           severity: warning
@@ -46,7 +46,7 @@ groups:
 
       # HTTP performance
       - alert: HighHTTPLatency
-        expr: histogram_quantile(0.95, rate(hypersdk_http_request_duration_seconds_bucket[5m])) > 5
+        expr: histogram_quantile(0.95, rate(transiva_http_request_duration_seconds_bucket[5m])) > 5
         for: 5m
         labels:
           severity: warning
@@ -56,7 +56,7 @@ groups:
           description: "95th percentile HTTP latency is {{ $value }}s for {{ $labels.method }} {{ $labels.path }}"
 
       - alert: HighHTTPErrorRate
-        expr: rate(hypersdk_http_requests_total{status=~"5.."}[5m]) / rate(hypersdk_http_requests_total[5m]) > 0.05
+        expr: rate(transiva_http_requests_total{status=~"5.."}[5m]) / rate(transiva_http_requests_total[5m]) > 0.05
         for: 5m
         labels:
           severity: warning
@@ -67,7 +67,7 @@ groups:
 
       # Rate limiting
       - alert: HighRateLimitRejections
-        expr: rate(hypersdk_ratelimit_requests_rejected_total[5m]) > 10
+        expr: rate(transiva_ratelimit_requests_rejected_total[5m]) > 10
         for: 5m
         labels:
           severity: warning
@@ -109,7 +109,7 @@ groups:
 
       # Provider-specific
       - alert: ProviderAPIErrors
-        expr: rate(hypersdk_provider_api_errors_total[5m]) > 1
+        expr: rate(transiva_provider_api_errors_total[5m]) > 1
         for: 5m
         labels:
           severity: warning
@@ -120,7 +120,7 @@ groups:
 
       # Disk transfer
       - alert: SlowVMDKTransfer
-        expr: rate(hypersdk_vmdk_bytes_transferred_total[5m]) < 10485760
+        expr: rate(transiva_vmdk_bytes_transferred_total[5m]) < 10485760
         for: 15m
         labels:
           severity: warning
@@ -131,7 +131,7 @@ groups:
 
       # Database/Storage
       - alert: DatabaseConnectionPoolExhausted
-        expr: hypersdk_db_connections_in_use / hypersdk_db_connections_max > 0.9
+        expr: transiva_db_connections_in_use / transiva_db_connections_max > 0.9
         for: 5m
         labels:
           severity: warning
@@ -142,7 +142,7 @@ groups:
 
       # Authentication
       - alert: HighAuthFailureRate
-        expr: rate(hypersdk_auth_failures_total[5m]) > 5
+        expr: rate(transiva_auth_failures_total[5m]) > 5
         for: 5m
         labels:
           severity: warning
@@ -153,7 +153,7 @@ groups:
 
       # Secrets management
       - alert: SecretsManagerUnreachable
-        expr: hypersdk_secrets_manager_health == 0
+        expr: transiva_secrets_manager_health == 0
         for: 2m
         labels:
           severity: critical
@@ -164,7 +164,7 @@ groups:
 
       # Audit logging
       - alert: AuditLogWriteFailures
-        expr: rate(hypersdk_audit_log_write_failures_total[5m]) > 0.1
+        expr: rate(transiva_audit_log_write_failures_total[5m]) > 0.1
         for: 5m
         labels:
           severity: warning

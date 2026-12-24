@@ -2,9 +2,9 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 # =============================================================================
-# HyperSDK k3d Deployment Script
+# Transiva k3d Deployment Script
 # =============================================================================
-# Automatically creates a k3d cluster and deploys HyperSDK
+# Automatically creates a k3d cluster and deploys Transiva
 #
 # Usage:
 #   ./deploy-k3d.sh [OPTIONS]
@@ -160,7 +160,7 @@ fi
 # Main Script
 # =============================================================================
 
-log_info "HyperSDK k3d Deployment Script"
+log_info "Transiva k3d Deployment Script"
 echo ""
 echo "Configuration:"
 echo "  Cluster Name:  $CLUSTER_NAME"
@@ -262,13 +262,13 @@ stringData:
 EOF
 log_success "Secrets created (update with real credentials)"
 
-# Deploy HyperSDK
-log_info "Deploying HyperSDK ($ENVIRONMENT environment)..."
+# Deploy Transiva
+log_info "Deploying Transiva ($ENVIRONMENT environment)..."
 kubectl apply -k "$REPO_ROOT/deployments/kubernetes/overlays/$ENVIRONMENT"
-log_success "HyperSDK deployed"
+log_success "Transiva deployed"
 
 # Wait for deployment
-log_info "Waiting for HyperSDK to be ready..."
+log_info "Waiting for Transiva to be ready..."
 kubectl wait --for=condition=ready pod \
     -l app=hypervisord \
     -n transiva \
@@ -282,7 +282,7 @@ kubectl wait --for=condition=ready pod \
     kubectl logs -n transiva -l app=hypervisord --tail=50
     exit 1
 }
-log_success "HyperSDK is ready"
+log_success "Transiva is ready"
 
 # Deploy monitoring if requested
 if [ "$MONITORING" = true ]; then
@@ -311,7 +311,7 @@ echo ""
 if [ -n "$LB_IP" ]; then
     log_success "Deployment successful!"
     echo ""
-    echo "Access HyperSDK:"
+    echo "Access Transiva:"
     echo "  API:       http://$LB_IP/health"
     echo "  Status:    http://$LB_IP/status"
     echo "  Dashboard: http://$LB_IP/web/dashboard/"

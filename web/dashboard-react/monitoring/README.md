@@ -73,10 +73,10 @@ The Grafana dashboards will be automatically provisioned and available immediate
 **Key Queries**:
 ```promql
 # p95 job duration
-histogram_quantile(0.95, rate(hypersdk_job_duration_seconds_bucket[5m]))
+histogram_quantile(0.95, rate(transiva_job_duration_seconds_bucket[5m]))
 
 # Average duration by provider
-avg by (provider) (rate(hypersdk_job_duration_seconds_sum[5m]) / rate(hypersdk_job_duration_seconds_count[5m]))
+avg by (provider) (rate(transiva_job_duration_seconds_sum[5m]) / rate(transiva_job_duration_seconds_count[5m]))
 ```
 
 ---
@@ -126,13 +126,13 @@ avg by (provider) (rate(hypersdk_job_duration_seconds_sum[5m]) / rate(hypersdk_j
 - **Severity**: warning
 - **Threshold**: >2 GB
 - **Duration**: 5 minutes
-- **Query**: `hypersdk_memory_bytes > 2147483648`
+- **Query**: `transiva_memory_bytes > 2147483648`
 
 #### CriticalMemoryUsage
 - **Severity**: critical
 - **Threshold**: >4 GB
 - **Duration**: 2 minutes
-- **Query**: `hypersdk_memory_bytes > 4294967296`
+- **Query**: `transiva_memory_bytes > 4294967296`
 
 #### GoroutineLeakSuspected
 - **Severity**: warning
@@ -170,13 +170,13 @@ avg by (provider) (rate(hypersdk_job_duration_seconds_sum[5m]) / rate(hypersdk_j
 - **Severity**: warning
 - **Threshold**: >5% error rate
 - **Duration**: 5 minutes
-- **Query**: `rate(hypersdk_http_errors_total[5m]) / rate(hypersdk_http_requests_total[5m]) > 0.05`
+- **Query**: `rate(transiva_http_errors_total[5m]) / rate(transiva_http_requests_total[5m]) > 0.05`
 
 #### SlowAPIResponses
 - **Severity**: warning
 - **Threshold**: p95 >1 second
 - **Duration**: 5 minutes
-- **Query**: `histogram_quantile(0.95, rate(hypersdk_http_response_time_seconds_bucket[5m])) > 1`
+- **Query**: `histogram_quantile(0.95, rate(transiva_http_response_time_seconds_bucket[5m])) > 1`
 
 ---
 
@@ -236,7 +236,7 @@ Edit `prometheus/alerts.yml` to customize thresholds:
 
 ```yaml
 - alert: HighMemoryUsage
-  expr: hypersdk_memory_bytes > 2147483648  # Change to your threshold
+  expr: transiva_memory_bytes > 2147483648  # Change to your threshold
   for: 5m                                    # Change alert duration
 ```
 
@@ -368,26 +368,26 @@ This prevents alert fatigue - you won't get both a warning AND critical alert fo
 
 ```promql
 # Current active jobs
-hypersdk_jobs_active
+transiva_jobs_active
 
 # Job completion rate (per hour)
-rate(hypersdk_jobs_completed_total[5m]) * 3600
+rate(transiva_jobs_completed_total[5m]) * 3600
 
 # Success rate percentage
 (
-  rate(hypersdk_jobs_completed_total[5m])
+  rate(transiva_jobs_completed_total[5m])
   /
-  (rate(hypersdk_jobs_completed_total[5m]) + rate(hypersdk_jobs_failed_total[5m]))
+  (rate(transiva_jobs_completed_total[5m]) + rate(transiva_jobs_failed_total[5m]))
 ) * 100
 
 # Average job duration
-rate(hypersdk_job_duration_seconds_sum[5m]) / rate(hypersdk_job_duration_seconds_count[5m])
+rate(transiva_job_duration_seconds_sum[5m]) / rate(transiva_job_duration_seconds_count[5m])
 
 # Jobs by provider
-sum by (provider) (hypersdk_provider_jobs_total)
+sum by (provider) (transiva_provider_jobs_total)
 
 # p99 response time in milliseconds
-histogram_quantile(0.99, rate(hypersdk_http_response_time_seconds_bucket[5m])) * 1000
+histogram_quantile(0.99, rate(transiva_http_response_time_seconds_bucket[5m])) * 1000
 ```
 
 ### Exporting Dashboards
@@ -673,7 +673,7 @@ prometheus:
 curl http://localhost:8080/metrics | grep transiva
 
 # Query specific metric in Prometheus
-curl 'http://localhost:9090/api/v1/query?query=hypersdk_jobs_active'
+curl 'http://localhost:9090/api/v1/query?query=transiva_jobs_active'
 ```
 
 **Fix**:
@@ -692,36 +692,36 @@ All metrics exposed by HyperSDK daemon:
 
 | Metric | Type | Description |
 |--------|------|-------------|
-| `hypersdk_jobs_active` | Gauge | Current number of running jobs |
-| `hypersdk_jobs_completed_total` | Counter | Total completed jobs |
-| `hypersdk_jobs_failed_total` | Counter | Total failed jobs |
-| `hypersdk_jobs_pending` | Gauge | Jobs waiting in queue |
-| `hypersdk_job_duration_seconds` | Histogram | Job execution duration |
-| `hypersdk_queue_length` | Gauge | Current queue length |
+| `transiva_jobs_active` | Gauge | Current number of running jobs |
+| `transiva_jobs_completed_total` | Counter | Total completed jobs |
+| `transiva_jobs_failed_total` | Counter | Total failed jobs |
+| `transiva_jobs_pending` | Gauge | Jobs waiting in queue |
+| `transiva_job_duration_seconds` | Histogram | Job execution duration |
+| `transiva_queue_length` | Gauge | Current queue length |
 
 ### HTTP Metrics
 
 | Metric | Type | Description |
 |--------|------|-------------|
-| `hypersdk_http_requests_total` | Counter | Total HTTP requests |
-| `hypersdk_http_errors_total` | Counter | Total HTTP errors |
-| `hypersdk_http_response_time_seconds` | Histogram | HTTP response time |
+| `transiva_http_requests_total` | Counter | Total HTTP requests |
+| `transiva_http_errors_total` | Counter | Total HTTP errors |
+| `transiva_http_response_time_seconds` | Histogram | HTTP response time |
 
 ### System Metrics
 
 | Metric | Type | Description |
 |--------|------|-------------|
-| `hypersdk_memory_bytes` | Gauge | Memory usage in bytes |
-| `hypersdk_cpu_usage` | Gauge | CPU usage percentage |
-| `hypersdk_goroutines` | Gauge | Number of goroutines |
-| `hypersdk_websocket_clients` | Gauge | Active WebSocket connections |
+| `transiva_memory_bytes` | Gauge | Memory usage in bytes |
+| `transiva_cpu_usage` | Gauge | CPU usage percentage |
+| `transiva_goroutines` | Gauge | Number of goroutines |
+| `transiva_websocket_clients` | Gauge | Active WebSocket connections |
 
 ### Provider Metrics
 
 | Metric | Type | Description |
 |--------|------|-------------|
-| `hypersdk_provider_jobs_total` | Counter | Jobs per provider |
-| `hypersdk_provider_jobs_failed` | Counter | Failed jobs per provider |
+| `transiva_provider_jobs_total` | Counter | Jobs per provider |
+| `transiva_provider_jobs_failed` | Counter | Failed jobs per provider |
 
 ---
 
@@ -746,22 +746,22 @@ Use recording rules for frequently queried metrics:
 
 ```yaml
 groups:
-  - name: hypersdk_recording_rules
+  - name: transiva_recording_rules
     interval: 30s
     rules:
       # Pre-calculate success rate
       - record: transiva:job_success_rate
         expr: |
-          rate(hypersdk_jobs_completed_total[5m])
+          rate(transiva_jobs_completed_total[5m])
           /
-          (rate(hypersdk_jobs_completed_total[5m]) + rate(hypersdk_jobs_failed_total[5m]))
+          (rate(transiva_jobs_completed_total[5m]) + rate(transiva_jobs_failed_total[5m]))
 
       # Pre-calculate average duration
       - record: transiva:job_duration_avg
         expr: |
-          rate(hypersdk_job_duration_seconds_sum[5m])
+          rate(transiva_job_duration_seconds_sum[5m])
           /
-          rate(hypersdk_job_duration_seconds_count[5m])
+          rate(transiva_job_duration_seconds_count[5m])
 ```
 
 Then use in dashboards:

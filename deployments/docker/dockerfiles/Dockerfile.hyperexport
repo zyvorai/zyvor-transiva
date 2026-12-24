@@ -1,6 +1,6 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
-# Multi-stage Dockerfile for HyperSDK hyperexport CLI tool
+# Multi-stage Dockerfile for Transiva hyperexport CLI tool
 # Standalone VM export tool for interactive and scriptable use
 
 # ==============================================================================
@@ -46,10 +46,10 @@ RUN ls -lh hyperexport
 # ==============================================================================
 FROM registry.fedoraproject.org/fedora-minimal:43
 
-LABEL maintainer="HyperSDK Team"
-LABEL org.opencontainers.image.title="HyperSDK hyperexport"
+LABEL maintainer="Transiva Team"
+LABEL org.opencontainers.image.title="Transiva hyperexport"
 LABEL org.opencontainers.image.description="Standalone VM export CLI tool for multi-cloud environments"
-LABEL org.opencontainers.image.source="https://github.com/ssahani/transiva"
+LABEL org.opencontainers.image.source="https://github.com/zyvorai/zyvor-transiva"
 LABEL org.opencontainers.image.base.name="registry.fedoraproject.org/fedora-minimal:43"
 
 # Install runtime dependencies

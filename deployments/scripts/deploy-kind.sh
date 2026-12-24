@@ -2,9 +2,9 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 # =============================================================================
-# HyperSDK kind Deployment Script
+# Transiva kind Deployment Script
 # =============================================================================
-# Deploy HyperSDK to kind (Kubernetes in Docker) for upstream-like testing
+# Deploy Transiva to kind (Kubernetes in Docker) for upstream-like testing
 #
 # Usage:
 #   ./deploy-kind.sh [OPTIONS]
@@ -139,7 +139,7 @@ done
 # Main Script
 # =============================================================================
 
-log_info "HyperSDK kind Deployment Script"
+log_info "Transiva kind Deployment Script"
 echo ""
 echo "Configuration:"
 echo "  Cluster Name:  $CLUSTER_NAME"
@@ -308,13 +308,13 @@ kubectl create secret generic vsphere-credentials \
     -n transiva --dry-run=client -o yaml | kubectl apply -f -
 log_success "Secrets created (update with real credentials)"
 
-# Deploy HyperSDK
-log_info "Deploying HyperSDK ($ENVIRONMENT environment)..."
+# Deploy Transiva
+log_info "Deploying Transiva ($ENVIRONMENT environment)..."
 kubectl apply -k "$REPO_ROOT/deployments/kubernetes/overlays/$ENVIRONMENT"
-log_success "HyperSDK deployed"
+log_success "Transiva deployed"
 
 # Wait for deployment
-log_info "Waiting for HyperSDK to be ready..."
+log_info "Waiting for Transiva to be ready..."
 kubectl wait --for=condition=ready pod \
     -l app=hypervisord \
     -n transiva \
@@ -326,7 +326,7 @@ kubectl wait --for=condition=ready pod \
     kubectl logs -n transiva -l app=hypervisord --tail=50
     exit 1
 }
-log_success "HyperSDK is ready"
+log_success "Transiva is ready"
 
 # Get service info
 echo ""
@@ -344,7 +344,7 @@ if [ "$INSTALL_METALLB" = true ]; then
     if [ -n "$LB_IP" ]; then
         log_success "LoadBalancer IP assigned: $LB_IP"
         echo ""
-        echo "Access HyperSDK:"
+        echo "Access Transiva:"
         echo "  Health:    curl http://$LB_IP/health"
         echo "  Status:    curl http://$LB_IP/status | jq"
         echo "  Dashboard: open http://$LB_IP/web/dashboard/"

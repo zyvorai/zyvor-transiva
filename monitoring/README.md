@@ -48,9 +48,9 @@ Provides a high-level view of the HyperSDK service:
 - **Rate Limiting**: Rejection rates
 
 **Key Metrics**:
-- `hypersdk_jobs_total{status}` - Total jobs by status
-- `hypersdk_http_requests_total` - HTTP request counter
-- `hypersdk_http_request_duration_seconds` - Request latency histogram
+- `transiva_jobs_total{status}` - Total jobs by status
+- `transiva_http_requests_total` - HTTP request counter
+- `transiva_http_request_duration_seconds` - Request latency histogram
 - `process_resident_memory_bytes` - Memory usage
 - `process_cpu_seconds_total` - CPU usage
 - `go_goroutines` - Goroutine count
@@ -69,11 +69,11 @@ Detailed job execution metrics:
 - **Jobs by Provider**: AWS, Azure, GCP breakdown
 
 **Key Metrics**:
-- `hypersdk_job_duration_seconds` - Job execution time histogram
-- `hypersdk_job_completions_total{status}` - Job completion counter
-- `hypersdk_job_progress{status}` - Current job progress (0-100)
-- `hypersdk_job_queue_length` - Queue backlog
-- `hypersdk_vmdk_bytes_transferred_total` - VMDK transfer counter
+- `transiva_job_duration_seconds` - Job execution time histogram
+- `transiva_job_completions_total{status}` - Job completion counter
+- `transiva_job_progress{status}` - Current job progress (0-100)
+- `transiva_job_queue_length` - Queue backlog
+- `transiva_vmdk_bytes_transferred_total` - VMDK transfer counter
 
 ## Alert Rules
 
@@ -148,32 +148,32 @@ Detailed job execution metrics:
 
 ```prometheus
 # Job counters
-hypersdk_jobs_total{status, provider}
-hypersdk_job_completions_total{status}
+transiva_jobs_total{status, provider}
+transiva_job_completions_total{status}
 
 # Job duration
-hypersdk_job_duration_seconds{bucket, le}
+transiva_job_duration_seconds{bucket, le}
 
 # Job progress
-hypersdk_job_progress{job_id, status}
+transiva_job_progress{job_id, status}
 
 # Queue metrics
-hypersdk_job_queue_length
-hypersdk_job_start_time{job_id, status}
+transiva_job_queue_length
+transiva_job_start_time{job_id, status}
 ```
 
 ### HTTP Metrics
 
 ```prometheus
 # Request counters
-hypersdk_http_requests_total{method, path, status}
+transiva_http_requests_total{method, path, status}
 
 # Request duration
-hypersdk_http_request_duration_seconds{method, path, bucket, le}
+transiva_http_request_duration_seconds{method, path, bucket, le}
 
 # Request size
-hypersdk_http_request_size_bytes{method, path, bucket, le}
-hypersdk_http_response_size_bytes{method, path, bucket, le}
+transiva_http_request_size_bytes{method, path, bucket, le}
+transiva_http_response_size_bytes{method, path, bucket, le}
 ```
 
 ### Resource Metrics
@@ -194,56 +194,56 @@ go_memstats_heap_objects
 
 ```prometheus
 # Rate limit rejections
-hypersdk_ratelimit_requests_rejected_total{user}
+transiva_ratelimit_requests_rejected_total{user}
 
 # Per-user limits
-hypersdk_ratelimit_user_limit{user}
+transiva_ratelimit_user_limit{user}
 ```
 
 ### Provider Metrics
 
 ```prometheus
 # Provider API calls
-hypersdk_provider_api_calls_total{provider, operation}
+transiva_provider_api_calls_total{provider, operation}
 
 # Provider API errors
-hypersdk_provider_api_errors_total{provider, operation, error_type}
+transiva_provider_api_errors_total{provider, operation, error_type}
 
 # Provider API duration
-hypersdk_provider_api_duration_seconds{provider, operation}
+transiva_provider_api_duration_seconds{provider, operation}
 ```
 
 ### Transfer Metrics
 
 ```prometheus
 # VMDK transfer
-hypersdk_vmdk_bytes_transferred_total{vm_name}
-hypersdk_vmdk_transfer_duration_seconds{vm_name}
+transiva_vmdk_bytes_transferred_total{vm_name}
+transiva_vmdk_transfer_duration_seconds{vm_name}
 ```
 
 ### Authentication Metrics
 
 ```prometheus
 # Auth attempts
-hypersdk_auth_attempts_total{method}
-hypersdk_auth_failures_total{method, reason}
-hypersdk_auth_sessions_active
+transiva_auth_attempts_total{method}
+transiva_auth_failures_total{method, reason}
+transiva_auth_sessions_active
 ```
 
 ### Secrets Management Metrics
 
 ```prometheus
 # Secrets operations
-hypersdk_secrets_operations_total{backend, operation}
-hypersdk_secrets_manager_health{backend}
+transiva_secrets_operations_total{backend, operation}
+transiva_secrets_manager_health{backend}
 ```
 
 ### Audit Log Metrics
 
 ```prometheus
 # Audit events
-hypersdk_audit_events_total{event_type, status}
-hypersdk_audit_log_write_failures_total
+transiva_audit_events_total{event_type, status}
+transiva_audit_log_write_failures_total
 ```
 
 ## Configuration
@@ -434,7 +434,7 @@ import (
 var (
     jobsTotal = promauto.NewCounterVec(
         prometheus.CounterOpts{
-            Name: "hypersdk_jobs_total",
+            Name: "transiva_jobs_total",
             Help: "Total number of jobs",
         },
         []string{"status", "provider"},
@@ -442,7 +442,7 @@ var (
 
     jobDuration = promauto.NewHistogramVec(
         prometheus.HistogramOpts{
-            Name: "hypersdk_job_duration_seconds",
+            Name: "transiva_job_duration_seconds",
             Help: "Job execution duration",
             Buckets: prometheus.ExponentialBuckets(1, 2, 10),
         },
@@ -517,14 +517,14 @@ Pre-compute expensive queries:
 
 ```yaml
 groups:
-  - name: hypersdk_recording_rules
+  - name: transiva_recording_rules
     interval: 1m
     rules:
-      - record: job:hypersdk_job_duration_seconds:p95
-        expr: histogram_quantile(0.95, rate(hypersdk_job_duration_seconds_bucket[5m]))
+      - record: job:transiva_job_duration_seconds:p95
+        expr: histogram_quantile(0.95, rate(transiva_job_duration_seconds_bucket[5m]))
 
-      - record: job:hypersdk_http_requests:rate5m
-        expr: rate(hypersdk_http_requests_total[5m])
+      - record: job:transiva_http_requests:rate5m
+        expr: rate(transiva_http_requests_total[5m])
 ```
 
 ### Federated Prometheus

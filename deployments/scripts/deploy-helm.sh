@@ -2,7 +2,7 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-# HyperSDK Helm Deployment Script
+# Transiva Helm Deployment Script
 # Quick deployment to various Kubernetes environments
 
 set -e
@@ -19,7 +19,7 @@ NC='\033[0m' # No Color
 RELEASE_NAME="${RELEASE_NAME:-transiva}"
 NAMESPACE="${NAMESPACE:-transiva}"
 CHART_PATH="${CHART_PATH:-deployments/helm/transiva}"
-REPO_URL="https://ssahani.github.io/transiva/helm-charts"
+REPO_CHART="oci://ghcr.io/zyvorai/charts/transiva"
 USE_REPO="${USE_REPO:-false}"
 
 # Logging functions
@@ -48,7 +48,7 @@ usage() {
     cat <<EOF
 Usage: $0 [environment] [options]
 
-Deploy HyperSDK to Kubernetes using Helm.
+Deploy Transiva to Kubernetes using Helm.
 
 Environments:
     k3d         - k3d local development cluster
@@ -125,18 +125,6 @@ check_prerequisites() {
     log_info "Current Kubernetes context: ${current_context}"
 }
 
-# Add Helm repository
-add_helm_repo() {
-    if helm repo list | grep -q "^transiva"; then
-        log_info "Helm repository already added, updating..."
-        helm repo update transiva
-    else
-        log_info "Adding HyperSDK Helm repository..."
-        helm repo add transiva "${REPO_URL}"
-        helm repo update transiva
-    fi
-}
-
 # Get values file for environment
 get_values_file() {
     local env="$1"
@@ -190,7 +178,7 @@ build_helm_command() {
 
     # Chart source
     if [ "${USE_REPO}" = "true" ]; then
-        cmd="${cmd} transiva/transiva"
+        cmd="${cmd} ${REPO_CHART}"
         if [ -n "${CHART_VERSION}" ]; then
             cmd="${cmd} --version ${CHART_VERSION}"
         fi
@@ -234,16 +222,13 @@ build_helm_command() {
     echo "${cmd}"
 }
 
-# Deploy HyperSDK
+# Deploy Transiva
 deploy() {
     local env="$1"
 
-    log_step "Deploying HyperSDK to ${env} environment..."
+    log_step "Deploying Transiva to ${env} environment..."
 
     # Add repository if using repo
-    if [ "${USE_REPO}" = "true" ]; then
-        add_helm_repo
-    fi
 
     # Build and execute Helm command
     local helm_cmd=$(build_helm_command "${env}")
@@ -330,7 +315,7 @@ show_access_info() {
     echo "  helm get values ${RELEASE_NAME} -n ${NAMESPACE}"
     echo ""
     echo "  # Upgrade deployment"
-    echo "  helm upgrade ${RELEASE_NAME} transiva/transiva -n ${NAMESPACE}"
+    echo "  helm upgrade ${RELEASE_NAME} ${REPO_CHART} -n ${NAMESPACE}"
     echo ""
     echo "  # Uninstall"
     echo "  helm uninstall ${RELEASE_NAME} -n ${NAMESPACE}"
@@ -422,7 +407,7 @@ main() {
 
     echo ""
     echo "========================================"
-    echo "  HyperSDK Helm Deployment"
+    echo "  Transiva Helm Deployment"
     echo "========================================"
     echo ""
 

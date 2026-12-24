@@ -95,71 +95,71 @@ func (mc *MetricsCollector) GetMetrics() string {
 	var metrics string
 
 	// Help and type annotations
-	metrics += "# HELP hypersdk_migrations_total Total number of migrations attempted\n"
-	metrics += "# TYPE hypersdk_migrations_total counter\n"
-	metrics += fmt.Sprintf("hypersdk_migrations_total %d\n", mc.migrationsTotal)
+	metrics += "# HELP transiva_migrations_total Total number of migrations attempted\n"
+	metrics += "# TYPE transiva_migrations_total counter\n"
+	metrics += fmt.Sprintf("transiva_migrations_total %d\n", mc.migrationsTotal)
 
-	metrics += "# HELP hypersdk_migrations_succeeded Total number of successful migrations\n"
-	metrics += "# TYPE hypersdk_migrations_succeeded counter\n"
-	metrics += fmt.Sprintf("hypersdk_migrations_succeeded %d\n", mc.migrationsSucceeded)
+	metrics += "# HELP transiva_migrations_succeeded Total number of successful migrations\n"
+	metrics += "# TYPE transiva_migrations_succeeded counter\n"
+	metrics += fmt.Sprintf("transiva_migrations_succeeded %d\n", mc.migrationsSucceeded)
 
-	metrics += "# HELP hypersdk_migrations_failed Total number of failed migrations\n"
-	metrics += "# TYPE hypersdk_migrations_failed counter\n"
-	metrics += fmt.Sprintf("hypersdk_migrations_failed %d\n", mc.migrationsFailed)
+	metrics += "# HELP transiva_migrations_failed Total number of failed migrations\n"
+	metrics += "# TYPE transiva_migrations_failed counter\n"
+	metrics += fmt.Sprintf("transiva_migrations_failed %d\n", mc.migrationsFailed)
 
-	metrics += "# HELP hypersdk_migrations_active Current number of active migrations\n"
-	metrics += "# TYPE hypersdk_migrations_active gauge\n"
-	metrics += fmt.Sprintf("hypersdk_migrations_active %d\n", mc.activeMigrations)
+	metrics += "# HELP transiva_migrations_active Current number of active migrations\n"
+	metrics += "# TYPE transiva_migrations_active gauge\n"
+	metrics += fmt.Sprintf("transiva_migrations_active %d\n", mc.activeMigrations)
 
-	metrics += "# HELP hypersdk_export_duration_seconds Total export duration in seconds\n"
-	metrics += "# TYPE hypersdk_export_duration_seconds counter\n"
-	metrics += fmt.Sprintf("hypersdk_export_duration_seconds %.2f\n", mc.exportDurationTotal)
+	metrics += "# HELP transiva_export_duration_seconds Total export duration in seconds\n"
+	metrics += "# TYPE transiva_export_duration_seconds counter\n"
+	metrics += fmt.Sprintf("transiva_export_duration_seconds %.2f\n", mc.exportDurationTotal)
 
-	metrics += "# HELP hypersdk_conversion_duration_seconds Total conversion duration in seconds\n"
-	metrics += "# TYPE hypersdk_conversion_duration_seconds counter\n"
-	metrics += fmt.Sprintf("hypersdk_conversion_duration_seconds %.2f\n", mc.conversionDurationTotal)
+	metrics += "# HELP transiva_conversion_duration_seconds Total conversion duration in seconds\n"
+	metrics += "# TYPE transiva_conversion_duration_seconds counter\n"
+	metrics += fmt.Sprintf("transiva_conversion_duration_seconds %.2f\n", mc.conversionDurationTotal)
 
-	metrics += "# HELP hypersdk_upload_duration_seconds Total upload duration in seconds\n"
-	metrics += "# TYPE hypersdk_upload_duration_seconds counter\n"
-	metrics += fmt.Sprintf("hypersdk_upload_duration_seconds %.2f\n", mc.uploadDurationTotal)
+	metrics += "# HELP transiva_upload_duration_seconds Total upload duration in seconds\n"
+	metrics += "# TYPE transiva_upload_duration_seconds counter\n"
+	metrics += fmt.Sprintf("transiva_upload_duration_seconds %.2f\n", mc.uploadDurationTotal)
 
-	metrics += "# HELP hypersdk_migration_duration_seconds Total migration duration in seconds\n"
-	metrics += "# TYPE hypersdk_migration_duration_seconds counter\n"
-	metrics += fmt.Sprintf("hypersdk_migration_duration_seconds %.2f\n", mc.migrationDurationTotal)
+	metrics += "# HELP transiva_migration_duration_seconds Total migration duration in seconds\n"
+	metrics += "# TYPE transiva_migration_duration_seconds counter\n"
+	metrics += fmt.Sprintf("transiva_migration_duration_seconds %.2f\n", mc.migrationDurationTotal)
 
-	metrics += "# HELP hypersdk_bytes_exported_total Total bytes exported\n"
-	metrics += "# TYPE hypersdk_bytes_exported_total counter\n"
-	metrics += fmt.Sprintf("hypersdk_bytes_exported_total %d\n", mc.bytesExported)
+	metrics += "# HELP transiva_bytes_exported_total Total bytes exported\n"
+	metrics += "# TYPE transiva_bytes_exported_total counter\n"
+	metrics += fmt.Sprintf("transiva_bytes_exported_total %d\n", mc.bytesExported)
 
-	metrics += "# HELP hypersdk_bytes_converted_total Total bytes converted\n"
-	metrics += "# TYPE hypersdk_bytes_converted_total counter\n"
-	metrics += fmt.Sprintf("hypersdk_bytes_converted_total %d\n", mc.bytesConverted)
+	metrics += "# HELP transiva_bytes_converted_total Total bytes converted\n"
+	metrics += "# TYPE transiva_bytes_converted_total counter\n"
+	metrics += fmt.Sprintf("transiva_bytes_converted_total %d\n", mc.bytesConverted)
 
-	metrics += "# HELP hypersdk_bytes_uploaded_total Total bytes uploaded\n"
-	metrics += "# TYPE hypersdk_bytes_uploaded_total counter\n"
-	metrics += fmt.Sprintf("hypersdk_bytes_uploaded_total %d\n", mc.bytesUploaded)
+	metrics += "# HELP transiva_bytes_uploaded_total Total bytes uploaded\n"
+	metrics += "# TYPE transiva_bytes_uploaded_total counter\n"
+	metrics += fmt.Sprintf("transiva_bytes_uploaded_total %d\n", mc.bytesUploaded)
 
 	// Provider breakdown
-	metrics += "# HELP hypersdk_migrations_by_provider Migrations by provider\n"
-	metrics += "# TYPE hypersdk_migrations_by_provider counter\n"
+	metrics += "# HELP transiva_migrations_by_provider Migrations by provider\n"
+	metrics += "# TYPE transiva_migrations_by_provider counter\n"
 	for provider, count := range mc.providerCounts {
-		metrics += fmt.Sprintf("hypersdk_migrations_by_provider{provider=\"%s\"} %d\n", provider, count)
+		metrics += fmt.Sprintf("transiva_migrations_by_provider{provider=\"%s\"} %d\n", provider, count)
 	}
 
 	// Uptime
 	uptime := time.Since(mc.startTime).Seconds()
-	metrics += "# HELP hypersdk_uptime_seconds Uptime in seconds\n"
-	metrics += "# TYPE hypersdk_uptime_seconds counter\n"
-	metrics += fmt.Sprintf("hypersdk_uptime_seconds %.2f\n", uptime)
+	metrics += "# HELP transiva_uptime_seconds Uptime in seconds\n"
+	metrics += "# TYPE transiva_uptime_seconds counter\n"
+	metrics += fmt.Sprintf("transiva_uptime_seconds %.2f\n", uptime)
 
 	// Success rate
 	var successRate float64
 	if mc.migrationsTotal > 0 {
 		successRate = float64(mc.migrationsSucceeded) / float64(mc.migrationsTotal) * 100
 	}
-	metrics += "# HELP hypersdk_success_rate_percent Migration success rate percentage\n"
-	metrics += "# TYPE hypersdk_success_rate_percent gauge\n"
-	metrics += fmt.Sprintf("hypersdk_success_rate_percent %.2f\n", successRate)
+	metrics += "# HELP transiva_success_rate_percent Migration success rate percentage\n"
+	metrics += "# TYPE transiva_success_rate_percent gauge\n"
+	metrics += fmt.Sprintf("transiva_success_rate_percent %.2f\n", successRate)
 
 	// Average durations
 	var avgExportDuration, avgConversionDuration, avgUploadDuration, avgMigrationDuration float64
@@ -170,21 +170,21 @@ func (mc *MetricsCollector) GetMetrics() string {
 		avgMigrationDuration = mc.migrationDurationTotal / float64(mc.migrationsSucceeded)
 	}
 
-	metrics += "# HELP hypersdk_avg_export_duration_seconds Average export duration in seconds\n"
-	metrics += "# TYPE hypersdk_avg_export_duration_seconds gauge\n"
-	metrics += fmt.Sprintf("hypersdk_avg_export_duration_seconds %.2f\n", avgExportDuration)
+	metrics += "# HELP transiva_avg_export_duration_seconds Average export duration in seconds\n"
+	metrics += "# TYPE transiva_avg_export_duration_seconds gauge\n"
+	metrics += fmt.Sprintf("transiva_avg_export_duration_seconds %.2f\n", avgExportDuration)
 
-	metrics += "# HELP hypersdk_avg_conversion_duration_seconds Average conversion duration in seconds\n"
-	metrics += "# TYPE hypersdk_avg_conversion_duration_seconds gauge\n"
-	metrics += fmt.Sprintf("hypersdk_avg_conversion_duration_seconds %.2f\n", avgConversionDuration)
+	metrics += "# HELP transiva_avg_conversion_duration_seconds Average conversion duration in seconds\n"
+	metrics += "# TYPE transiva_avg_conversion_duration_seconds gauge\n"
+	metrics += fmt.Sprintf("transiva_avg_conversion_duration_seconds %.2f\n", avgConversionDuration)
 
-	metrics += "# HELP hypersdk_avg_upload_duration_seconds Average upload duration in seconds\n"
-	metrics += "# TYPE hypersdk_avg_upload_duration_seconds gauge\n"
-	metrics += fmt.Sprintf("hypersdk_avg_upload_duration_seconds %.2f\n", avgUploadDuration)
+	metrics += "# HELP transiva_avg_upload_duration_seconds Average upload duration in seconds\n"
+	metrics += "# TYPE transiva_avg_upload_duration_seconds gauge\n"
+	metrics += fmt.Sprintf("transiva_avg_upload_duration_seconds %.2f\n", avgUploadDuration)
 
-	metrics += "# HELP hypersdk_avg_migration_duration_seconds Average total migration duration in seconds\n"
-	metrics += "# TYPE hypersdk_avg_migration_duration_seconds gauge\n"
-	metrics += fmt.Sprintf("hypersdk_avg_migration_duration_seconds %.2f\n", avgMigrationDuration)
+	metrics += "# HELP transiva_avg_migration_duration_seconds Average total migration duration in seconds\n"
+	metrics += "# TYPE transiva_avg_migration_duration_seconds gauge\n"
+	metrics += fmt.Sprintf("transiva_avg_migration_duration_seconds %.2f\n", avgMigrationDuration)
 
 	return metrics
 }
