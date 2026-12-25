@@ -15,6 +15,29 @@
 
 ![Export with Transiva, convert with h2kvm](docs/ux/readme-how-it-works.jpg)
 
+## Web dashboard
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/ux/dashboard/overview-dark.webp">
+  <img src="docs/ux/dashboard/overview-light.webp" alt="Dashboard overview with sample data: a live connection marker and counts of 2 active, 4 completed, 1 queued and 1 failed export, above the activity chart and connection status.">
+</picture>
+
+The daemon's dashboard: export counts and activity, updated live. Screenshots use sample data.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/ux/dashboard/jobs-dark.webp">
+  <img src="docs/ux/dashboard/jobs-light.webp" alt="Jobs page with sample data: vSphere and Nutanix export jobs that are pending, running, completed and failed, with progress, duration and a Cancel button on running jobs.">
+</picture>
+
+**Jobs:** search and filter exports, follow their progress and cancel running ones.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/ux/dashboard/export-dark.webp">
+  <img src="docs/ux/dashboard/export-light.webp" alt="New export page on the vSphere tab: the Connect to vSphere form, the first of three steps before VM discovery and export options.">
+</picture>
+
+**New export:** connect to vSphere or Nutanix Prism, discover VMs, then choose export options.
+
 <a id="60-second-quick-start"></a>
 
 ## Quickstart
