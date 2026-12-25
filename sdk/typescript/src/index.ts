@@ -9,13 +9,10 @@
 
 import { Transiva } from './client';
 export { Transiva };
-export { HyperSDK } from './client';
-export type { TransivaConfig, HyperSDKConfig } from './client';
+export type { TransivaConfig } from './client';
 
+export { JobStatus, ExportFormat, ExportMethod } from './models';
 export type {
-  JobStatus,
-  ExportFormat,
-  ExportMethod,
   VCenterConfig,
   ExportOptions,
   JobDefinition,
@@ -42,7 +39,6 @@ export type {
 
 export {
   TransivaError,
-  HyperSDKError,
   AuthenticationError,
   JobNotFoundError,
   APIError,

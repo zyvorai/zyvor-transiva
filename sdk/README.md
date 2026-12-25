@@ -67,6 +67,31 @@ const jobId = await client.submitJob({
 
 ---
 
+## Migrating from 2.x to 3.0
+
+Version 3.0.0 of both SDKs removes the `HyperSDK` names. There are no aliases, so rename them in your code. Behaviour is unchanged.
+
+| Removed | Use instead | SDK |
+|---------|-------------|-----|
+| `HyperSDK` | `Transiva` | Python, TypeScript |
+| `AsyncHyperSDK` | `AsyncTransiva` | Python |
+| `HyperSDKError` | `TransivaError` | Python, TypeScript |
+| `HyperSDKConfig` | `TransivaConfig` | TypeScript |
+
+```python
+# 2.x
+from transiva import HyperSDK, HyperSDKError
+# 3.0
+from transiva import Transiva, TransivaError
+```
+
+```typescript
+// 2.x
+import { HyperSDK, HyperSDKError, HyperSDKConfig } from '@transiva/client';
+// 3.0
+import { Transiva, TransivaError, TransivaConfig } from '@transiva/client';
+```
+
 ## Features
 
 Both SDKs provide complete coverage of the Transiva API:

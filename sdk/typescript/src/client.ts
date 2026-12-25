@@ -822,7 +822,3 @@ export class Transiva {
 }
 
 export default Transiva;
-
-/** @deprecated use Transiva */
-export { Transiva as HyperSDK };
-export type HyperSDKConfig = TransivaConfig;

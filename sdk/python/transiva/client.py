@@ -1118,9 +1118,5 @@ class Transiva:
         self.close()
 
 
-# Alias for backward compatibility
+# AsyncTransiva is currently the synchronous client under another name.
 AsyncTransiva = Transiva  # TODO: Implement true async client with aiohttp
-
-# Deprecated names, kept so existing code keeps working.
-HyperSDK = Transiva
-AsyncHyperSDK = AsyncTransiva

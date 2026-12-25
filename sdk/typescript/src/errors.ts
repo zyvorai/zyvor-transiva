@@ -51,6 +51,3 @@ export class WebSocketError extends TransivaError {
     this.name = 'WebSocketError';
   }
 }
-
-/** @deprecated use TransivaError */
-export { TransivaError as HyperSDKError };

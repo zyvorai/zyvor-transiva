@@ -6,15 +6,24 @@
 # ==============================================================================
 # Build Stage
 # ==============================================================================
-FROM golang:1.27-alpine AS builder
+FROM --platform=$BUILDPLATFORM tonistiigi/xx:1.10.0 AS xx
+
+# Compiles on the build host and cross-compiles for the target platform
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS builder
 
 # Install build dependencies
+COPY --from=xx / /
 RUN apk add --no-cache \
     git \
     make \
+    clang \
+    lld
+
+# C toolchain and libraries for the target platform (needed by SQLite)
+ARG TARGETPLATFORM
+RUN xx-apk add --no-cache \
     gcc \
-    musl-dev \
-    sqlite-dev
+    musl-dev
 
 WORKDIR /build
 
@@ -30,11 +39,10 @@ COPY . .
 ARG VERSION=dev
 ARG COMMIT_SHA=unknown
 ARG BUILD_DATE
-ARG TARGETARCH=amd64
 
 # Link statically: this stage uses musl and the runtime image uses glibc, so a
 # dynamically linked binary cannot start there.
-RUN CGO_ENABLED=1 GOOS=linux GOARCH=${TARGETARCH} go build \
+RUN CGO_ENABLED=1 xx-go build \
     -tags netgo,osusergo,sqlite_omit_load_extension \
     -ldflags="-s -w -linkmode external -extldflags '-static' \
     -X main.version=${VERSION} \
@@ -42,7 +50,8 @@ RUN CGO_ENABLED=1 GOOS=linux GOARCH=${TARGETARCH} go build \
     -X main.buildDate=${BUILD_DATE}" \
     -o hypervisord \
     -trimpath \
-    ./cmd/hypervisord
+    ./cmd/hypervisord \
+    && xx-verify --static hypervisord
 
 # Verify the binary was built
 RUN ls -lh hypervisord
