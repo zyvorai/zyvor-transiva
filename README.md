@@ -1,12 +1,9 @@
 <div align="center">
 
-<img src="daemon/dashboard/static-react/zyvor-mark.svg" width="88" alt="Zyvor" />
-
-# Transiva
-
-**Export virtual machines from VMware vSphere and Nutanix AHV as jobs.**
-
-A CLI, a REST API and a web dashboard. No guest agent.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/social/transiva-banner-dark.png">
+  <img src="docs/social/transiva-banner-light.png" width="840" alt="Transiva: export virtual machines as jobs, from VMware vSphere and Nutanix AHV.">
+</picture>
 
 [![CI](https://github.com/zyvorai/zyvor-transiva/actions/workflows/ci.yml/badge.svg)](https://github.com/zyvorai/zyvor-transiva/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/zyvorai/zyvor-transiva?label=release&color=0071e3)](https://github.com/zyvorai/zyvor-transiva/releases)
