@@ -1,41 +1,78 @@
 <div align="center">
 
-<img src="docs/assets/hero.svg" width="100%" alt="Transiva: export virtual machines as jobs, from VMware vSphere and Nutanix AHV.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/social/transiva-hero-still.jpg">
+  <img src="docs/social/transiva-hero.gif" width="100%" alt="Transiva: move VMs off VMware vSphere and Nutanix AHV. Discover them, export their disks as jobs, verify the artifacts, and hand off to h2kvm for conversion to KVM.">
+</picture>
+
+### Get your VMs out of VMware vSphere and Nutanix AHV, as export jobs you can watch and artifacts you can check.
 
 [![CI](https://github.com/zyvorai/zyvor-transiva/actions/workflows/ci.yml/badge.svg)](https://github.com/zyvorai/zyvor-transiva/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/zyvorai/zyvor-transiva?label=release&color=0071e3)](https://github.com/zyvorai/zyvor-transiva/releases)
 [![License: Zyvor Production Licence v2.0](https://img.shields.io/badge/license-Zyvor_Production_Licence_v2.0-0071e3)](LICENSE)
 
-<a href="#quickstart">Quickstart</a> &nbsp;·&nbsp; [Documentation](docs/documentation-map.md) &nbsp;·&nbsp; [REST API](openapi.yaml) &nbsp;·&nbsp; [Editions](docs/editions.md)
+<a href="#quickstart">Quickstart</a> &nbsp;·&nbsp; <a href="#see-it">Screenshots</a> &nbsp;·&nbsp; <a href="#how-it-works">Architecture</a> &nbsp;·&nbsp; [Documentation](docs/documentation-map.md) &nbsp;·&nbsp; [REST API](openapi.yaml) &nbsp;·&nbsp; [Editions](docs/editions.md)
 
 </div>
 
 Transiva is for teams moving virtual machines off VMware vSphere or Nutanix AHV: it discovers them and exports their disks, one at a time from a CLI or as jobs from a daemon with a REST API and web dashboard. Converting the disks to run on KVM is a separate step.
 
-![Export with Transiva, convert with h2kvm](docs/ux/readme-how-it-works.jpg)
-
-## Web dashboard
+## From clone to discovered VMs
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/ux/dashboard/overview-dark.webp">
-  <img src="docs/ux/dashboard/overview-light.webp" alt="Dashboard overview with sample data: a live connection marker and counts of 2 active, 4 completed, 1 queued and 1 failed export, above the activity chart and connection status.">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/social/transiva-quickstart-still.png">
+  <img src="docs/social/transiva-quickstart.gif" width="100%" alt="Terminal recording: make build, then transivaexport connects, finds 4 virtual machines, one is selected, pre-export validation passes with one warning and the OVF export starts; then the daemon answers /status with zero jobs.">
 </picture>
 
-The daemon's dashboard: export counts and activity, updated live. Screenshots use sample data.
+<sub>Output copied from the CI job that runs the Quickstart below against govmomi's simulated vCenter. The simulator cannot export disks, so the recording stops where the export starts.</sub>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/ux/dashboard/jobs-dark.webp">
-  <img src="docs/ux/dashboard/jobs-light.webp" alt="Jobs page with sample data: vSphere and Nutanix export jobs that are pending, running, completed and failed, with progress, duration and a Cancel button on running jobs.">
-</picture>
+## What you get
 
-**Jobs:** search and filter exports, follow their progress and cancel running ones.
+<table>
+<tr>
+<td width="33%" valign="top">🔎 <b>Discover first</b><br>List and inspect VMs through the provider API before you export.</td>
+<td width="33%" valign="top">🔀 <b>Two sources, one tool</b><br>vSphere and <a href="docs/nutanix.md">Nutanix AHV</a>, from the same CLI and daemon.</td>
+<td width="33%" valign="top">📋 <b>Jobs for fleets</b><br><code>transivad</code> queues exports and reports progress over a <a href="openapi.yaml">REST API</a> and dashboard.</td>
+</tr>
+<tr>
+<td width="33%" valign="top">🔁 <b>Retried downloads</b><br>A dropped vSphere download is retried from the bytes already written.</td>
+<td width="33%" valign="top">✅ <b>Checkable output</b><br>Manifests with SHA-256 checksums, <a href="docs/artifact-verification.md">offline checks and Ed25519 signatures</a>.</td>
+<td width="33%" valign="top">🧊 <b>Offline artifacts</b><br>No guest agent; source disks are not modified. <code>-power-off</code> shuts a running VM down first.</td>
+</tr>
+<tr>
+<td width="33%" valign="top">🧰 <b>Batch and filters</b><br><code>-batch</code>, <code>-filter</code>, <code>-folder</code>, <code>-dry-run</code> and <code>-validate-only</code> on the CLI.</td>
+<td width="33%" valign="top">📈 <b>Metrics</b><br>Prometheus metrics at <a href="docs/authentication.md#metrics"><code>/metrics</code></a>, behind the API key.</td>
+<td width="33%" valign="top">🔗 <b>Hand-off</b><br>Convert with <a href="https://github.com/zyvorai/zyvor-h2kvm">h2kvm</a>, inspect guests with <a href="https://github.com/zyvorai/zyvor-guestkit">GuestKit</a>. <a href="docs/suite-fit.md">Where it fits</a></td>
+</tr>
+</table>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/ux/dashboard/export-dark.webp">
-  <img src="docs/ux/dashboard/export-light.webp" alt="New export page on the vSphere tab: the Connect to vSphere form, the first of three steps before VM discovery and export options.">
-</picture>
+<a id="see-it"></a>
 
-**New export:** connect to vSphere or Nutanix Prism, discover VMs, then choose export options.
+## See it
+
+The daemon's web dashboard, with sample data.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/ux/dashboard/overview-dark.webp"><img src="docs/ux/dashboard/overview-light.webp" alt="Dashboard overview with sample data: counts of active, completed, queued and failed exports, above the activity chart and connection status."></picture>
+
+| Jobs: follow progress, cancel running exports | New export: connect, discover, choose options |
+|:---:|:---:|
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/ux/dashboard/jobs-dark.webp"><img src="docs/ux/dashboard/jobs-light.webp" alt="Jobs page with sample data: vSphere and Nutanix export jobs with status, progress and duration."></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/ux/dashboard/export-dark.webp"><img src="docs/ux/dashboard/export-light.webp" alt="New export page on the vSphere tab: the Connect to vSphere form."></picture> |
+
+## How it works
+
+```mermaid
+flowchart LR
+    CLI["transivaexport<br/>CLI"] --> P
+    UI["Web dashboard<br/>REST clients"] --> D["transivad<br/>API · job queue"]
+    D --> P["Export providers"]
+    P -->|"vSphere API"| V[("vCenter / ESXi")]
+    P -->|"Prism Central API<br/>NFS mounts + qemu-img"| N[("Nutanix AHV")]
+    P --> A["Disks and descriptors<br/>OVF · OVA · qcow2 · raw<br/>artifact-manifest.json"]
+    A --> VER["Offline verify and sign"]
+    A -.->|separate step| K["h2kvm → KVM"]
+```
+
+vSphere exports produce OVF or OVA; Nutanix exports convert disks from your NFS-mounted storage containers to qcow2 or raw. The CLI writes the manifest with `-manifest`.
 
 <a id="60-second-quick-start"></a>
 
@@ -68,27 +105,23 @@ The dashboard is at <http://localhost:8080/web/dashboard/>. Signing in to it nee
 
 Containers and Kubernetes: [deployments/](deployments/README.md). Prebuilt binaries: [Releases](https://github.com/zyvorai/zyvor-transiva/releases).
 
-## What you get
-
-| Feature | What it does |
-|---|---|
-| **Discover first** | List and inspect VMs through the provider API before you export. |
-| **One tool, two sources** | vSphere and Nutanix AHV, from the same CLI and daemon. [Nutanix](docs/nutanix.md) |
-| **Jobs for fleets** | Interactive CLI for one-offs; the `transivad` daemon and REST API for many VMs. [OpenAPI](openapi.yaml) |
-| **Retried downloads** | A dropped vSphere download is retried from the bytes already written. |
-| **Offline artifacts** | No guest agent, and source disks are not modified. The CLI can shut a running VM down first (`-power-off`). |
-| **Verifiable output** | Manifests with checksums, and offline checks and signatures. [Verification](docs/artifact-verification.md) |
-| **Metrics** | Prometheus metrics at `/metrics`, behind the API key. [Metrics](docs/authentication.md#metrics) |
-
 <a id="binaries"></a>
 
 `make build` produces `transivaexport` (the CLI) and `transivad` (the daemon), plus the same programs under their legacy names `hyperexport` and `hypervisord`.
 
-Transiva handles discovery and export. Conversion is a separate step with [h2kvm](https://github.com/zyvorai/zyvor-h2kvm), and guest inspection with [GuestKit](https://github.com/zyvorai/zyvor-guestkit): [where it fits](docs/suite-fit.md).
+## Status and limits
+
+- **Two sources**: VMware vSphere and Nutanix AHV.
+- **Full exports only**: no changed-block tracking and no multi-provider dashboard.
+- **No conversion built in** for the hand-off to KVM: use [h2kvm](https://github.com/zyvorai/zyvor-h2kvm).
+- **Nutanix** needs the storage containers mounted over NFS and `qemu-img` on the export host.
+- **A verification pass** means the files match the manifest. It does not mean the guest boots ([what it checks](docs/artifact-verification.md)).
+- **Dashboard sign-in** needs a Linux build with PAM.
+- **The v0.2.0 daemon container image does not start**; use a later release or build from source.
 
 <a id="why-teams-start-here"></a><a id="enterprise"></a>
 
-This repository covers two source platforms. [Transiva Platform](https://zyvor.dev/transiva?utm_source=github&utm_medium=transiva&utm_campaign=readme_edition) is the enterprise edition; see [what is different](docs/editions.md).
+[Transiva Platform](https://zyvor.dev/transiva?utm_source=github&utm_medium=transiva&utm_campaign=readme_edition), the enterprise edition, adds more sources, built-in conversion, company sign-in and supported releases: [what is different](docs/editions.md).
 
 ## Documentation
 
@@ -100,10 +133,6 @@ This repository covers two source platforms. [Transiva Platform](https://zyvor.d
 | Project | [Changelog](CHANGELOG.md) · [Support and related](docs/support-and-related.md) · [Security](SECURITY.md) |
 
 <a id="related-repos"></a>
-
-## Maturity
-
-> **Maturity (honest):** this repository covers **two sources** and **full exports** (no CBT, no multi-provider dashboard). More sources, built-in conversion, company sign-in and supported releases are [**Transiva Platform**](#enterprise).
 
 ## Licence
 
