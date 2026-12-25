@@ -4,7 +4,7 @@ Production-ready Kubernetes deployment for Transiva using Kustomize with environ
 
 ## Before you deploy
 
-The overlays use `ghcr.io/zyvorai/transiva-hypervisord` (development: `latest`, staging: `main`, production: `0.2.1`). The `base` manifests alone reference `transiva/hypervisord`, which is not a published image, so deploy through an overlay. Every API route except `/health` needs an API key: create it before or after deploying (restart the deployment if after) with `kubectl create secret generic transiva-api-key --from-literal=api-key="$(openssl rand -hex 32)" -n transiva`, and send it as `X-API-Key`. The same key protects `/metrics` on port 8080; the ServiceMonitor in `monitoring/` reads it from that secret.
+The overlays use `ghcr.io/zyvorai/transiva-hypervisord` (development: `latest`, staging: `main`, production: `0.3.0`). The `base` manifests alone reference `transiva/hypervisord`, which is not a published image, so deploy through an overlay. Every API route except `/health` needs an API key: create it before or after deploying (restart the deployment if after) with `kubectl create secret generic transiva-api-key --from-literal=api-key="$(openssl rand -hex 32)" -n transiva`, and send it as `X-API-Key`. The same key protects `/metrics` on port 8080; the ServiceMonitor in `monitoring/` reads it from that secret.
 
 ## Quick Start
 
