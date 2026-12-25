@@ -18,6 +18,10 @@ TypeScript/JavaScript client library for the Transiva VM migration and export pl
   - H2KVM conversion
   - **Carbon-aware scheduling** (NEW in v2.0)
 
+## Upgrading to 3.0
+
+The `HyperSDK` names were removed. See the [migration table](../README.md#migrating-from-2x-to-30).
+
 ## Installation
 
 The SDK is not published to a package registry; install it from this repository.

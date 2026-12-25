@@ -1,6 +1,6 @@
 {
   "name": "@transiva/client",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "TypeScript client library for Transiva VM migration platform with carbon-aware scheduling",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

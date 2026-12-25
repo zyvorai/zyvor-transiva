@@ -9,7 +9,7 @@ with open("README.md", "r", encoding="utf-8") as fh:
 
 setup(
     name="transiva",
-    version="1.0.0",
+    version="3.0.0",
     author="ZyvorAI Labs Private Limited",
     author_email="info@zyvor.dev",
     description="Python client library for Transiva VM migration platform",

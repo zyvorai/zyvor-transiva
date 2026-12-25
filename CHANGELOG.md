@@ -12,8 +12,16 @@ All notable changes to Transiva are recorded here. The format follows
 - Config files: `vcenter_url`, `daemon_addr`, `download_workers`, `chunk_size`, `retry_*`, `log_level`, `progress_style`, `show_eta`, `refresh_rate` and `connection_pool` were silently ignored.
 - The web dashboard is compiled into the daemon, so it is served from any working directory and from the container image.
 - Build, install and packaging scripts no longer refer to commands that are not in this repository.
+- SDK examples failed: `ExportFormat` was not exported from the Python package, and TypeScript exported `JobStatus`, `ExportFormat` and `ExportMethod` as types only.
+- `make docker-build` built a command that does not exist.
+- `Dockerfile.transivad` produced a binary that could not start on its base image.
+
+### Added
+- `linux/arm64` container images alongside `linux/amd64`. The Dockerfiles now need BuildKit.
 
 ### Changed
+- **Breaking:** Python and TypeScript SDKs 3.0.0 remove `HyperSDK`, `AsyncHyperSDK`, `HyperSDKError` and `HyperSDKConfig`. Use `Transiva`, `AsyncTransiva`, `TransivaError` and `TransivaConfig`. See [sdk/README.md](sdk/README.md#migrating-from-2x-to-30).
+- **Breaking:** `make docker-build` builds the `transivad` daemon image.
 - **Breaking:** a `daemon_addr` in a config file now takes effect. `0.0.0.0:8080`, as in the example, listens on all interfaces where the daemon previously stayed on localhost. `connection_pool.enabled: true` also takes effect.
 - **Breaking:** manifests record `transiva_version` instead of `hypersdk_version`. Old manifests are still read. Go: `ManifestMetadata.TransivaVersion`, `nutanix.ClientConfigFromTransiva`.
 - Environment variables are now `TRANSIVA_*`. The old `HYPERSDK_*` names still work and are deprecated.

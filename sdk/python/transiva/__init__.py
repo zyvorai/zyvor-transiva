@@ -6,10 +6,11 @@ Transiva Python Client
 VM migration and export platform client library.
 """
 
-from .client import Transiva, AsyncTransiva, HyperSDK, AsyncHyperSDK
+from .client import Transiva, AsyncTransiva
 from .models import (
     JobDefinition,
     JobStatus,
+    ExportFormat,
     Job,
     JobProgress,
     JobResult,
@@ -25,21 +26,18 @@ from .models import (
 )
 from .exceptions import (
     TransivaError,
-    HyperSDKError,
     AuthenticationError,
     JobNotFoundError,
     APIError,
 )
 
-__version__ = "2.0.0"
+__version__ = "3.0.0"
 __all__ = [
     "Transiva",
     "AsyncTransiva",
-    "HyperSDK",
-    "AsyncHyperSDK",
-    "HyperSDKError",
     "JobDefinition",
     "JobStatus",
+    "ExportFormat",
     "Job",
     "JobProgress",
     "JobResult",

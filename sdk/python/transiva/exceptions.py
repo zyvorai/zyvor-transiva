@@ -35,7 +35,3 @@ class ValidationError(TransivaError):
 class WebSocketError(TransivaError):
     """WebSocket connection error."""
     pass
-
-
-# Deprecated name, kept so existing code keeps working.
-HyperSDKError = TransivaError
