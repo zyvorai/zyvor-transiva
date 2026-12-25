@@ -19,8 +19,6 @@ spec:
             cpu: "2000m"
         env:
         # Production-specific environment variables
-        - name: DOWNLOAD_WORKERS
-          value: "5"
         - name: RETRY_ATTEMPTS
           value: "5"
 

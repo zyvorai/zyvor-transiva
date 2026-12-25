@@ -60,7 +60,7 @@ spec:
             - name: DOWNLOAD_WORKERS
               value: {{ .Values.config.downloadWorkers | quote }}
             - name: CHUNK_SIZE
-              value: {{ .Values.config.chunkSize | quote }}
+              value: {{ .Values.config.chunkSize | int64 | quote }}
             - name: RETRY_ATTEMPTS
               value: {{ .Values.config.retryAttempts | quote }}
             {{- if .Values.credentials.vsphere.enabled }}

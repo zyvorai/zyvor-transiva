@@ -8,7 +8,7 @@ data:
   log_level: {{ .Values.config.logLevel | quote }}
   daemon_addr: {{ .Values.config.daemonAddr | quote }}
   download_workers: {{ .Values.config.downloadWorkers | quote }}
-  chunk_size: {{ .Values.config.chunkSize | quote }}
+  chunk_size: {{ .Values.config.chunkSize | int64 | quote }}
   retry_attempts: {{ .Values.config.retryAttempts | quote }}
   retry_delay: {{ .Values.config.retryDelay | quote }}
   
@@ -21,7 +21,7 @@ data:
 
     # Download settings
     download_workers: {{ .Values.config.downloadWorkers }}
-    chunk_size: {{ .Values.config.chunkSize }}
+    chunk_size: {{ .Values.config.chunkSize | int64 }}
     retry_attempts: {{ .Values.config.retryAttempts }}
     retry_delay: {{ .Values.config.retryDelay | quote }}
 

@@ -5,6 +5,10 @@ All notable changes to Transiva are recorded here. The format follows
 
 ## [Unreleased]
 
+- Export directories are created with mode 0750 (was 0755), so other local users can no longer read exported disks. A service that reads exports must share the daemon's group.
+- The Helm chart defaults to image 0.2.1; 0.2.0 could not start. `chunk_size` renders as an integer.
+- The production Kustomize overlay applies again (`DOWNLOAD_WORKERS` was set twice) and uses 5 workers.
+
 ### Added
 - Prometheus metrics at `/metrics` on the API port, behind API authentication. Scrapers send the API key as `Authorization: Bearer <key>` or `X-API-Key`. On by default; turn off with `metrics.enabled: false` or `TRANSIVA_METRICS_ENABLED=false`.
 - Export job metrics (`transiva_jobs_total`, `transiva_job_duration_seconds`, `transiva_active_jobs`) are now recorded.

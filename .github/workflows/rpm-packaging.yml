@@ -107,7 +107,7 @@ jobs:
           # --noscripts because %post runs systemctl, which doesn't work in a
           # container with no running systemd -- this step only verifies the
           # package's file layout, not a functional daemon.
-          rpm -ivh --nodeps --noscripts ~/rpmbuild/RPMS/noarch/h2kvm-daemon-*.rpm
+          rpm -ivh --nodeps --noscripts --nosignature ~/rpmbuild/RPMS/noarch/h2kvm-daemon-*.rpm
 
           # Verify files were installed
           test -f /usr/lib/systemd/system/h2kvm.service || exit 1

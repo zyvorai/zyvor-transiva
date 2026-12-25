@@ -36,7 +36,7 @@ configMapGenerator:
   behavior: merge
   literals:
   - log_level=info
-  - download_workers=3
+  - download_workers=5
   - retry_attempts=5
 
 # Common annotations

@@ -184,7 +184,7 @@ jobs:
         # (libvirt-daemon, qemu-img, h2kvm user/group) installed.
         # --noscripts: %post runs systemctl, which doesn't work without a
         # running systemd. This step only verifies the package's file layout.
-        rpm -ivh --nodeps --noscripts ~/rpmbuild/RPMS/noarch/h2kvm-daemon-*.rpm
+        rpm -ivh --nodeps --noscripts --nosignature ~/rpmbuild/RPMS/noarch/h2kvm-daemon-*.rpm
         test -f /usr/lib/systemd/system/h2kvm.service || exit 1
         test -f /usr/lib/systemd/system/h2kvm@.service || exit 1
         echo "Daemon RPM installation verified"

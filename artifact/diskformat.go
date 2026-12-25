@@ -7,6 +7,8 @@ import (
 	"bytes"
 	"encoding/binary"
 	"io"
+	"math"
+	"math/bits"
 	"regexp"
 	"strings"
 )
@@ -133,11 +135,11 @@ func sniffVMDKDescriptor(h []byte) DiskSniff {
 // clampMul multiplies and clamps to int64 range so hostile headers cannot
 // produce negative sizes.
 func clampMul(v uint64, m uint64) int64 {
-	const max = uint64(1<<63 - 1)
-	if m != 0 && v > max/m {
-		return int64(max)
+	hi, lo := bits.Mul64(v, m)
+	if hi != 0 || lo > math.MaxInt64 {
+		return math.MaxInt64
 	}
-	return int64(v * m)
+	return int64(lo)
 }
 
 // printable strips control characters from header-derived strings before they

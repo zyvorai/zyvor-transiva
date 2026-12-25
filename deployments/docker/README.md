@@ -1,6 +1,6 @@
 # Docker Compose
 
-Builds the daemon from this repository and runs it with Redis, Prometheus and Grafana. Read the [deployment notes](../README.md#read-this-first) first: the published v0.2.0 image cannot start. Set `TRANSIVA_API_KEY` in `.env`: Prometheus is given the same key to scrape `/metrics`.
+Builds the daemon from this repository and runs it with Redis, Prometheus and Grafana. Read the [deployment notes](../README.md#read-this-first) first. Set `TRANSIVA_API_KEY` in `.env`: Prometheus is given the same key to scrape `/metrics`.
 
 ## Start
 
