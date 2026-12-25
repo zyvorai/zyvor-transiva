@@ -28,9 +28,6 @@ spec:
         app.kubernetes.io/component: daemon
         app.kubernetes.io/part-of: transiva
       annotations:
-        prometheus.io/scrape: "true"
-        prometheus.io/port: "8081"
-        prometheus.io/path: "/metrics"
         kubectl.kubernetes.io/default-container: hypervisord
 
     spec:
@@ -71,9 +68,6 @@ spec:
         ports:
         - name: http
           containerPort: 8080
-          protocol: TCP
-        - name: metrics
-          containerPort: 8081
           protocol: TCP
 
         env:

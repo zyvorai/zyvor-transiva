@@ -56,11 +56,9 @@ data:
     #     timeout: 30s
     #     retry_attempts: 3
 
-    # Metrics
+    # Prometheus metrics at /metrics on the API port, behind API authentication
     metrics:
       enabled: true
-      addr: "0.0.0.0:8081"
-      path: "/metrics"
 
     # Rate limiting
     rate_limiting:

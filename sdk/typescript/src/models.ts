@@ -22,7 +22,6 @@ export enum ExportFormat {
 }
 
 export enum ExportMethod {
-  CTL = 'ctl',
   GOVC = 'govc',
   OVFTOOL = 'ovftool',
   WEB = 'web',

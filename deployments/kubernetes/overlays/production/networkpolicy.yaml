@@ -62,7 +62,7 @@ spec:
           app: prometheus
     ports:
     - protocol: TCP
-      port: 8081
+      port: 8080
 
 ---
 # Allow egress to external services

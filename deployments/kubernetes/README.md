@@ -4,7 +4,7 @@ Production-ready Kubernetes deployment for Transiva using Kustomize with environ
 
 ## Before you deploy
 
-The overlays use `ghcr.io/zyvorai/transiva-hypervisord` (development: `latest`, staging: `main`, production: `0.2.1`). The `base` manifests alone reference `transiva/hypervisord`, which is not a published image, so deploy through an overlay. Every API route except `/health` needs an API key: create it before or after deploying (restart the deployment if after) with `kubectl create secret generic transiva-api-key --from-literal=api-key="$(openssl rand -hex 32)" -n transiva`, and send it as `X-API-Key`. The daemon serves no metrics, so `monitoring/` has nothing to scrape.
+The overlays use `ghcr.io/zyvorai/transiva-hypervisord` (development: `latest`, staging: `main`, production: `0.2.1`). The `base` manifests alone reference `transiva/hypervisord`, which is not a published image, so deploy through an overlay. Every API route except `/health` needs an API key: create it before or after deploying (restart the deployment if after) with `kubectl create secret generic transiva-api-key --from-literal=api-key="$(openssl rand -hex 32)" -n transiva`, and send it as `X-API-Key`. The same key protects `/metrics` on port 8080; the ServiceMonitor in `monitoring/` reads it from that secret.
 
 ## Quick Start
 
@@ -239,12 +239,9 @@ kubectl get all -n transiva
 # Forward API port
 kubectl port-forward -n transiva svc/hypervisord 8080:8080
 
-# Forward metrics port
-kubectl port-forward -n transiva svc/hypervisord 8081:8081
-
 # Access in another terminal
 curl http://localhost:8080/health
-curl http://localhost:8081/metrics
+curl -H "X-API-Key: $TRANSIVA_API_KEY" http://localhost:8080/metrics
 ```
 
 ### LoadBalancer (Cloud)
@@ -291,25 +288,21 @@ kubectl get prometheusrule -n transiva
 
 ### Metrics Endpoint
 
-Access metrics directly:
+`/metrics` is on the API port and needs the API key. Prometheus sends it as a bearer token, which the ServiceMonitor takes from the `transiva-api-key` secret. That key grants full API access. Turn the endpoint off with `metrics.enabled: false` in the config file, or `TRANSIVA_METRICS_ENABLED=false`.
 
 ```bash
-# Port-forward metrics
-kubectl port-forward -n transiva svc/hypervisord 8081:8081
+kubectl port-forward -n transiva svc/hypervisord 8080:8080
 
-# View metrics
-curl http://localhost:8081/metrics
+curl -H "X-API-Key: $TRANSIVA_API_KEY" http://localhost:8080/metrics
 ```
 
 ### Prometheus Alerts
 
 The PrometheusRule includes alerts for:
 - Service health (down, high error rate)
-- Job failures and backlog
+- Failing export jobs
+- API latency
 - Resource usage (CPU, memory, disk)
-- Provider connection issues
-- API performance degradation
-- Database performance
 
 ## Scaling
 

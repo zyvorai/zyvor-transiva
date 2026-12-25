@@ -32,7 +32,7 @@ type exportTemplate struct {
 	verify      bool
 }
 
-// Export templates (same as hyperctl)
+// Export templates
 var exportTemplates = []exportTemplate{
 	{
 		name:        "Quick Export",

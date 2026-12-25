@@ -26,8 +26,7 @@ services:
     hostname: hypervisord
 
     ports:
-      - "${DAEMON_PORT:-8080}:8080"     # REST API
-      - "${METRICS_PORT:-8081}:8081"    # Prometheus metrics
+      - "${DAEMON_PORT:-8080}:8080"     # REST API and /metrics
 
     environment:
       # Daemon configuration
@@ -78,7 +77,9 @@ services:
       - ${GOOGLE_CREDENTIALS_FILE:-/dev/null}:${GOOGLE_APPLICATION_CREDENTIALS:-/dev/null}:ro
 
     networks:
-      - transiva-net
+      transiva-net:
+        aliases:
+          - transiva  # the scrape target in monitoring/prometheus
 
     depends_on:
       redis:
@@ -149,17 +150,25 @@ services:
 
     volumes:
       - ../../monitoring/prometheus/prometheus.yaml:/etc/prometheus/prometheus.yml:ro
-      - ../../monitoring/prometheus/alerts.yaml:/etc/prometheus/alerts.yml:ro
+      - ../../monitoring/prometheus/alerts.yaml:/etc/prometheus/alerts.yaml:ro
       - prometheus-data:/prometheus
 
+    environment:
+      - TRANSIVA_API_KEY=${TRANSIVA_API_KEY:-}
+
+    # /metrics needs the API key: write it to the file Prometheus reads it from
+    entrypoint: ["/bin/sh", "-c"]
     command:
-      - '--config.file=/etc/prometheus/prometheus.yml'
-      - '--storage.tsdb.path=/prometheus'
-      - '--storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-15d}'
-      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
-      - '--web.console.templates=/usr/share/prometheus/consoles'
-      - '--web.enable-lifecycle'
-      - '--web.enable-admin-api'
+      - >-
+        printf '%s' "$$TRANSIVA_API_KEY" > /tmp/api_key &&
+        exec /bin/prometheus
+        --config.file=/etc/prometheus/prometheus.yml
+        --storage.tsdb.path=/prometheus
+        "--storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-15d}"
+        --web.console.libraries=/usr/share/prometheus/console_libraries
+        --web.console.templates=/usr/share/prometheus/consoles
+        --web.enable-lifecycle
+        --web.enable-admin-api
 
     networks:
       - transiva-net

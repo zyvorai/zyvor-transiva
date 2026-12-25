@@ -106,8 +106,7 @@ WORKDIR /data
 
 # Expose ports
 # 8080: REST API
-# 8081: Prometheus metrics
-EXPOSE 8080 8081
+EXPOSE 8080
 
 # Health check
 HEALTHCHECK --interval=30s \

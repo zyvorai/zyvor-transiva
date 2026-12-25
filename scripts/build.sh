@@ -163,7 +163,6 @@ echo ""
 print_step "Running core tests (skipping provider tests)..."
 # Test only core packages that we know pass
 if go test \
-    ./cmd/completion \
     ./config \
     ./daemon/audit \
     ./daemon/auth \

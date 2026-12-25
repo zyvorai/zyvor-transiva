@@ -124,7 +124,7 @@ check_docker() {
 
     # Check metrics endpoint
     log_check "Metrics endpoint"
-    if curl -sf http://localhost:8081/metrics > /dev/null; then
+    if curl -sf -H "X-API-Key: ${TRANSIVA_API_KEY:-}" http://localhost:8080/metrics > /dev/null; then
         check_success "Metrics endpoint responding"
     else
         check_failure "Metrics endpoint not responding"

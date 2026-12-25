@@ -64,7 +64,7 @@
       "pluginVersion": "8.0.0",
       "targets": [
         {
-          "expr": "count(kube_pod_info{namespace=\"transiva\", pod=~\"transiva-.*\"})",
+          "expr": "count(kube_pod_info{namespace=\"transiva\", pod=~\"hypervisord-.*\"})",
           "refId": "A"
         }
       ],
@@ -133,7 +133,7 @@
       "pluginVersion": "8.0.0",
       "targets": [
         {
-          "expr": "up{job=\"transiva\"}",
+          "expr": "up{job=\"hypervisord\"}",
           "refId": "A"
         }
       ],
@@ -201,7 +201,7 @@
       "pluginVersion": "8.0.0",
       "targets": [
         {
-          "expr": "rate(container_cpu_usage_seconds_total{namespace=\"transiva\", pod=~\"transiva-.*\"}[5m]) * 100",
+          "expr": "rate(container_cpu_usage_seconds_total{namespace=\"transiva\", pod=~\"hypervisord-.*\"}[5m]) * 100",
           "legendFormat": "{{pod}}",
           "refId": "A"
         }
@@ -306,7 +306,7 @@
       "pluginVersion": "8.0.0",
       "targets": [
         {
-          "expr": "transiva_total_jobs",
+          "expr": "sum(transiva_jobs_total{status=\"started\"})",
           "refId": "A"
         }
       ],
@@ -374,7 +374,7 @@
       "pluginVersion": "8.0.0",
       "targets": [
         {
-          "expr": "container_memory_usage_bytes{namespace=\"transiva\", pod=~\"transiva-.*\"}",
+          "expr": "container_memory_usage_bytes{namespace=\"transiva\", pod=~\"hypervisord-.*\"}",
           "legendFormat": "{{pod}}",
           "refId": "A"
         }
@@ -443,8 +443,8 @@
       "pluginVersion": "8.0.0",
       "targets": [
         {
-          "expr": "rate(transiva_http_requests_total[5m])",
-          "legendFormat": "{{method}} {{path}}",
+          "expr": "sum by (endpoint) (rate(transiva_api_requests_total[5m]))",
+          "legendFormat": "{{endpoint}}",
           "refId": "A"
         }
       ],
@@ -512,7 +512,7 @@
       "pluginVersion": "8.0.0",
       "targets": [
         {
-          "expr": "kube_pod_container_status_restarts_total{namespace=\"transiva\", pod=~\"transiva-.*\"}",
+          "expr": "kube_pod_container_status_restarts_total{namespace=\"transiva\", pod=~\"hypervisord-.*\"}",
           "legendFormat": "{{pod}}",
           "refId": "A"
         }
@@ -581,7 +581,7 @@
       "pluginVersion": "8.0.0",
       "targets": [
         {
-          "expr": "kubelet_volume_stats_used_bytes{namespace=\"transiva\", persistentvolumeclaim=~\"transiva-.*\"}",
+          "expr": "kubelet_volume_stats_used_bytes{namespace=\"transiva\", persistentvolumeclaim=~\"hypervisord-.*\"}",
           "legendFormat": "{{persistentvolumeclaim}}",
           "refId": "A"
         }

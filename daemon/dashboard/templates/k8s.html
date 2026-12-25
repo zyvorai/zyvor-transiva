@@ -459,7 +459,7 @@ SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
             </div>
 
             <div class="alert alert-info">
-                <strong>💡 Quick Start:</strong> Use <code>kubectl get backupjobs</code> to list all backup jobs, or use the hyperctl CLI: <code>hyperctl k8s -op backup-list</code>
+                <strong>💡 Quick Start:</strong> Use <code>kubectl get backupjobs</code> to list all backup jobs
             </div>
         </div>
 
@@ -553,7 +553,7 @@ SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
                                     <div class="icon">📦</div>
                                     <p>No backup jobs found</p>
                                     <p style="font-size: 0.875rem; margin-top: 10px;">
-                                        Create one with: <code>hyperctl k8s -op backup-create ...</code>
+                                        Create one with: <code>kubectl apply -f backupjob.yaml</code>
                                     </p>
                                 </div>
                             </td>
@@ -589,7 +589,7 @@ SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
                                     <div class="icon">⏰</div>
                                     <p>No backup schedules found</p>
                                     <p style="font-size: 0.875rem; margin-top: 10px;">
-                                        Create one with: <code>hyperctl k8s -op schedule-create ...</code>
+                                        Create one with: <code>kubectl apply -f backupschedule.yaml</code>
                                     </p>
                                 </div>
                             </td>
@@ -625,7 +625,7 @@ SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
                                     <div class="icon">♻️</div>
                                     <p>No restore jobs found</p>
                                     <p style="font-size: 0.875rem; margin-top: 10px;">
-                                        Create one with: <code>hyperctl k8s -op restore-create ...</code>
+                                        Create one with: <code>kubectl apply -f restorejob.yaml</code>
                                     </p>
                                 </div>
                             </td>

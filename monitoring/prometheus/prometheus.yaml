@@ -23,10 +23,14 @@ scrape_configs:
   - job_name: 'transiva'
     static_configs:
       - targets:
-          - 'transiva:9090'
+          - 'transiva:8080'
         labels:
           service: 'transiva'
           component: 'daemon'
+    # The daemon's API key; the compose files write it here
+    authorization:
+      type: Bearer
+      credentials_file: /tmp/api_key
 
   # Prometheus self-monitoring
   - job_name: 'prometheus'
@@ -57,14 +61,6 @@ scrape_configs:
         target_label: instance
       - target_label: __address__
         replacement: blackbox-exporter:9115
-
-# Storage configuration
-storage:
-  tsdb:
-    path: /prometheus/data
-    retention:
-      time: 30d
-      size: 50GB
 
 # Remote write (optional - for long-term storage)
 # remote_write:

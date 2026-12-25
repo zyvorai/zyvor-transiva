@@ -86,7 +86,6 @@ securityContext:
 service:
   type: ClusterIP
   port: 8080
-  metricsPort: 8081
   annotations: {}
 
 # Resource limits and requests
@@ -219,7 +218,7 @@ networkPolicy:
               network.openshift.io/policy-group: monitoring
       ports:
         - protocol: TCP
-          port: 8081
+          port: 8080
   egress:
     # Allow DNS
     - to:
@@ -248,8 +247,6 @@ env:
     value: "info"
   - name: DAEMON_ADDR
     value: "0.0.0.0:8080"
-  - name: METRICS_ADDR
-    value: "0.0.0.0:8081"
 
 # vSphere credentials (example - use Secrets in production)
 vsphere:
@@ -279,7 +276,6 @@ gcp:
 config:
   log_level: info
   daemon_addr: "0.0.0.0:8080"
-  metrics_addr: "0.0.0.0:8081"
   download_workers: 3
   database_path: /data/transiva.db
   exports_path: /exports

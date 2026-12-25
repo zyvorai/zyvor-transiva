@@ -29,10 +29,10 @@ func TestIntegration_FullCapabilityDetection(t *testing.T) {
 		t.Fatalf("Detection failed: %v", err)
 	}
 
-	// Verify we have all 4 methods detected
+	// Verify we have all 3 methods detected
 	caps := detector.GetCapabilities()
-	if len(caps) != 4 {
-		t.Errorf("Expected 4 capabilities, got %d", len(caps))
+	if len(caps) != 3 {
+		t.Errorf("Expected 3 capabilities, got %d", len(caps))
 	}
 
 	// Web should always be available
@@ -53,10 +53,9 @@ func TestIntegration_FullCapabilityDetection(t *testing.T) {
 
 	// Verify priorities are correct
 	expectedPriorities := map[ExportMethod]int{
-		ExportMethodCTL:     1,
-		ExportMethodGovc:    2,
-		ExportMethodOvftool: 3,
-		ExportMethodWeb:     4,
+		ExportMethodGovc:    1,
+		ExportMethodOvftool: 2,
+		ExportMethodWeb:     3,
 	}
 
 	for method, expectedPriority := range expectedPriorities {
@@ -171,7 +170,7 @@ func TestIntegration_ReDetection(t *testing.T) {
 		}
 
 		caps := detector.GetCapabilities()
-		if len(caps) != 4 {
+		if len(caps) != 3 {
 			t.Errorf("Detection %d: expected 4 capabilities, got %d", i, len(caps))
 		}
 

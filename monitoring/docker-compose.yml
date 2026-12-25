@@ -8,13 +8,21 @@ services:
   prometheus:
     image: prom/prometheus:latest
     container_name: transiva-prometheus
+    environment:
+      - TRANSIVA_API_KEY=${TRANSIVA_API_KEY:-}
+
+    # /metrics needs the API key: write it to the file Prometheus reads it from
+    entrypoint: ["/bin/sh", "-c"]
     command:
-      - '--config.file=/etc/prometheus/prometheus.yml'
-      - '--storage.tsdb.path=/prometheus'
-      - '--web.console.libraries=/usr/share/prometheus/console_libraries'
-      - '--web.console.templates=/usr/share/prometheus/consoles'
-      - '--storage.tsdb.retention.time=30d'
-      - '--web.enable-lifecycle'
+      - >-
+        printf '%s' "$$TRANSIVA_API_KEY" > /tmp/api_key &&
+        exec /bin/prometheus
+        --config.file=/etc/prometheus/prometheus.yml
+        --storage.tsdb.path=/prometheus
+        --web.console.libraries=/usr/share/prometheus/console_libraries
+        --web.console.templates=/usr/share/prometheus/consoles
+        --storage.tsdb.retention.time=30d
+        --web.enable-lifecycle
     ports:
       - "9090:9090"
     volumes:

@@ -62,8 +62,8 @@ func TestCreateExporter_UnavailableMethod(t *testing.T) {
 	// Don't detect anything, so methods are unavailable
 	factory := NewExporterFactory(detector, log)
 
-	// Try to create CTL exporter when it's not available
-	_, err := factory.CreateExporter(capabilities.ExportMethodCTL)
+	// Try to create a govc exporter when it's not available
+	_, err := factory.CreateExporter(capabilities.ExportMethodGovc)
 	if err == nil {
 		t.Error("Expected error when creating unavailable exporter")
 	}
@@ -81,7 +81,6 @@ func TestCreateExporter_AllMethods(t *testing.T) {
 
 	// Test all methods that are available
 	methods := []capabilities.ExportMethod{
-		capabilities.ExportMethodCTL,
 		capabilities.ExportMethodGovc,
 		capabilities.ExportMethodOvftool,
 		capabilities.ExportMethodWeb,
@@ -345,10 +344,6 @@ func TestIsAvailable(t *testing.T) {
 		{
 			name:   "web method",
 			method: capabilities.ExportMethodWeb,
-		},
-		{
-			name:   "ctl method",
-			method: capabilities.ExportMethodCTL,
 		},
 		{
 			name:   "govc method",

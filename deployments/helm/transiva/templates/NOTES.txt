@@ -40,8 +40,8 @@ Transiva has been deployed successfully!
 2. Check the API health:
   curl http://<service-url>:8080/health
 
-3. View metrics:
-  curl http://<service-url>:8081/metrics
+3. View metrics (same port and API key as the API):
+  curl -H "X-API-Key: $TRANSIVA_API_KEY" http://<service-url>:8080/metrics
 
 4. Check pod status:
   kubectl get pods -n {{ .Release.Namespace }} -l app.kubernetes.io/name={{ include "transiva.name" . }}
@@ -113,7 +113,14 @@ Autoscaling:
 
 Monitoring:
   ✓ ServiceMonitor enabled for Prometheus
-  Metrics available at: http://<service-url>:8081/metrics
+  {{- if not .Values.config.metrics.enabled }}
+  ✗ config.metrics.enabled is false, so no ServiceMonitor was created
+  {{- else if not .Values.monitoring.serviceMonitor.apiKeySecret.name }}
+  ! monitoring.serviceMonitor.apiKeySecret.name is empty: scrapes will get 401
+    unless API authentication is disabled
+  {{- else }}
+  Prometheus authenticates with secret {{ .Values.monitoring.serviceMonitor.apiKeySecret.name }}
+  {{- end }}
 {{- end }}
 
 {{- if .Values.networkPolicy.enabled }}

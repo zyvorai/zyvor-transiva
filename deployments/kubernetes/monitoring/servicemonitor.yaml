@@ -19,6 +19,7 @@ spec:
     matchLabels:
       app: hypervisord
       app.kubernetes.io/name: hypervisord
+      transiva.zyvor.ai/metrics: "true"
 
   # Namespace where the service resides
   namespaceSelector:
@@ -28,8 +29,14 @@ spec:
   # Endpoints to scrape
   endpoints:
   # Scrape metrics endpoint
-  - port: metrics
+  - port: http
     path: /metrics
+    # /metrics needs the API key, sent as "Authorization: Bearer <key>"
+    authorization:
+      type: Bearer
+      credentials:
+        name: transiva-api-key
+        key: api-key
     interval: 30s
     scrapeTimeout: 10s
     scheme: http

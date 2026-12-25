@@ -37,11 +37,9 @@ data:
     # Webhooks
     webhooks: {{ .Values.config.webhooks | toJson }}
 
-    # Metrics
+    # Prometheus metrics at /metrics on the API port
     metrics:
-      enabled: true
-      addr: {{ .Values.config.metricsAddr | quote }}
-      path: "/metrics"
+      enabled: {{ .Values.config.metrics.enabled }}
 
     # Rate limiting
     rate_limiting:

@@ -1,159 +1,73 @@
-# Prometheus alert rules for Transiva
-
 groups:
   - name: transiva_alerts
     interval: 30s
     rules:
-      # Job failure rate alert
-      - alert: HighJobFailureRate
-        expr: rate(transiva_jobs_failed_total[5m]) > 0.1
-        for: 5m
-        labels:
-          severity: warning
-          component: jobs
-        annotations:
-          summary: "High job failure rate detected"
-          description: "More than 10% of jobs are failing (current rate: {{ $value | humanize }})"
-
-      # Memory usage alert
-      - alert: HighMemoryUsage
-        expr: transiva_memory_bytes > 2147483648
-        for: 5m
-        labels:
-          severity: warning
-          component: system
-        annotations:
-          summary: "High memory usage"
-          description: "Memory usage above 2GB (current: {{ $value | humanizeBytes }})"
-
-      # Critical memory usage
-      - alert: CriticalMemoryUsage
-        expr: transiva_memory_bytes > 4294967296
-        for: 2m
-        labels:
-          severity: critical
-          component: system
-        annotations:
-          summary: "Critical memory usage"
-          description: "Memory usage above 4GB (current: {{ $value | humanizeBytes }})"
-
-      # Queue backlog alert
-      - alert: QueueBacklog
-        expr: transiva_queue_length > 50
-        for: 10m
-        labels:
-          severity: warning
-          component: jobs
-        annotations:
-          summary: "Job queue has significant backlog"
-          description: "Queue has more than 50 pending jobs (current: {{ $value }})"
-
-      # Critical queue backlog
-      - alert: CriticalQueueBacklog
-        expr: transiva_queue_length > 100
-        for: 5m
-        labels:
-          severity: critical
-          component: jobs
-        annotations:
-          summary: "Critical job queue backlog"
-          description: "Queue has more than 100 pending jobs (current: {{ $value }})"
-
-      # Service down alert
       - alert: TransivaDown
         expr: up{job="transiva"} == 0
         for: 1m
         labels:
           severity: critical
-          component: daemon
+          component: service
         annotations:
-          summary: "Transiva daemon is down"
-          description: "Transiva daemon is not responding to scrape requests"
+          summary: "Transiva service is down"
+          description: "Transiva on {{ $labels.instance }} has not been scraped for more than 1 minute (a wrong API key also causes this)"
 
-      # High HTTP error rate
-      - alert: HighHTTPErrorRate
-        expr: rate(transiva_http_errors_total[5m]) > 10
+      - alert: HighJobFailureRate
+        expr: increase(transiva_jobs_total{status="failed"}[15m]) > 5
         for: 5m
-        labels:
-          severity: warning
-          component: api
-        annotations:
-          summary: "High HTTP error rate"
-          description: "More than 10 HTTP errors per second (current: {{ $value | humanize }})"
-
-      # Slow HTTP responses
-      - alert: SlowHTTPResponses
-        expr: transiva_http_request_duration_seconds{quantile="0.95"} > 1
-        for: 10m
-        labels:
-          severity: warning
-          component: api
-        annotations:
-          summary: "Slow HTTP responses detected"
-          description: "95th percentile response time above 1 second (current: {{ $value }}s)"
-
-      # Goroutine leak detection
-      - alert: PossibleGoroutineLeak
-        expr: rate(transiva_goroutines[1h]) > 100
-        for: 30m
-        labels:
-          severity: warning
-          component: system
-        annotations:
-          summary: "Possible goroutine leak detected"
-          description: "Goroutine count increasing rapidly (rate: {{ $value | humanize }}/hour)"
-
-      # No job completions
-      - alert: NoJobCompletions
-        expr: rate(transiva_jobs_completed_total[30m]) == 0 and transiva_jobs_active > 0
-        for: 30m
         labels:
           severity: warning
           component: jobs
         annotations:
-          summary: "No jobs completing"
-          description: "Jobs are active but none have completed in 30 minutes"
+          summary: "Export jobs are failing"
+          description: "{{ $value }} {{ $labels.provider }} export jobs failed in the last 15 minutes"
 
-      # Provider errors
-      - alert: ProviderErrors
-        expr: sum by (provider) (rate(transiva_provider_errors_total[5m])) > 0.5
+      - alert: HighHTTPLatency
+        expr: histogram_quantile(0.95, sum by (le, endpoint) (rate(transiva_api_request_duration_seconds_bucket[5m]))) > 5
         for: 5m
         labels:
           severity: warning
-          component: provider
+          component: http
         annotations:
-          summary: "High error rate for provider {{ $labels.provider }}"
-          description: "Provider {{ $labels.provider }} experiencing errors (rate: {{ $value | humanize }}/s)"
+          summary: "High API latency"
+          description: "95th percentile latency is {{ $value }}s for {{ $labels.endpoint }}"
 
-      # Webhook failures
-      - alert: WebhookDeliveryFailures
-        expr: rate(transiva_webhook_failures_total[5m]) > 0.1
+      - alert: HighHTTPErrorRate
+        expr: sum(rate(transiva_api_requests_total{status_code=~"5.."}[5m])) / sum(rate(transiva_api_requests_total[5m])) > 0.05
         for: 5m
         labels:
           severity: warning
-          component: webhooks
+          component: http
         annotations:
-          summary: "Webhook delivery failures detected"
-          description: "Webhooks failing to deliver (rate: {{ $value | humanize }}/s)"
+          summary: "High API error rate"
+          description: "{{ $value | humanizePercentage }} of API requests failed over the last 5 minutes"
 
-      # Connection pool exhaustion
-      - alert: ConnectionPoolExhausted
-        expr: transiva_connection_pool_active >= transiva_connection_pool_max
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes{job="transiva"} > 2147483648
         for: 5m
         labels:
           severity: warning
-          component: connection_pool
+          component: resources
         annotations:
-          summary: "Connection pool exhausted"
-          description: "All connections in pool are active ({{ $value }} / {{ transiva_connection_pool_max }})"
+          summary: "High memory usage"
+          description: "Memory usage is {{ $value | humanize1024 }}B (>2GiB)"
 
-      # Disk space low (requires node exporter)
-      - alert: LowDiskSpace
-        expr: node_filesystem_avail_bytes{mountpoint="/var/lib/transiva"} / node_filesystem_size_bytes{mountpoint="/var/lib/transiva"} < 0.1
+      - alert: HighCPUUsage
+        expr: rate(process_cpu_seconds_total{job="transiva"}[5m]) * 100 > 80
         for: 10m
         labels:
           severity: warning
-          component: storage
+          component: resources
         annotations:
-          summary: "Low disk space on export storage"
-          description: "Less than 10% disk space available on /var/lib/transiva"
+          summary: "High CPU usage"
+          description: "CPU usage is {{ $value }}% of one core"
+
+      - alert: TooManyGoroutines
+        expr: go_goroutines{job="transiva"} > 10000
+        for: 10m
+        labels:
+          severity: warning
+          component: resources
+        annotations:
+          summary: "Too many goroutines"
+          description: "Number of goroutines is {{ $value }}"

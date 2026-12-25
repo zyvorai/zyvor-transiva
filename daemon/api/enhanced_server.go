@@ -10,6 +10,8 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"runtime"
+	"strconv"
 	"strings"
 	"time"
 
@@ -135,7 +137,7 @@ func NewEnhancedServer(manager *jobs.Manager, detector *capabilities.Detector, l
 	log.Info("job scheduler enabled")
 
 	// Set build info for metrics
-	metrics.SetBuildInfo("0.0.1", "go1.24")
+	metrics.SetBuildInfo("0.0.1", runtime.Version())
 
 	// Initialize WebSocket hub with shutdown context
 	es.wsHub = NewWSHub()
@@ -292,7 +294,8 @@ func (es *EnhancedServer) registerEnhancedRoutes() {
 	mux.HandleFunc("/jobs/logs/", es.handleGetJobLogs)
 	mux.HandleFunc("/jobs/eta/", es.handleGetJobETA)
 
-	// Prometheus metrics endpoint
+	// Prometheus metrics endpoint. It is not in authMiddleware's public list,
+	// so it needs the same credentials as the rest of the API.
 	if es.config.Metrics.Enabled {
 		mux.Handle("/metrics", promhttp.Handler())
 	}
@@ -581,7 +584,7 @@ func (es *EnhancedServer) loggingMiddleware(next http.Handler) http.Handler {
 			"duration", durationSeconds)
 
 		// Record metrics
-		metrics.RecordAPIRequest(r.Method, r.URL.Path, http.StatusText(rw.statusCode), durationSeconds)
+		metrics.RecordAPIRequest(methodLabel(r.Method), endpointLabel(r), strconv.Itoa(rw.statusCode), durationSeconds)
 
 		// Record system metrics
 		es.systemMetrics.RecordHTTPRequest()
@@ -590,6 +593,26 @@ func (es *EnhancedServer) loggingMiddleware(next http.Handler) http.Handler {
 			es.systemMetrics.RecordHTTPError()
 		}
 	})
+}
+
+// methodLabel and endpointLabel keep metric label values to a fixed set: the
+// request method and path are chosen by the client.
+func methodLabel(method string) string {
+	switch method {
+	case http.MethodGet, http.MethodHead, http.MethodPost, http.MethodPut,
+		http.MethodPatch, http.MethodDelete, http.MethodOptions:
+		return method
+	}
+	return "other"
+}
+
+// endpointLabel is the route pattern that ServeMux matched, never the raw path,
+// which can carry IDs, names or anything else.
+func endpointLabel(r *http.Request) string {
+	if r.Pattern == "" {
+		return "other"
+	}
+	return r.Pattern
 }
 
 // responseWriter wraps http.ResponseWriter to capture status code

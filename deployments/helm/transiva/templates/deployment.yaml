@@ -48,9 +48,6 @@ spec:
             - name: http
               containerPort: 8080
               protocol: TCP
-            - name: metrics
-              containerPort: 8081
-              protocol: TCP
           env:
             - name: LOG_LEVEL
               value: {{ .Values.config.logLevel | quote }}

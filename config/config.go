@@ -37,6 +37,9 @@ type Config struct {
 	// Webhook configuration (Phase 1.2)
 	Webhooks []WebhookConfig `yaml:"webhooks"`
 
+	// Metrics controls the Prometheus /metrics endpoint on the API port.
+	Metrics MetricsConfig `yaml:"metrics"`
+
 	// Database path for persistence (Phase 2.3)
 	DatabasePath string `yaml:"database_path"`
 
@@ -66,6 +69,27 @@ type Config struct {
 
 	// Nutanix configuration
 	Nutanix *NutanixConfig `yaml:"nutanix"`
+}
+
+// MetricsConfig holds the switch for the Prometheus /metrics endpoint.
+type MetricsConfig struct {
+	// Enabled is nil when unset, which means on. Env: TRANSIVA_METRICS_ENABLED.
+	Enabled *bool `yaml:"enabled"`
+}
+
+// MetricsEnabled reports whether the daemon serves /metrics (default: true).
+func (c *Config) MetricsEnabled() bool {
+	return c.Metrics.Enabled == nil || *c.Metrics.Enabled
+}
+
+// metricsEnabledFromEnv returns TRANSIVA_METRICS_ENABLED, or nil when it is
+// unset or not a boolean.
+func metricsEnabledFromEnv() *bool {
+	v, err := strconv.ParseBool(os.Getenv("TRANSIVA_METRICS_ENABLED"))
+	if err != nil {
+		return nil
+	}
+	return &v
 }
 
 // AWSConfig holds AWS-specific settings
@@ -232,6 +256,7 @@ func FromEnvironment() *Config {
 		RefreshRate:     time.Duration(refreshRate) * time.Millisecond,
 		DaemonAddr:      getEnv("DAEMON_ADDR", "localhost:8080"),
 		ArtifactRoot:    os.Getenv("ARTIFACT_ROOT"),
+		Metrics:         MetricsConfig{Enabled: metricsEnabledFromEnv()},
 		Nutanix: &NutanixConfig{
 			Host:      os.Getenv("NUTANIX_HOST"),
 			Port:      nutanixPortFromEnv(),
@@ -542,6 +567,9 @@ func (c *Config) MergeWithEnv() *Config {
 	}
 	if os.Getenv("ARTIFACT_ROOT") != "" {
 		c.ArtifactRoot = envCfg.ArtifactRoot
+	}
+	if envCfg.Metrics.Enabled != nil {
+		c.Metrics.Enabled = envCfg.Metrics.Enabled
 	}
 
 	return c

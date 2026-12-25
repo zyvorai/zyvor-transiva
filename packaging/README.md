@@ -131,14 +131,11 @@ hyperexport -i
 
 Submit jobs via the web dashboard with daemon mode enabled.
 
-### Monitor with hyperctl
+### Monitor the daemon
 
 ```bash
-# Check daemon status
-hyperctl daemon -op status
-
-# List all instances
-hyperctl daemon -op list
+# Daemon status and jobs
+curl -H "X-API-Key: $TRANSIVA_API_KEY" http://localhost:8080/status
 ```
 
 ## Multi-Instance Deployment

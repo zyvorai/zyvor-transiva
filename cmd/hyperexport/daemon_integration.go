@@ -367,7 +367,6 @@ func runDaemonMode(ctx context.Context, vmPath, outputPath, format string, compr
 	if !quiet {
 		spinner.Success(fmt.Sprintf("Job submitted successfully: %s", jobID))
 		pterm.Info.Println("You can monitor the job with:")
-		pterm.Info.Printfln("  hyperctl query -id %s", jobID)
 		pterm.Info.Printfln("  hyperexport --daemon-watch %s", jobID)
 	} else {
 		fmt.Printf("job-id: %s\n", jobID)

@@ -10,15 +10,23 @@ services:
       - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yml
       - ./prometheus/alerts.yaml:/etc/prometheus/alerts.yaml
       - prometheus-data:/prometheus
+    environment:
+      - TRANSIVA_API_KEY=${TRANSIVA_API_KEY:-}
+
+    # /metrics needs the API key: write it to the file Prometheus reads it from
+    entrypoint: ["/bin/sh", "-c"]
     command:
-      - '--config.file=/etc/prometheus/prometheus.yml'
-      - '--storage.tsdb.path=/prometheus'
-      - '--web.console.libraries=/etc/prometheus/console_libraries'
-      - '--web.console.templates=/etc/prometheus/consoles'
-      - '--storage.tsdb.retention.time=30d'
-      - '--storage.tsdb.retention.size=50GB'
-      - '--web.enable-lifecycle'
-      - '--web.enable-admin-api'
+      - >-
+        printf '%s' "$$TRANSIVA_API_KEY" > /tmp/api_key &&
+        exec /bin/prometheus
+        --config.file=/etc/prometheus/prometheus.yml
+        --storage.tsdb.path=/prometheus
+        --web.console.libraries=/etc/prometheus/console_libraries
+        --web.console.templates=/etc/prometheus/consoles
+        --storage.tsdb.retention.time=30d
+        --storage.tsdb.retention.size=50GB
+        --web.enable-lifecycle
+        --web.enable-admin-api
     networks:
       - monitoring
     restart: unless-stopped
@@ -117,7 +125,6 @@ services:
   #   container_name: transiva
   #   ports:
   #     - "8080:8080"
-  #     - "9090:9090"  # metrics port
   #   networks:
   #     - monitoring
   #   restart: unless-stopped

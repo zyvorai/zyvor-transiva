@@ -5,6 +5,15 @@ All notable changes to Transiva are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Prometheus metrics at `/metrics` on the API port, behind API authentication. Scrapers send the API key as `Authorization: Bearer <key>` or `X-API-Key`. On by default; turn off with `metrics.enabled: false` or `TRANSIVA_METRICS_ENABLED=false`.
+- Export job metrics (`transiva_jobs_total`, `transiva_job_duration_seconds`, `transiva_active_jobs`) are now recorded.
+
+### Removed
+- **Breaking:** the `ctl` export method, which ran a `hyperctl` binary from `PATH` if one was installed. `hyperctl` is not part of this repository. Jobs now use `govc`, `ovftool` or the built-in web method; a job that asks for `ctl` falls back to the default with a warning. `/capabilities` no longer lists it, and its priority numbers shift to 1-3.
+- **Breaking:** the Go package `cmd/completion` (shell completions for `hyperctl`), `exporters.CTLExporter` and `capabilities.ExportMethodCTL`.
+- **Breaking:** port 8081 in the Helm chart (`service.metricsPort`, `config.metricsAddr`), the Kubernetes manifests and the compose files. Nothing ever listened on it.
+
 ### Fixed
 - The `transiva-hypervisord` image could not start: a musl binary on a glibc base. It is now linked statically.
 - Helm chart release: the chart directory did not match what the tests and workflows expected.
@@ -27,6 +36,7 @@ All notable changes to Transiva are recorded here. The format follows
 - Environment variables are now `TRANSIVA_*`. The old `HYPERSDK_*` names still work and are deprecated.
 - `cmd/transiva-dashboard`, `cmd/transiva-operator`, the CRD files and the Grafana dashboard files are renamed to match.
 - **Breaking:** Prometheus metrics are renamed from `hypersdk_*` to `transiva_*`. Update dashboards and alerts.
+- The bundled alerts and Grafana dashboards query only metrics the daemon exports; rules and panels for others were removed.
 - The chart is published only to `oci://ghcr.io/zyvorai/charts/transiva`, and its image tag defaults to the chart's app version.
 
 ## [0.2.0] - 2026-12-24
