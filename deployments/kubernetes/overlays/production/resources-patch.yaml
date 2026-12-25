@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: hypervisord
+  namespace: transiva
 spec:
   replicas: 1
   template:
@@ -58,6 +59,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: hypervisord-data-pvc
+  namespace: transiva
 spec:
   resources:
     requests:
@@ -69,6 +71,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: hypervisord-exports-pvc
+  namespace: transiva
 spec:
   resources:
     requests:

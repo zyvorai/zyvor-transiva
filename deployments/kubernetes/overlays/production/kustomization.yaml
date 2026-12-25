@@ -26,12 +26,13 @@ patchesStrategicMerge:
 # Images (use production tag/version)
 images:
 - name: transiva/hypervisord
-  newName: transiva/hypervisord
-  newTag: v0.2.0  # Use specific version in production
+  newName: ghcr.io/zyvorai/transiva-hypervisord
+  newTag: 0.2.1  # Use specific version in production
 
 # ConfigMap generator for production-specific config
 configMapGenerator:
 - name: hypervisord-config
+  namespace: transiva  # must match the base ConfigMap, or merge cannot find it
   behavior: merge
   literals:
   - log_level=info

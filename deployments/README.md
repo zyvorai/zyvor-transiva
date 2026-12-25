@@ -41,7 +41,7 @@ curl http://localhost:8080/health
 | [helm/](helm/README.md) | Helm chart | Install from the local chart with your own image |
 | [docker/](docker/README.md) | Docker Compose stack | Builds the image locally |
 | [podman/](podman/) | Compose file and Quadlet unit (`quadlet/transiva.container`) | Expects a local `transiva/hypervisord` image |
-| [kubernetes/](kubernetes/README.md) | Kustomize base and overlays | Set your image and add `TRANSIVA_API_KEY` |
+| [kubernetes/](kubernetes/README.md) | Kustomize base and overlays | Create the `transiva-api-key` secret |
 
 ## Limits
 

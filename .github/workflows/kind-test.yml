@@ -57,7 +57,8 @@ jobs:
             --timeout=90s
 
           # Configure IP pool
-          SUBNET=$(docker network inspect kind | jq -r '.[0].IPAM.Config[0].Subnet')
+          # The kind network can list its IPv6 subnet first, so pick the IPv4 one
+          SUBNET=$(docker network inspect kind | jq -r '[.[0].IPAM.Config[].Subnet | select(contains(":") | not)][0]')
           BASE_IP=$(echo "$SUBNET" | cut -d'.' -f1-3)
 
           kubectl apply -f - <<EOF
@@ -91,6 +92,10 @@ jobs:
             --from-literal=insecure="1" \
             -n transiva
 
+          kubectl create secret generic transiva-api-key \
+            --from-literal=api-key="ci-test-key" \
+            -n transiva
+
           kubectl apply -k deployments/kubernetes/overlays/development
 
       - name: Wait for deployment
@@ -118,7 +123,11 @@ jobs:
           kubectl get pvc -n transiva
 
       - name: Test API endpoints
+        shell: bash  # pipefail, so a failed curl fails the step
         run: |
+          kubectl wait --for=jsonpath='{.status.loadBalancer.ingress[0].ip}' \
+            svc/hypervisord-external -n transiva --timeout=120s
+
           # Get LoadBalancer IP
           LB_IP=$(kubectl get svc hypervisord-external -n transiva \
             -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
@@ -129,10 +138,10 @@ jobs:
           curl -f http://$LB_IP/health | jq .
 
           # Test status
-          curl -f http://$LB_IP/status | jq .
+          curl -f -H "X-API-Key: ci-test-key" http://$LB_IP/status | jq .
 
           # Test capabilities
-          curl -f http://$LB_IP/capabilities | jq .
+          curl -f -H "X-API-Key: ci-test-key" http://$LB_IP/capabilities | jq .
 
       - name: Check logs on failure
         if: failure()
@@ -181,7 +190,8 @@ jobs:
             --timeout=90s
 
           # Configure MetalLB
-          SUBNET=$(docker network inspect kind | jq -r '.[0].IPAM.Config[0].Subnet')
+          # The kind network can list its IPv6 subnet first, so pick the IPv4 one
+          SUBNET=$(docker network inspect kind | jq -r '[.[0].IPAM.Config[].Subnet | select(contains(":") | not)][0]')
           BASE_IP=$(echo "$SUBNET" | cut -d'.' -f1-3)
           kubectl apply -f - <<EOF
           apiVersion: metallb.io/v1beta1

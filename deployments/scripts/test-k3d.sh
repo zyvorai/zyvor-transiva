@@ -53,12 +53,12 @@ log_error() {
 }
 
 log_test() {
-    ((TESTS_TOTAL++))
+    TESTS_TOTAL=$((TESTS_TOTAL + 1))
     if [ "$2" = "PASS" ]; then
-        ((TESTS_PASSED++))
+        TESTS_PASSED=$((TESTS_PASSED + 1))
         log_success "Test $TESTS_TOTAL: $1"
     else
-        ((TESTS_FAILED++))
+        TESTS_FAILED=$((TESTS_FAILED + 1))
         log_error "Test $TESTS_TOTAL: $1"
         if [ -n "$3" ]; then
             echo "  Error: $3"
@@ -216,6 +216,12 @@ test_health_endpoint() {
     fi
 }
 
+# /status and /capabilities need authentication; use the key from the cluster
+api_key() {
+    kubectl get secret transiva-api-key -n transiva \
+        -o jsonpath='{.data.api-key}' 2>/dev/null | base64 -d
+}
+
 test_status_endpoint() {
     LB_IP=$(kubectl get svc hypervisord-external -n transiva \
         -o jsonpath='{.status.loadBalancer.ingress[0].ip}' 2>/dev/null || echo "")
@@ -225,7 +231,7 @@ test_status_endpoint() {
         return 1
     fi
 
-    RESPONSE=$(curl -s "http://$LB_IP/status" | jq -e '.version' &>/dev/null && echo "OK" || echo "FAIL")
+    RESPONSE=$(curl -s -H "X-API-Key: $(api_key)" "http://$LB_IP/status" | jq -e '.version' &>/dev/null && echo "OK" || echo "FAIL")
 
     if [ "$RESPONSE" = "OK" ]; then
         log_test "Status endpoint responds with valid JSON" "PASS"
@@ -245,7 +251,7 @@ test_capabilities_endpoint() {
         return 1
     fi
 
-    RESPONSE=$(curl -s "http://$LB_IP/capabilities" | jq -e '.capabilities.web.available' 2>/dev/null || echo "false")
+    RESPONSE=$(curl -s -H "X-API-Key: $(api_key)" "http://$LB_IP/capabilities" | jq -e '.capabilities.web.available' 2>/dev/null || echo "false")
 
     if [ "$RESPONSE" = "true" ]; then
         log_test "Capabilities endpoint shows web available" "PASS"
@@ -305,18 +311,18 @@ echo ""
 
 test_cluster_exists || exit 1
 test_cluster_running || exit 1
-test_namespace_exists
-test_deployment_exists
-test_pod_running
-test_pod_ready
-test_services_exist
-test_pvcs_bound
-test_configmap_exists
-test_secrets_exist
-test_rbac_configured
-test_health_endpoint
-test_status_endpoint
-test_capabilities_endpoint
+test_namespace_exists || true
+test_deployment_exists || true
+test_pod_running || true
+test_pod_ready || true
+test_services_exist || true
+test_pvcs_bound || true
+test_configmap_exists || true
+test_secrets_exist || true
+test_rbac_configured || true
+test_health_endpoint || true
+test_status_endpoint || true
+test_capabilities_endpoint || true
 
 # Show results
 echo ""
