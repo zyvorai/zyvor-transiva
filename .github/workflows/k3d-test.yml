@@ -116,7 +116,8 @@ jobs:
 
           # Test health endpoint
           echo "Testing /health endpoint..."
-          curl -f -s http://$LB_IP/health | jq .
+          # k3d publishes the IP before its proxy pods accept connections
+          curl -f -s --retry 30 --retry-delay 2 --retry-connrefused http://$LB_IP/health | jq .
 
           # Test status endpoint
           echo "Testing /status endpoint..."
