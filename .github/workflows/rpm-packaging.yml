@@ -26,6 +26,11 @@ on:
         required: false
         default: '1'
 
+concurrency:
+  # Only PR runs supersede each other; main and tag runs are never cancelled.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build-rpm:
     name: Build RPM on ${{ matrix.os }}

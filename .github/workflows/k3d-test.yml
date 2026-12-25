@@ -16,6 +16,11 @@ on:
       - 'cmd/hypervisord/**'
   workflow_dispatch:
 
+concurrency:
+  # Only PR runs supersede each other; main and tag runs are never cancelled.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   k3d-test:
     name: Test Deployment on k3d

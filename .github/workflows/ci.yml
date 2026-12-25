@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [ main, develop ]
 
+concurrency:
+  # A newer push to a PR supersedes its older run. Every other run gets a group of
+  # its own, so no main run is ever cancelled.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     name: Test
@@ -271,3 +277,35 @@ jobs:
 
       - name: Build
         run: cd website && npm run build
+
+  readme-quickstart:
+    name: README quickstart
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - uses: actions/setup-go@v7
+      with:
+        go-version-file: go.mod   # the minimum the README states
+
+    - name: Run the commands in the README's Quickstart section
+      run: python3 scripts/quickstart/run.py
+
+  # The one check branch protection requires. It always runs and fails unless
+  # every job above succeeded. Add new jobs to `needs`.
+  gate:
+    name: gate
+    if: always()
+    needs: [test, lint, build, build-rpm, build-daemon-rpm, integration-test, security-scan, website, readme-quickstart]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+    - name: Every needed job succeeded
+      env:
+        NEEDS: ${{ toJSON(needs) }}
+      run: |
+        echo "$NEEDS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
+        echo "$NEEDS" | jq -e 'all(.[]; .result == "success")' >/dev/null
