@@ -4,7 +4,7 @@ Container, Podman and Kubernetes files for the `transivad` daemon. For running f
 
 ## Read this first
 
-- **Use v0.2.1 or later.** The v0.2.0 daemon image cannot start. v0.2.1 does not include what was added after it (compiled-in dashboard, `/metrics`, arm64); build from this repository for those.
+- **Use v0.3.0 or later.** The v0.2.0 daemon image cannot start, and v0.2.1 has no `/metrics`, compiled-in dashboard or arm64 image.
 - An image built from this source serves the web dashboard (it is compiled into the daemon); the v0.2.0 image does not. The Dockerfiles build for `amd64` and `arm64` and need BuildKit.
 - Prometheus metrics are at `/metrics` on the API port (8080). The scraper must send the API key, as `X-API-Key` or `Authorization: Bearer <key>`; the ServiceMonitor, Prometheus and compose files here do. The v0.2.0 image does not serve them.
 - Every API route except `/health` (including `/metrics`) needs `TRANSIVA_API_KEY` to be set and sent as `X-API-Key` or a bearer token ([authentication](../docs/authentication.md)).

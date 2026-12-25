@@ -4,7 +4,7 @@ Official Helm chart for deploying Transiva to Kubernetes.
 
 ## Before you install
 
-The chart is published at `oci://ghcr.io/zyvorai/charts/transiva` from 0.2.1. The v0.2.0 daemon image cannot start. To run code newer than the latest release, install from this repository with an image you build yourself (see [the deployment notes](../../README.md#build-the-image)) and push to a registry your cluster can reach:
+The chart is published at `oci://ghcr.io/zyvorai/charts/transiva` from 0.2.1; use 0.3.0 or later. The v0.2.0 daemon image cannot start. To run code newer than the latest release, install from this repository with an image you build yourself (see [the deployment notes](../../README.md#build-the-image)) and push to a registry your cluster can reach:
 
 ```bash
 helm install transiva ./deployments/helm/transiva \
