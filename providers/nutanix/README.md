@@ -11,9 +11,9 @@ Prism Central v4 provider for VM discovery and offline NFS pickup export.
 ## Quick start
 
 ```bash
-hyperctl list --provider nutanix --server $PC --user admin --pass 'xxx'
-hyperctl export --provider nutanix --vm my-vm --output /exports \
-  --mounts 'container-name:/mnt/nutanix/container'
+export NUTANIX_HOST=prism.example.com NUTANIX_USERNAME=admin NUTANIX_PASSWORD='xxx'
+transivaexport --provider nutanix -vm my-vm -output /exports \
+  -mounts 'container-name:/mnt/nutanix/container'
 ```
 
 Full guide: [docs/nutanix.md](../../docs/nutanix.md)

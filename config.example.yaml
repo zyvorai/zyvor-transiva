@@ -2,6 +2,7 @@
 # This file demonstrates all available configuration options including Phase 1-3 enhancements
 
 # ===== vCenter Connection =====
+# Note: vcenter_url is currently not read from this file. Set GOVC_URL instead.
 vcenter_url: "https://vcenter.example.com"
 username: "admin@vsphere.local"
 password: "your-password-here"
@@ -295,20 +296,11 @@ nutanix:
 #     -d '{"vm":"web-prod-01","output_path":"/var/lib/transiva/nutanix","format":"qcow2",
 #          "mounts":{"default-container-12345":"/mnt/nutanix/default"},"resolve_containers":true}'
 #
-# Export via hyperctl:
-#   hyperctl export --provider nutanix --vm web-prod-01 --output /var/lib/transiva/nutanix \
-#     --mounts 'default-container-12345:/mnt/nutanix/default' --resolve-containers
-#
 # Export via hyperexport:
 #   hyperexport --provider nutanix -vm web-prod-01 -output /var/lib/transiva/nutanix \
 #     -mounts 'default-container-12345:/mnt/nutanix/default' --resolve-containers
 #   hyperexport --provider nutanix --use-daemon -vm web-prod-01 -output /var/lib/transiva/nutanix \
 #     -mounts 'default-container-12345:/mnt/nutanix/default'
-#
-# Async export via job queue:
-#   hyperctl submit --provider nutanix --vm web-prod-01 --output /var/lib/transiva/nutanix \
-#     --mounts 'default-container-12345:/mnt/nutanix/default' --resolve-containers --pipeline
-#   hyperctl query -status running
 #
 # Example nutanix job YAML (jobs/nutanix-export.yaml):
 #   name: nutanix-web-prod-01

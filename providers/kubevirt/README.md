@@ -106,20 +106,6 @@ provider:
 }
 ```
 
-## Usage Examples
-
-### List VMs (Stub)
-
-```bash
-hyperctl provider list --type kubevirt --namespace default
-```
-
-### Export VM (Stub)
-
-```bash
-hyperctl export --provider kubevirt --vm default/my-vm --output /backups
-```
-
 ## Implementation Notes
 
 ### VM Identifiers
