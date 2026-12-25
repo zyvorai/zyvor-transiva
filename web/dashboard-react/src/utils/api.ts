@@ -3,7 +3,7 @@
 
 import { authenticatedFetch } from './session';
 
-// API utility functions for HyperSDK
+// API utility functions for Transiva
 
 const API_BASE = ''; // No /api prefix - endpoints already include it
 

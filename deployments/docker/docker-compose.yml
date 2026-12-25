@@ -1,13 +1,13 @@
 version: '3.8'
 
 # ==============================================================================
-# HyperSDK Docker Compose Stack
+# Transiva Docker Compose Stack
 # Complete development and testing environment
 # ==============================================================================
 
 services:
   # ============================================================================
-  # HyperSDK Daemon
+  # Transiva Daemon
   # ============================================================================
   hypervisord:
     # Option 1: Use pre-built image from GitHub Container Registry (uncomment to use)
@@ -42,6 +42,9 @@ services:
       - REDIS_ENABLED=${REDIS_ENABLED:-true}
       - REDIS_ADDR=redis:6379
       - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+
+      # API key: without it, every route except /health is refused
+      - TRANSIVA_API_KEY=${TRANSIVA_API_KEY:-}
 
       # vSphere configuration
       - GOVC_URL=${GOVC_URL:-}
@@ -313,7 +316,7 @@ networks:
 # Volumes
 # ==============================================================================
 volumes:
-  # HyperSDK data
+  # Transiva data
   transiva-data:
     name: transiva-data
     driver: local

@@ -1,4 +1,4 @@
-# HyperSDK Development Scripts
+# Transiva Development Scripts
 
 This directory contains helpful scripts for development, testing, and quality assurance.
 
@@ -401,10 +401,8 @@ Improvements to these scripts are welcome! Please:
 
 - **Main README:** [../README.md](../README.md)
 - **README:** [../README.md](../README.md)
-- **Test Results:** [../docs/test-results.md](../docs/test-results.md)
-- **Development Guide:** [../docs/development-guide.md](../docs/development-guide.md)
 
 ---
 
 **Last Updated:** 2026-01-27
-**Maintained by:** HyperSDK Contributors
+**Maintained by:** Transiva Contributors

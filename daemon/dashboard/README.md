@@ -1,10 +1,10 @@
-# HyperSDK Web Dashboard
+# Transiva Web Dashboard
 
-A static web dashboard for monitoring and managing HyperSDK operations including job tracking, VM discovery, and console access.
+A static web dashboard for monitoring and managing Transiva operations including job tracking, VM discovery, and console access.
 
 ## Overview
 
-The HyperSDK dashboard is a lightweight, static HTML/CSS/JavaScript application that provides a web interface for:
+The Transiva dashboard is a lightweight, static HTML/CSS/JavaScript application that provides a web interface for:
 - Monitoring conversion jobs in real-time
 - Discovering and listing VMware VMs
 - Accessing VM consoles (VNC and Serial)
@@ -504,9 +504,3 @@ Planned features:
 
 SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-## See Also
-
-- [Main Dashboard Implementation](../../DASHBOARD_IMPLEMENTATION_COMPLETE.md) - Complete implementation details
-- [Dashboard Testing Report](../../DASHBOARD_TESTING_REPORT.md) - Comprehensive testing results
-- [API Endpoints Documentation](../../docs/API_ENDPOINTS.md) - Full API reference
-- [Getting Started Guide](../../docs/GETTING-STARTED.md) - Setup and usage guide

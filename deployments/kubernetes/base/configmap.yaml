@@ -19,7 +19,7 @@ data:
 
   # Full configuration file
   config.yaml: |
-    # HyperSDK Daemon Configuration
+    # Transiva Daemon Configuration
     # Kubernetes deployment configuration
 
     daemon_addr: "0.0.0.0:8080"

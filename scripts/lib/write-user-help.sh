@@ -24,7 +24,7 @@ mkdir -p "${STAGE}"
   cat <<EOF
 ================================================================================
   ${PRODUCT} — user bundle help
-  zyvor.dev · HyperSDK · © 2026
+  zyvor.dev · Transiva · © 2026
 ================================================================================
 
 START HERE
@@ -206,7 +206,7 @@ EOF
     platform)
       cat <<'EOF'
 --------------------------------------------------------------------------------
-PLATFORM NOTES (HyperSDK / h2kvm)
+PLATFORM NOTES (Transiva / h2kvm)
 --------------------------------------------------------------------------------
   Config: ~/.config/transiva/config.yaml or *.env in this folder (see README.txt)
   Dashboard: often https://<host>:5080/web/dashboard/  (subpath — use printed URL)

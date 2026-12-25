@@ -2,21 +2,25 @@
 
 Official Helm chart for deploying Transiva to Kubernetes.
 
-## TL;DR
+## Before you install
+
+No chart has been published yet, and the v0.2.0 daemon image cannot start. Until a newer release is out, install from this repository with an image you build yourself (see [the deployment notes](../../README.md#build-the-image)) and push to a registry your cluster can reach:
 
 ```bash
-helm install my-transiva oci://ghcr.io/zyvorai/charts/transiva --version 0.2.0
-```
-
-Or install from local chart:
-
-```bash
-helm install my-transiva ./deployments/helm/transiva \
+helm install transiva ./deployments/helm/transiva \
+  --namespace transiva --create-namespace \
+  --set image.repository=registry.example.com/transiva-hypervisord \
+  --set image.tag=dev \
+  --set-json 'extraEnv=[{"name":"TRANSIVA_API_KEY","value":"change-me"}]' \
   --set credentials.vsphere.enabled=true \
   --set credentials.vsphere.url="https://vcenter.example.com/sdk" \
-  --set credentials.vsphere.username="admin" \
-  --set credentials.vsphere.password="password"
+  --set credentials.vsphere.username="administrator@vsphere.local" \
+  --set credentials.vsphere.password="your-password"
 ```
+
+The daemon does not serve Prometheus metrics, so the chart's metrics port and ServiceMonitor have nothing to scrape.
+
+Releases after v0.2.0 are set up to publish the chart to `oci://ghcr.io/zyvorai/charts/transiva`. The `oci://` commands below apply from then on.
 
 ## Introduction
 
@@ -31,7 +35,7 @@ This chart bootstraps a Transiva deployment on a Kubernetes cluster using the He
 
 ## Installing the Chart
 
-### From the OCI Registry (Recommended)
+### From the OCI Registry (not yet published)
 
 ```bash
 # Show the chart
@@ -48,7 +52,7 @@ helm install my-transiva oci://ghcr.io/zyvorai/charts/transiva \
 
 # Install specific version
 helm install my-transiva oci://ghcr.io/zyvorai/charts/transiva \
-  --version 0.2.0 \
+  --version <chart-version> \
   --create-namespace \
   --namespace transiva
 ```
@@ -58,7 +62,7 @@ helm install my-transiva oci://ghcr.io/zyvorai/charts/transiva \
 ```bash
 # Clone repository
 git clone https://github.com/zyvorai/zyvor-transiva.git
-cd transiva
+cd zyvor-transiva
 
 # Install from local path
 helm install my-transiva ./deployments/helm/transiva \
@@ -172,7 +176,7 @@ echo "Transiva Web Server: https://${ROUTE_URL}"
 firefox https://${ROUTE_URL}
 ```
 
-**Configure Route** (see [OpenShift documentation](../../OPENSHIFT.md#accessing-the-web-server)):
+**Configure Route**:
 
 ```yaml
 route:
@@ -229,7 +233,6 @@ curl http://localhost:8080/health
 ```
 
 For more detailed access methods, see:
-- [OpenShift Access Guide](../../OPENSHIFT.md#accessing-the-web-server)
 - [Examples](examples/README.md)
 
 ## Uninstalling the Chart
@@ -565,7 +568,7 @@ helm install transiva oci://ghcr.io/zyvorai/charts/transiva \
 - Network policies for OpenShift
 - Compatible with random UID assignment
 
-**See**: [../../OPENSHIFT.md](../../OPENSHIFT.md) for comprehensive OpenShift deployment guide including GitOps, Pipelines, and production best practices.
+See [examples/openshift-values.yaml](examples/openshift-values.yaml).
 
 ## Upgrading
 
@@ -617,10 +620,9 @@ kubectl get secret my-transiva-vsphere -n transiva -o yaml
 
 ## Further Information
 
-- [Kubernetes Deployment Guide](../../docs/guides/upstream-kubernetes.md)
-- [OpenShift Deployment Guide](../../OPENSHIFT.md)
-- [Configuration Reference](../../docs/tutorials/configuration.md)
-- [API Documentation](../../docs/api/README.md)
+- [Example values](examples/README.md)
+- [Deployment notes](../../README.md)
+- [REST API](../../../openapi.yaml)
 
 ## License
 

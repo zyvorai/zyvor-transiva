@@ -99,8 +99,6 @@ Deploy Transiva to Kubernetes using Helm (recommended).
 
 **See Also:**
 - [Helm Chart README](../helm/transiva/README.md)
-- [Helm Repository Setup](../helm/HELM-REPOSITORY-SETUP.md)
-- [Upgrade Guide](../helm/UPGRADE.md)
 
 ### deploy-k8s.sh
 

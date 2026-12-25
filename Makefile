@@ -414,7 +414,7 @@ watch: ## Watch for changes and rebuild (requires entr)
 
 help: ## Show this help
 	@echo ""
-	@echo "🚀 HyperSDK - Makefile Help"
+	@echo "🚀 Transiva - Makefile Help"
 	@echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 	@echo ""
 	@echo "📦 Components:"

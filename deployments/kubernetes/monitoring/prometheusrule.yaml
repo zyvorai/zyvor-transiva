@@ -17,22 +17,22 @@ metadata:
 spec:
   groups:
   # ===========================================================================
-  # HyperSDK Service Health Alerts
+  # Transiva Service Health Alerts
   # ===========================================================================
   - name: transiva.health
     interval: 30s
     rules:
-    - alert: HyperSDKServiceDown
+    - alert: TransivaServiceDown
       expr: up{job="hypervisord"} == 0
       for: 5m
       labels:
         severity: critical
         component: hypervisord
       annotations:
-        summary: "HyperSDK service is down"
-        description: "HyperSDK service in namespace {{ $labels.namespace }} has been down for more than 5 minutes."
+        summary: "Transiva service is down"
+        description: "Transiva service in namespace {{ $labels.namespace }} has been down for more than 5 minutes."
 
-    - alert: HyperSDKHighErrorRate
+    - alert: TransivaHighErrorRate
       expr: rate(transiva_http_requests_total{status=~"5.."}[5m]) > 0.1
       for: 5m
       labels:
@@ -40,7 +40,7 @@ spec:
         component: hypervisord
       annotations:
         summary: "High error rate detected"
-        description: "HyperSDK is experiencing high error rate ({{ $value }} errors/sec) in namespace {{ $labels.namespace }}."
+        description: "Transiva is experiencing high error rate ({{ $value }} errors/sec) in namespace {{ $labels.namespace }}."
 
   # ===========================================================================
   # Export Job Alerts
@@ -48,7 +48,7 @@ spec:
   - name: transiva.jobs
     interval: 30s
     rules:
-    - alert: HyperSDKJobFailureRateHigh
+    - alert: TransivaJobFailureRateHigh
       expr: rate(transiva_export_jobs_failed_total[15m]) > 0.5
       for: 10m
       labels:
@@ -56,9 +56,9 @@ spec:
         component: jobs
       annotations:
         summary: "High job failure rate"
-        description: "HyperSDK is experiencing high job failure rate ({{ $value }} failures/sec) in namespace {{ $labels.namespace }}."
+        description: "Transiva is experiencing high job failure rate ({{ $value }} failures/sec) in namespace {{ $labels.namespace }}."
 
-    - alert: HyperSDKJobQueueBacklog
+    - alert: TransivaJobQueueBacklog
       expr: transiva_export_jobs_queued > 20
       for: 30m
       labels:
@@ -66,9 +66,9 @@ spec:
         component: jobs
       annotations:
         summary: "Large job queue backlog"
-        description: "HyperSDK has {{ $value }} jobs queued for more than 30 minutes in namespace {{ $labels.namespace }}."
+        description: "Transiva has {{ $value }} jobs queued for more than 30 minutes in namespace {{ $labels.namespace }}."
 
-    - alert: HyperSDKJobStuck
+    - alert: TransivaJobStuck
       expr: transiva_export_job_duration_seconds{quantile="0.99"} > 7200
       for: 15m
       labels:
@@ -84,7 +84,7 @@ spec:
   - name: transiva.resources
     interval: 30s
     rules:
-    - alert: HyperSDKHighMemoryUsage
+    - alert: TransivaHighMemoryUsage
       expr: |
         (container_memory_working_set_bytes{container="hypervisord",namespace="transiva"}
         / container_spec_memory_limit_bytes{container="hypervisord",namespace="transiva"}) > 0.9
@@ -94,9 +94,9 @@ spec:
         component: resources
       annotations:
         summary: "High memory usage"
-        description: "HyperSDK pod {{ $labels.pod }} is using {{ $value | humanizePercentage }} of its memory limit."
+        description: "Transiva pod {{ $labels.pod }} is using {{ $value | humanizePercentage }} of its memory limit."
 
-    - alert: HyperSDKHighCPUUsage
+    - alert: TransivaHighCPUUsage
       expr: |
         (rate(container_cpu_usage_seconds_total{container="hypervisord",namespace="transiva"}[5m])
         / container_spec_cpu_quota{container="hypervisord",namespace="transiva"}
@@ -107,9 +107,9 @@ spec:
         component: resources
       annotations:
         summary: "High CPU usage"
-        description: "HyperSDK pod {{ $labels.pod }} is using {{ $value | humanizePercentage }} of its CPU limit."
+        description: "Transiva pod {{ $labels.pod }} is using {{ $value | humanizePercentage }} of its CPU limit."
 
-    - alert: HyperSDKDiskSpaceLow
+    - alert: TransivaDiskSpaceLow
       expr: |
         (1 - (node_filesystem_avail_bytes{mountpoint=~"/data|/exports"}
         / node_filesystem_size_bytes{mountpoint=~"/data|/exports"})) > 0.85
@@ -119,7 +119,7 @@ spec:
         component: storage
       annotations:
         summary: "Low disk space"
-        description: "HyperSDK storage on {{ $labels.mountpoint }} is {{ $value | humanizePercentage }} full."
+        description: "Transiva storage on {{ $labels.mountpoint }} is {{ $value | humanizePercentage }} full."
 
   # ===========================================================================
   # Provider Connection Alerts
@@ -127,7 +127,7 @@ spec:
   - name: transiva.providers
     interval: 30s
     rules:
-    - alert: HyperSDKProviderConnectionFailure
+    - alert: TransivaProviderConnectionFailure
       expr: transiva_provider_connection_errors_total > 10
       for: 5m
       labels:
@@ -135,9 +135,9 @@ spec:
         component: providers
       annotations:
         summary: "Provider connection failures"
-        description: "HyperSDK is experiencing connection failures to {{ $labels.provider }} ({{ $value }} errors)."
+        description: "Transiva is experiencing connection failures to {{ $labels.provider }} ({{ $value }} errors)."
 
-    - alert: HyperSDKProviderAuthenticationFailure
+    - alert: TransivaProviderAuthenticationFailure
       expr: rate(transiva_provider_auth_errors_total[5m]) > 0
       for: 2m
       labels:
@@ -145,7 +145,7 @@ spec:
         component: providers
       annotations:
         summary: "Provider authentication failure"
-        description: "HyperSDK cannot authenticate to {{ $labels.provider }} in namespace {{ $labels.namespace }}."
+        description: "Transiva cannot authenticate to {{ $labels.provider }} in namespace {{ $labels.namespace }}."
 
   # ===========================================================================
   # API Performance Alerts
@@ -153,7 +153,7 @@ spec:
   - name: transiva.api
     interval: 30s
     rules:
-    - alert: HyperSDKAPIHighLatency
+    - alert: TransivaAPIHighLatency
       expr: histogram_quantile(0.99, rate(transiva_http_request_duration_seconds_bucket[5m])) > 2
       for: 10m
       labels:
@@ -161,9 +161,9 @@ spec:
         component: api
       annotations:
         summary: "High API latency"
-        description: "HyperSDK API p99 latency is {{ $value }}s in namespace {{ $labels.namespace }}."
+        description: "Transiva API p99 latency is {{ $value }}s in namespace {{ $labels.namespace }}."
 
-    - alert: HyperSDKAPIRateLimitExceeded
+    - alert: TransivaAPIRateLimitExceeded
       expr: rate(transiva_rate_limit_exceeded_total[5m]) > 1
       for: 5m
       labels:
@@ -171,7 +171,7 @@ spec:
         component: api
       annotations:
         summary: "API rate limit exceeded"
-        description: "HyperSDK API rate limit is being exceeded ({{ $value }} requests/sec) in namespace {{ $labels.namespace }}."
+        description: "Transiva API rate limit is being exceeded ({{ $value }} requests/sec) in namespace {{ $labels.namespace }}."
 
   # ===========================================================================
   # Database Alerts
@@ -179,7 +179,7 @@ spec:
   - name: transiva.database
     interval: 30s
     rules:
-    - alert: HyperSDKDatabaseSlowQueries
+    - alert: TransivaDatabaseSlowQueries
       expr: transiva_database_query_duration_seconds{quantile="0.99"} > 1
       for: 10m
       labels:
@@ -187,9 +187,9 @@ spec:
         component: database
       annotations:
         summary: "Slow database queries"
-        description: "HyperSDK database p99 query latency is {{ $value }}s in namespace {{ $labels.namespace }}."
+        description: "Transiva database p99 query latency is {{ $value }}s in namespace {{ $labels.namespace }}."
 
-    - alert: HyperSDKDatabaseConnectionPoolExhausted
+    - alert: TransivaDatabaseConnectionPoolExhausted
       expr: transiva_database_connections_in_use >= transiva_database_connections_max
       for: 5m
       labels:
@@ -197,4 +197,4 @@ spec:
         component: database
       annotations:
         summary: "Database connection pool exhausted"
-        description: "HyperSDK database connection pool is exhausted in namespace {{ $labels.namespace }}."
+        description: "Transiva database connection pool is exhausted in namespace {{ $labels.namespace }}."

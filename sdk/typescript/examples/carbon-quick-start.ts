@@ -8,11 +8,11 @@
  * Simple example showing the essentials of carbon-aware backups.
  */
 
-import { HyperSDK, JobDefinition } from '../src';
+import { Transiva, JobDefinition } from '../src';
 
 async function main() {
   // Initialize client
-  const client = new HyperSDK('http://localhost:8080');
+  const client = new Transiva('http://localhost:8080');
 
   console.log('🌿 Carbon-Aware Backup - Quick Start\n');
 

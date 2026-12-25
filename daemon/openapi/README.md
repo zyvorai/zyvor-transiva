@@ -48,13 +48,13 @@ Once the server is running:
 ```go
 config := &openapi.Config{
     Enabled:       true,
-    Title:         "HyperSDK API",
+    Title:         "Transiva API",
     Description:   "VM migration and conversion API",
     Version:       "1.0.0",
     ServerURL:     "http://localhost:8080",
 
     // Contact information
-    ContactName:   "HyperSDK Team",
+    ContactName:   "Transiva Team",
     ContactEmail:  "support@example.com",
     ContactURL:    "https://example.com/support",
 

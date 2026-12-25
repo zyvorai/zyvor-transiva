@@ -1,5 +1,5 @@
 # ==============================================================================
-# RBAC Configuration for HyperSDK
+# RBAC Configuration for Transiva
 # ==============================================================================
 # These permissions allow hypervisord to interact with Kubernetes API
 # if needed for advanced features (e.g., dynamic configuration, secrets rotation)

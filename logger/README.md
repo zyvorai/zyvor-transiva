@@ -1,6 +1,6 @@
-# HyperSDK Logger
+# Transiva Logger
 
-Production-grade structured logging for HyperSDK with support for both text and JSON formats.
+Production-grade structured logging for Transiva with support for both text and JSON formats.
 
 ## Features
 

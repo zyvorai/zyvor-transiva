@@ -1,4 +1,4 @@
-# HyperSDK legal
+# Transiva legal
 
 - [LICENSE](../../LICENSE) — Zyvor Production Licence v2.0
 - [NOTICE](../../NOTICE)

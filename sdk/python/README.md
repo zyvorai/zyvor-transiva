@@ -1,6 +1,6 @@
-# HyperSDK Python Client
+# Transiva Python Client
 
-Python client library for the HyperSDK VM migration and export platform.
+Python client library for the Transiva VM migration and export platform.
 
 ## Features
 
@@ -8,7 +8,7 @@ Python client library for the HyperSDK VM migration and export platform.
 - 🔐 Built-in authentication support
 - 📝 Full type hints for IDE autocomplete
 - ✅ Comprehensive error handling
-- 📦 Support for all HyperSDK operations:
+- 📦 Support for all Transiva operations:
   - Job submission and monitoring
   - VM discovery and operations
   - Schedule management
@@ -19,14 +19,11 @@ Python client library for the HyperSDK VM migration and export platform.
 
 ## Installation
 
-```bash
-pip install transiva
-```
-
-Or install from source:
+The SDK is not published to a package registry; install it from this repository.
 
 ```bash
-cd sdk/python
+git clone https://github.com/zyvorai/zyvor-transiva.git
+cd zyvor-transiva/sdk/python
 pip install -e .
 ```
 
@@ -35,10 +32,10 @@ pip install -e .
 ### Basic Usage
 
 ```python
-from transiva import HyperSDK, JobDefinition, VCenterConfig
+from transiva import Transiva, JobDefinition, VCenterConfig
 
 # Initialize client
-client = HyperSDK("http://localhost:8080")
+client = Transiva("http://localhost:8080")
 
 # Login (if authentication is enabled)
 client.login("admin", "password")
@@ -326,9 +323,9 @@ print(f"Equivalent: {report.equivalent}")
 #### Complete Workflow Example
 
 ```python
-from transiva import HyperSDK, JobDefinition
+from transiva import Transiva, JobDefinition
 
-client = HyperSDK("http://localhost:8080")
+client = Transiva("http://localhost:8080")
 
 # 1. Check grid status
 status = client.get_carbon_status(zone="US-CAL-CISO")
@@ -366,7 +363,7 @@ print(f"Job ID: {job_id}")
 
 ```python
 # Automatically close the client when done
-with HyperSDK("http://localhost:8080") as client:
+with Transiva("http://localhost:8080") as client:
     client.login("admin", "password")
     jobs = client.list_jobs()
     print(f"Total jobs: {len(jobs)}")
@@ -377,7 +374,7 @@ with HyperSDK("http://localhost:8080") as client:
 ### Custom Timeout and SSL Verification
 
 ```python
-client = HyperSDK(
+client = Transiva(
     base_url="https://transiva.example.com",
     api_key="your-api-key",
     timeout=60,  # 60 second timeout
@@ -426,10 +423,10 @@ print(f"Submitted {len(job_ids)} jobs")
 ### Error Handling
 
 ```python
-from transiva import HyperSDKError, AuthenticationError, JobNotFoundError, APIError
+from transiva import TransivaError, AuthenticationError, JobNotFoundError, APIError
 
 try:
-    client = HyperSDK("http://localhost:8080")
+    client = Transiva("http://localhost:8080")
     client.login("admin", "wrong-password")
 except AuthenticationError as e:
     print(f"Login failed: {e}")
@@ -543,5 +540,5 @@ Please contact sales@zyvor.dev before sending a contribution; contributions are 
 Zyvor Production Licence v2.0 (LicenseRef-Zyvor-Production-2.0). See the repository LICENSE. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0.
 ## Support
 
-- **Issues**: https://github.com/zyvorai/transiva/issues
-- **Documentation**: https://github.com/zyvorai/transiva
+- **Issues**: https://github.com/zyvorai/zyvor-transiva/issues
+- **Documentation**: https://github.com/zyvorai/zyvor-transiva

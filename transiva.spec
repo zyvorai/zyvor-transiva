@@ -5,7 +5,7 @@ Release:        1%{?dist}
 Summary:        Zyvor Transiva - Enterprise workload mobility & migration control plane
 
 License:        LicenseRef-Zyvor-Production-2.0
-URL:            https://github.com/zyvorai/transiva
+URL:            https://github.com/zyvorai/zyvor-transiva
 Source0:        %{name}-%{version}.tar.gz
 
 BuildRequires:  golang >= 1.21

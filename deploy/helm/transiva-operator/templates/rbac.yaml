@@ -1,6 +1,6 @@
 {{- if .Values.rbac.create -}}
 ---
-# ClusterRole with permissions for HyperSDK CRDs and resources
+# ClusterRole with permissions for Transiva CRDs and resources
 apiVersion: {{ include "transiva-operator.rbac.apiVersion" . }}
 kind: ClusterRole
 metadata:

@@ -161,8 +161,8 @@ groups:
           severity: critical
           component: daemon
         annotations:
-          summary: "HyperSDK daemon is down"
-          description: "HyperSDK daemon has been unreachable for 1 minute"
+          summary: "Transiva daemon is down"
+          description: "Transiva daemon has been unreachable for 1 minute"
 
       # Connection Pool Alerts (if metrics exist)
       - alert: ConnectionPoolExhausted

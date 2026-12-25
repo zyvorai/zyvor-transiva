@@ -507,7 +507,7 @@ func TestHandleNotificationTestWebhookValid(t *testing.T) {
 	if payload["event"] != "test" {
 		t.Errorf("Expected event=test, got %v", payload["event"])
 	}
-	if payload["message"] != "This is a test webhook from HyperSDK" {
+	if payload["message"] != "This is a test webhook from Transiva" {
 		t.Errorf("Expected test message, got %v", payload["message"])
 	}
 	if _, ok := payload["timestamp"]; !ok {

@@ -51,11 +51,11 @@ type Config struct {
 func DefaultConfig() *Config {
 	return &Config{
 		Enabled:       true,
-		Title:         "HyperSDK API",
+		Title:         "Transiva API",
 		Description:   "VM migration and conversion API for VMware to KVM",
 		Version:       "1.0.0",
 		ServerURL:     "http://localhost:8080",
-		ContactName:   "HyperSDK Team",
+		ContactName:   "Transiva Team",
 		ContactEmail:  "support@example.com",
 		LicenseName:   "LicenseRef-Zyvor-Production-2.0",
 		LicenseURL:    "https://github.com/zyvorai/zyvor-transiva/blob/main/LICENSE",
@@ -95,7 +95,7 @@ func NewGenerator(config *Config) *Generator {
 		Servers: openapi3.Servers{
 			{
 				URL:         config.ServerURL,
-				Description: "HyperSDK API Server",
+				Description: "Transiva API Server",
 			},
 		},
 		Paths:      openapi3.NewPaths(),
@@ -669,7 +669,7 @@ func generateSwaggerUIHTML(specPath string) string {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HyperSDK API Documentation</title>
+    <title>Transiva API Documentation</title>
     <link rel="stylesheet" type="text/css" href="https://unpkg.com/swagger-ui-dist@5.10.0/swagger-ui.css">
     <style>
         html { box-sizing: border-box; overflow: -moz-scrollbars-vertical; overflow-y: scroll; }

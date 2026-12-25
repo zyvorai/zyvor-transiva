@@ -2,18 +2,16 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 /**
- * HyperSDK TypeScript client
+ * Transiva TypeScript client
  */
 
 import {
   Job,
   JobDefinition,
-  JobStatus,
   JobProgress,
   QueryRequest,
   QueryResponse,
   SubmitResponse,
-  CancelRequest,
   CancelResponse,
   DaemonStatus,
   ScheduledJob,
@@ -21,34 +19,33 @@ import {
   HealthResponse,
   CapabilitiesResponse,
   CarbonStatus,
-  CarbonForecast,
   CarbonReport,
   CarbonZone,
   CarbonEstimate,
 } from './models';
 
 import {
-  HyperSDKError,
+  TransivaError,
   AuthenticationError,
   JobNotFoundError,
   APIError,
 } from './errors';
 
-export interface HyperSDKConfig {
+export interface TransivaConfig {
   baseURL: string;
   apiKey?: string;
   timeout?: number;
   headers?: Record<string, string>;
 }
 
-export class HyperSDK {
+export class Transiva {
   private baseURL: string;
   private apiKey?: string;
   private timeout: number;
   private headers: Record<string, string>;
   private token?: string;
 
-  constructor(config: HyperSDKConfig | string) {
+  constructor(config: TransivaConfig | string) {
     if (typeof config === 'string') {
       this.baseURL = config.replace(/\/$/, '');
       this.timeout = 30000;
@@ -149,7 +146,7 @@ export class HyperSDK {
     } catch (error) {
       clearTimeout(timeoutId);
 
-      if (error instanceof HyperSDKError) {
+      if (error instanceof TransivaError) {
         throw error;
       }
 
@@ -824,4 +821,8 @@ export class HyperSDK {
   }
 }
 
-export default HyperSDK;
+export default Transiva;
+
+/** @deprecated use Transiva */
+export { Transiva as HyperSDK };
+export type HyperSDKConfig = TransivaConfig;

@@ -1,6 +1,6 @@
-# HyperSDK React Dashboard
+# Transiva React Dashboard
 
-Modern React/TypeScript dashboard for HyperSDK with real-time WebSocket updates and advanced visualizations.
+Modern React/TypeScript dashboard for Transiva with real-time WebSocket updates and advanced visualizations.
 
 ## Features
 
@@ -36,7 +36,7 @@ npm run dev
 
 This will start the Vite dev server at `http://localhost:5173` with proxy configuration forwarding API calls to `http://localhost:8080`.
 
-Make sure the HyperSDK daemon is running:
+Make sure the Transiva daemon is running:
 
 ```bash
 # In the project root
@@ -135,7 +135,7 @@ Reusable chart component supporting multiple chart types.
 
 ## API Integration
 
-The dashboard connects to the HyperSDK API at the following endpoints:
+The dashboard connects to the Transiva API at the following endpoints:
 
 - `GET /health` - Health check
 - `GET /status` - System status
@@ -240,7 +240,7 @@ web:
 ### WebSocket Connection Fails
 
 Check that:
-1. HyperSDK daemon is running
+1. Transiva daemon is running
 2. WebSocket endpoint is accessible at `/ws`
 3. CORS is configured correctly
 4. No proxy/firewall blocking WebSocket connections
@@ -266,7 +266,7 @@ Ensure:
 
 ## License
 
-Zyvor Production Licence v2.0 (same as HyperSDK). See the repository LICENSE.
+Zyvor Production Licence v2.0 (same as Transiva). See the repository LICENSE.
 
 ## Contributing
 
@@ -278,5 +278,4 @@ Zyvor Production Licence v2.0 (same as HyperSDK). See the repository LICENSE.
 
 ## Support
 
-- Documentation: [../../DEPLOYMENT.md](../../DEPLOYMENT.md)
-- Issues: https://github.com/your-org/transiva/issues
+- Issues: https://github.com/zyvorai/zyvor-transiva/issues

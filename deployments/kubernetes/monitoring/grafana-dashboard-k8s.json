@@ -12,7 +12,7 @@
       }
     ]
   },
-  "description": "HyperSDK Kubernetes Deployment Dashboard",
+  "description": "Transiva Kubernetes Deployment Dashboard",
   "editable": true,
   "gnetId": null,
   "graphTooltip": 0,
@@ -607,7 +607,7 @@
   },
   "timepicker": {},
   "timezone": "",
-  "title": "HyperSDK Kubernetes Dashboard",
+  "title": "Transiva Kubernetes Dashboard",
   "uid": "transiva-k8s",
   "version": 1
 }

@@ -1,8 +1,9 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
-"""HyperSDK synchronous and asynchronous clients."""
+"""Transiva synchronous and asynchronous clients."""
 
 import requests
+from datetime import datetime
 from typing import List, Optional, Dict, Any
 from urllib.parse import urljoin
 
@@ -21,18 +22,18 @@ from .models import (
     CarbonEstimate,
 )
 from .exceptions import (
-    HyperSDKError,
+    TransivaError,
     AuthenticationError,
     JobNotFoundError,
     APIError,
 )
 
 
-class HyperSDK:
-    """Synchronous HyperSDK client.
+class Transiva:
+    """Synchronous Transiva client.
 
     Example:
-        >>> client = HyperSDK("http://localhost:8080")
+        >>> client = Transiva("http://localhost:8080")
         >>> client.login("admin", "password")
         >>> job_def = JobDefinition(
         ...     vm_path="/Datacenter/vm/my-vm",
@@ -49,10 +50,10 @@ class HyperSDK:
         timeout: int = 30,
         verify_ssl: bool = True,
     ):
-        """Initialize the HyperSDK client.
+        """Initialize the Transiva client.
 
         Args:
-            base_url: Base URL of the HyperSDK API (e.g., "http://localhost:8080")
+            base_url: Base URL of the Transiva API (e.g., "http://localhost:8080")
             api_key: Optional API key for authentication
             timeout: Request timeout in seconds
             verify_ssl: Whether to verify SSL certificates
@@ -1118,4 +1119,8 @@ class HyperSDK:
 
 
 # Alias for backward compatibility
-AsyncHyperSDK = HyperSDK  # TODO: Implement true async client with aiohttp
+AsyncTransiva = Transiva  # TODO: Implement true async client with aiohttp
+
+# Deprecated names, kept so existing code keeps working.
+HyperSDK = Transiva
+AsyncHyperSDK = AsyncTransiva

@@ -5,7 +5,7 @@
 
 import sys
 import time
-from transiva import HyperSDK, JobStatus
+from transiva import Transiva, JobStatus
 
 
 def format_bytes(bytes_val):
@@ -147,7 +147,7 @@ def main():
         mode = "all"
 
     # Initialize client
-    client = HyperSDK("http://localhost:8080")
+    client = Transiva("http://localhost:8080")
 
     try:
         # Login (if authentication is enabled)

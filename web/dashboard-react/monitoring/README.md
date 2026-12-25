@@ -1,6 +1,6 @@
-# HyperSDK Monitoring Stack
+# Transiva Monitoring Stack
 
-Complete monitoring and observability solution for HyperSDK using Prometheus, Grafana, and AlertManager.
+Complete monitoring and observability solution for Transiva using Prometheus, Grafana, and AlertManager.
 
 ## Quick Start
 
@@ -21,7 +21,7 @@ The Grafana dashboards will be automatically provisioned and available immediate
 
 ```
 ┌─────────────┐
-│  HyperSDK   │ ──metrics──> ┌────────────┐
+│  Transiva   │ ──metrics──> ┌────────────┐
 │   Daemon    │              │ Prometheus │
 │  :8080      │              │   :9090    │
 └─────────────┘              └──────┬─────┘
@@ -40,7 +40,7 @@ The Grafana dashboards will be automatically provisioned and available immediate
 
 ## Dashboards
 
-### 1. HyperSDK - Overview
+### 1. Transiva - Overview
 **Purpose**: High-level system health at a glance
 
 **Panels**:
@@ -57,7 +57,7 @@ The Grafana dashboards will be automatically provisioned and available immediate
 
 ---
 
-### 2. HyperSDK - Job Performance
+### 2. Transiva - Job Performance
 **Purpose**: Deep dive into job execution metrics
 
 **Panels**:
@@ -81,7 +81,7 @@ avg by (provider) (rate(transiva_job_duration_seconds_sum[5m]) / rate(transiva_j
 
 ---
 
-### 3. HyperSDK - System Resources
+### 3. Transiva - System Resources
 **Purpose**: Infrastructure and resource monitoring
 
 **Panels**:
@@ -197,7 +197,7 @@ avg by (provider) (rate(transiva_job_duration_seconds_sum[5m]) / rate(transiva_j
 - **Threshold**: unreachable
 - **Duration**: 1 minute
 - **Query**: `up{job="transiva"} == 0`
-- **Description**: HyperSDK daemon is not responding
+- **Description**: Transiva daemon is not responding
 
 ---
 
@@ -267,7 +267,7 @@ receivers:
     email_configs:
       - to: 'oncall@example.com'
         headers:
-          Subject: '[CRITICAL] HyperSDK Alert: {{ .GroupLabels.alertname }}'
+          Subject: '[CRITICAL] Transiva Alert: {{ .GroupLabels.alertname }}'
 ```
 
 #### Slack Notifications
@@ -354,7 +354,7 @@ This prevents alert fatigue - you won't get both a warning AND critical alert fo
 1. Navigate to http://localhost:3000
 2. Login: `admin` / `admin`
 3. Change password on first login
-4. Dashboards are pre-loaded in the "HyperSDK" folder
+4. Dashboards are pre-loaded in the "Transiva" folder
 
 ### Creating Custom Dashboards
 
@@ -575,7 +575,7 @@ curl http://localhost:8080/metrics
 ```
 
 **Fix**:
-1. Verify HyperSDK daemon is running
+1. Verify Transiva daemon is running
 2. Check `hypervisord:8080` is reachable from Prometheus container
 3. Update target in `prometheus.yml` if using different host/port
 
@@ -686,7 +686,7 @@ curl 'http://localhost:9090/api/v1/query?query=transiva_jobs_active'
 
 ## Metrics Reference
 
-All metrics exposed by HyperSDK daemon:
+All metrics exposed by Transiva daemon:
 
 ### Job Metrics
 
@@ -778,11 +778,11 @@ transiva:job_duration_avg
 ## Support
 
 For issues or questions:
-- GitHub Issues: https://github.com/zyvorai/transiva/issues
+- GitHub Issues: https://github.com/zyvorai/zyvor-transiva/issues
 - Documentation: https://transiva.dev/docs/monitoring
 
 ---
 
 ## License
 
-Same as HyperSDK main project.
+Same as Transiva main project.

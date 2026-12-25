@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
-"""Example: Submit a VM export job to HyperSDK."""
+"""Example: Submit a VM export job to Transiva."""
 
-from transiva import HyperSDK, JobDefinition, VCenterConfig, ExportFormat
+from transiva import Transiva, JobDefinition, VCenterConfig, ExportFormat
 
 def main():
     # Initialize client
-    client = HyperSDK("http://localhost:8080")
+    client = Transiva("http://localhost:8080")
 
     try:
         # Login (if authentication is enabled)

@@ -45,7 +45,7 @@ type Dashboard struct {
 func main() {
 	flag.Parse()
 
-	log.Printf("HyperSDK Dashboard v%s starting...", version)
+	log.Printf("Transiva Dashboard v%s starting...", version)
 	log.Printf("Port: %d", *port)
 	log.Printf("Default namespace: %s", *namespace)
 
@@ -118,13 +118,13 @@ func (d *Dashboard) handleIndex(w http.ResponseWriter, r *http.Request) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HyperSDK Dashboard</title>
+    <title>Transiva Dashboard</title>
     <link rel="stylesheet" href="/static/dashboard.css">
 </head>
 <body>
     <div id="app">
         <header>
-            <h1>🖥️ HyperSDK Dashboard</h1>
+            <h1>🖥️ Transiva Dashboard</h1>
             <div class="header-info">
                 <span id="namespace">Namespace: default</span>
                 <span id="status">● Connected</span>

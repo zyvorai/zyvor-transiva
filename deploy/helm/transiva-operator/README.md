@@ -1,6 +1,6 @@
-# HyperSDK Operator Helm Chart
+# Transiva Operator Helm Chart
 
-Helm chart for deploying the HyperSDK Kubernetes Operator - declarative VM backup and restore for Kubernetes.
+Helm chart for deploying the Transiva Kubernetes Operator - declarative VM backup and restore for Kubernetes.
 
 ## Features
 
@@ -24,7 +24,7 @@ Helm chart for deploying the HyperSDK Kubernetes Operator - declarative VM backu
 ### Quick Install
 
 ```bash
-# Add HyperSDK Helm repository (when published)
+# Add Transiva Helm repository (when published)
 helm repo add transiva https://ssahani.github.io/transiva-helm-charts
 helm repo update
 
@@ -38,8 +38,8 @@ helm install transiva-operator transiva/transiva-operator \
 
 ```bash
 # Clone repository
-git clone https://github.com/zyvorai/transiva.git
-cd transiva/deploy/helm
+git clone https://github.com/zyvorai/zyvor-transiva.git
+cd zyvor-transiva/deploy/helm
 
 # Install chart
 helm install transiva-operator ./transiva-operator \
@@ -386,9 +386,9 @@ helm repo index .
 
 ## Support
 
-- **Documentation**: [https://github.com/zyvorai/transiva/tree/main/docs](https://github.com/zyvorai/transiva/tree/main/docs)
-- **Examples**: [https://github.com/zyvorai/transiva/tree/main/deploy/examples](https://github.com/zyvorai/transiva/tree/main/deploy/examples)
-- **Issues**: [https://github.com/zyvorai/transiva/issues](https://github.com/zyvorai/transiva/issues)
+- **Documentation**: [https://github.com/zyvorai/zyvor-transiva/tree/main/docs](https://github.com/zyvorai/zyvor-transiva/tree/main/docs)
+- **Examples**: [https://github.com/zyvorai/zyvor-transiva/tree/main/deploy/examples](https://github.com/zyvorai/zyvor-transiva/tree/main/deploy/examples)
+- **Issues**: [https://github.com/zyvorai/zyvor-transiva/issues](https://github.com/zyvorai/zyvor-transiva/issues)
 
 ## License
 
@@ -399,5 +399,5 @@ Zyvor Production Licence v2.0 (LicenseRef-Zyvor-Production-2.0). See the reposit
 
 ---
 
-*HyperSDK Operator Helm Chart - v2.1.0*
+*Transiva Operator Helm Chart - v2.1.0*
 *Declarative VM Backup and Restore for Kubernetes*

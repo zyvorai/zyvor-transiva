@@ -43,7 +43,7 @@ receivers:
     # email_configs:
     #   - to: 'oncall@example.com'
     #     headers:
-    #       Subject: '[CRITICAL] HyperSDK Alert: {{ .GroupLabels.alertname }}'
+    #       Subject: '[CRITICAL] Transiva Alert: {{ .GroupLabels.alertname }}'
     #     html: '{{ template "email.default.html" . }}'
 
     # Slack notifications

@@ -1,12 +1,12 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 """
-HyperSDK Python Client
+Transiva Python Client
 
 VM migration and export platform client library.
 """
 
-from .client import HyperSDK, AsyncHyperSDK
+from .client import Transiva, AsyncTransiva, HyperSDK, AsyncHyperSDK
 from .models import (
     JobDefinition,
     JobStatus,
@@ -24,6 +24,7 @@ from .models import (
     CarbonEstimate,
 )
 from .exceptions import (
+    TransivaError,
     HyperSDKError,
     AuthenticationError,
     JobNotFoundError,
@@ -32,8 +33,11 @@ from .exceptions import (
 
 __version__ = "2.0.0"
 __all__ = [
+    "Transiva",
+    "AsyncTransiva",
     "HyperSDK",
     "AsyncHyperSDK",
+    "HyperSDKError",
     "JobDefinition",
     "JobStatus",
     "Job",
@@ -48,7 +52,7 @@ __all__ = [
     "CarbonReport",
     "CarbonZone",
     "CarbonEstimate",
-    "HyperSDKError",
+    "TransivaError",
     "AuthenticationError",
     "JobNotFoundError",
     "APIError",

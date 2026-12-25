@@ -1,6 +1,6 @@
 ---
 name: Feature Request
-about: Suggest a new feature for HyperSDK
+about: Suggest a new feature for Transiva
 title: '[FEATURE] '
 labels: enhancement
 assignees: ''
@@ -23,7 +23,7 @@ Describe how you envision this feature working.
 
 **Example:**
 ```bash
-hyperctl submit --vm /dc/vm/web01 --carbon-aware --max-intensity 200
+transivaexport -vm web01 -output /exports -format ova
 ```
 
 ## 🌟 Alternative Solutions

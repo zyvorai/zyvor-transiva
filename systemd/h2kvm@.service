@@ -1,6 +1,6 @@
 [Unit]
 Description=h2kvm VM Conversion Daemon (%i instance)
-Documentation=https://github.com/zyvorai/h2kvm
+Documentation=https://github.com/zyvorai/zyvor-h2kvm
 After=network.target
 PartOf=h2kvm.target
 

@@ -7,10 +7,10 @@ Carbon-Aware Quick Start
 Simple example showing the essentials of carbon-aware backups.
 """
 
-from transiva import HyperSDK, JobDefinition
+from transiva import Transiva, JobDefinition
 
 # Initialize client
-client = HyperSDK("http://localhost:8080")
+client = Transiva("http://localhost:8080")
 
 print("🌿 Carbon-Aware Backup - Quick Start\n")
 

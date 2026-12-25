@@ -209,7 +209,7 @@ func (wn *WebhookNotifier) formatSlackPayload(event *WebhookEvent) map[string]in
 
 	username := wn.config.SlackUsername
 	if username == "" {
-		username = "HyperSDK Migration"
+		username = "Transiva Migration"
 	}
 
 	attachment := map[string]interface{}{
@@ -221,7 +221,7 @@ func (wn *WebhookNotifier) formatSlackPayload(event *WebhookEvent) map[string]in
 			{"title": "Task ID", "value": event.TaskID, "short": true},
 			{"title": "Provider", "value": event.Provider, "short": true},
 		},
-		"footer": "HyperSDK",
+		"footer": "Transiva",
 		"ts":     event.Timestamp.Unix(),
 	}
 
@@ -275,7 +275,7 @@ func (wn *WebhookNotifier) formatDiscordPayload(event *WebhookEvent) map[string]
 
 	username := wn.config.DiscordUsername
 	if username == "" {
-		username = "HyperSDK Migration"
+		username = "Transiva Migration"
 	}
 
 	fields := []map[string]interface{}{
@@ -307,7 +307,7 @@ func (wn *WebhookNotifier) formatDiscordPayload(event *WebhookEvent) map[string]
 		"color":       color,
 		"fields":      fields,
 		"footer": map[string]interface{}{
-			"text": "HyperSDK",
+			"text": "Transiva",
 		},
 		"timestamp": event.Timestamp.Format(time.RFC3339),
 	}

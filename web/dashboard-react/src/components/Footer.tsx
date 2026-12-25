@@ -51,7 +51,7 @@ export const Footer: React.FC = () => {
               fontWeight: '600',
               marginBottom: '16px',
             }}>
-              about HyperSDK
+              about Transiva
             </h3>
             <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
               {['Overview', 'Documentation', 'API Reference', 'Release Notes'].map((item) => (

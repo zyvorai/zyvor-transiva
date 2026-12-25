@@ -287,8 +287,8 @@ func TestSendWebhookCustomHeaders(t *testing.T) {
 		t.Errorf("Expected Content-Type 'application/json', got '%s'", receivedHeaders.Get("Content-Type"))
 	}
 
-	if receivedHeaders.Get("User-Agent") != "HyperSDK-Webhook/1.0" {
-		t.Errorf("Expected User-Agent 'HyperSDK-Webhook/1.0', got '%s'", receivedHeaders.Get("User-Agent"))
+	if receivedHeaders.Get("User-Agent") != "Transiva-Webhook/1.0" {
+		t.Errorf("Expected User-Agent 'Transiva-Webhook/1.0', got '%s'", receivedHeaders.Get("User-Agent"))
 	}
 }
 

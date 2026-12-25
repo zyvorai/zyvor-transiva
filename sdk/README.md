@@ -1,6 +1,6 @@
-# HyperSDK Client Libraries
+# Transiva Client Libraries
 
-Official client libraries for the HyperSDK VM migration and export platform.
+Official client libraries for the Transiva VM migration and export platform.
 
 ## Available SDKs
 
@@ -9,15 +9,17 @@ Official client libraries for the HyperSDK VM migration and export platform.
 Full-featured Python client with type hints and async support.
 
 **Installation:**
+The SDK is not published to a package registry; install it from this repository.
+
 ```bash
-pip install transiva
+pip install ./sdk/python
 ```
 
 **Quick Start:**
 ```python
-from transiva import HyperSDK, JobDefinition, VCenterConfig
+from transiva import Transiva, JobDefinition, VCenterConfig
 
-client = HyperSDK("http://localhost:8080")
+client = Transiva("http://localhost:8080")
 job_id = client.submit_job(JobDefinition(
     vm_path="/Datacenter/vm/my-vm",
     output_dir="/exports",
@@ -38,15 +40,18 @@ job_id = client.submit_job(JobDefinition(
 Modern TypeScript client with full type definitions.
 
 **Installation:**
+The SDK is not published to a package registry; install it from this repository.
+
 ```bash
-npm install @transiva/client
+(cd sdk/typescript && npm install && npm run build)
+npm install ./sdk/typescript   # from your project, using the path to this checkout
 ```
 
 **Quick Start:**
 ```typescript
-import { HyperSDK, JobDefinition } from '@transiva/client';
+import { Transiva, JobDefinition } from '@transiva/client';
 
-const client = new HyperSDK('http://localhost:8080');
+const client = new Transiva('http://localhost:8080');
 const jobId = await client.submitJob({
   vm_path: '/Datacenter/vm/my-vm',
   output_dir: '/exports',
@@ -64,7 +69,7 @@ const jobId = await client.submitJob({
 
 ## Features
 
-Both SDKs provide complete coverage of the HyperSDK API:
+Both SDKs provide complete coverage of the Transiva API:
 
 ### ✅ Core Features
 - **Job Management** - Submit, monitor, and cancel VM export jobs
@@ -201,7 +206,7 @@ await client.addWebhook({
 
 ## OpenAPI Specification
 
-The HyperSDK API is fully documented using OpenAPI 3.0:
+The Transiva API is fully documented using OpenAPI 3.0:
 
 📄 **[OpenAPI Specification](../openapi.yaml)**
 
@@ -261,8 +266,8 @@ We welcome contributions! To add support for a new language:
 
 ## Support
 
-- **Issues**: https://github.com/zyvorai/transiva/issues
-- **Documentation**: https://github.com/zyvorai/transiva
+- **Issues**: https://github.com/zyvorai/zyvor-transiva/issues
+- **Documentation**: https://github.com/zyvorai/zyvor-transiva
 - **OpenAPI Spec**: [openapi.yaml](../openapi.yaml)
 
 ## License
@@ -270,4 +275,4 @@ We welcome contributions! To add support for a new language:
 Zyvor Production Licence v2.0 (LicenseRef-Zyvor-Production-2.0). See the repository LICENSE. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0.
 ---
 
-Made with ❤️ by the HyperSDK team
+Made with ❤️ by the Transiva team

@@ -361,7 +361,7 @@ main() {
     fi
 
     echo
-    info "Test with HyperSDK:"
+    info "Test with Transiva:"
     echo "  hyperexport --vm test-vm --output /tmp/test --manifest --pipeline --h2kvm-daemon"
 }
 

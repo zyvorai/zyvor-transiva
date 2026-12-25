@@ -1,7 +1,7 @@
 #!/bin/bash
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
-# HyperSDK Coverage Report Generator
+# Transiva Coverage Report Generator
 # Generate detailed test coverage reports and identify areas needing improvement
 
 set -e
@@ -25,7 +25,7 @@ usage() {
     cat <<EOF
 Usage: $0 [OPTIONS]
 
-Generate detailed test coverage reports for HyperSDK.
+Generate detailed test coverage reports for Transiva.
 
 OPTIONS:
     -h, --help              Show this help message
@@ -103,7 +103,7 @@ done
 
 # Print header
 echo -e "${BLUE}========================================${NC}"
-echo -e "${BLUE}HyperSDK Coverage Report${NC}"
+echo -e "${BLUE}Transiva Coverage Report${NC}"
 echo -e "${BLUE}========================================${NC}"
 echo -e "Package:   ${CYAN}${PACKAGE}${NC}"
 echo -e "Threshold: ${CYAN}${THRESHOLD}%${NC}"

@@ -1,7 +1,7 @@
 {
   "id": "default",
   "name": "Default Dashboard",
-  "description": "Default HyperSDK dashboard with all metrics",
+  "description": "Default Transiva dashboard with all metrics",
   "layout": {
     "columns": 12,
     "rows": 6,

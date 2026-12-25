@@ -4,11 +4,11 @@
 
 ## Release
 
-This release is the source-available release (Zyvor Production Licence v2.0) of HyperSDK.
+This release is the source-available release (Zyvor Production Licence v2.0) of Transiva.
 
 ## Enterprise & production
 
-For VMware exit programs, fleet migrations, SLAs, and the full **HyperSDK Platform** suite:
+For VMware exit programs, fleet migrations, SLAs, and the full **Transiva Platform** suite:
 
 - **Platform:** https://zyvor.dev/?utm_source=github&utm_medium=transiva
 - **Contact:** https://zyvor.dev/contact?utm_source=github&utm_medium=transiva

@@ -1,6 +1,10 @@
-# HyperSDK Kubernetes Deployment
+# Transiva Kubernetes Deployment
 
-Production-ready Kubernetes deployment for HyperSDK using Kustomize with environment-specific overlays.
+Production-ready Kubernetes deployment for Transiva using Kustomize with environment-specific overlays.
+
+## Before you deploy
+
+The manifests reference `transiva/hypervisord`, which is not a published image, and the v0.2.0 daemon image cannot start. Build the image yourself ([deployment notes](../README.md#build-the-image)), push it to your registry and set it in the overlay. Add `TRANSIVA_API_KEY` to the deployment, or every API route except `/health` is refused. The daemon serves no metrics, so `monitoring/` has nothing to scrape.
 
 ## Quick Start
 
@@ -311,7 +315,7 @@ The PrometheusRule includes alerts for:
 
 ### Current Limitations
 
-HyperSDK uses SQLite which is single-writer, limiting scaling:
+Transiva uses SQLite which is single-writer, limiting scaling:
 
 ```yaml
 spec:

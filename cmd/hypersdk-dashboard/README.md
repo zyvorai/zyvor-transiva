@@ -1,4 +1,4 @@
-# HyperSDK Dashboard
+# Transiva Dashboard
 
 Web-based dashboard for managing VirtualMachines on Kubernetes.
 
@@ -133,7 +133,7 @@ Currently, the dashboard uses mock data for demonstration. To connect to a real 
 
 1. Implement Kubernetes client in `main.go`
 2. Replace mock data with actual API calls
-3. Use the HyperSDK CRD client
+3. Use the Transiva CRD client
 
 ### Adding Features
 

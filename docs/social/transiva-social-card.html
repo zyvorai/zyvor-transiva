@@ -47,22 +47,22 @@
   <p class="sub">Go control plane for offline export: same CLI and job model for VMware vSphere and Nutanix AHV. Source VMs stay untouched until cutover.</p>
   <div class="flow">
     <div class="step"><span class="lane">CONNECT</span><span class="n">1</span>
-      <h3>Provider config</h3><p>YAML credentials for vCenter or Nutanix — no guest agent, no phone-home.</p></div>
+      <h3>Provider config</h3><p>Credentials for vCenter or Prism — no guest agent.</p></div>
     <div class="step"><span class="lane">DISCOVER</span><span class="n">2</span>
-      <h3>Inventory</h3><p><b>transivactl list</b> (compat: <b>hyperctl</b>) against the live provider API.</p></div>
+      <h3>Inventory</h3><p>VMs and disks read from the live provider API.</p></div>
     <div class="step"><span class="lane">EXPORT</span><span class="n">3</span>
-      <h3>Resumable job</h3><p><b>transivad</b> daemon + REST; retry mid-transfer instead of restarting from zero.</p></div>
+      <h3>Export job</h3><p><b>transivad</b> daemon + REST, with retried downloads.</p></div>
     <div class="step"><span class="lane">ARTIFACT</span><span class="n">4</span>
-      <h3>Disk + metadata</h3><p>Output layout ready for conversion — offline artifacts only.</p></div>
+      <h3>Disk + metadata</h3><p>Artifacts ready for conversion.</p></div>
     <div class="step"><span class="lane">CONVERT</span><span class="n">5</span>
-      <h3>Hand to h2kvm<span class="dot"></span></h3><p>hyper2kvm + GuestKit → KVM, KubeVirt, Zeus OS — conversion stays offline.</p></div>
+      <h3>Hand to h2kvm<span class="dot"></span></h3><p>h2kvm + GuestKit → KVM, KubeVirt, Zeus OS — conversion stays offline.</p></div>
   </div>
   <div class="attr"><span class="tag">SCOPE</span><span>2 sources &nbsp;·&nbsp; CLI + REST &nbsp;·&nbsp; full exports (no CBT)</span><span class="why">Honest</span></div>
   <div class="chips">
-    <span class="chip">OpenAPI</span><span class="chip">Docker deploy</span>
-    <span class="chip g">Chimera for CI</span><span class="chip g">Nutanix NFS mounts</span><span class="chip g">Zyvor Production Licence</span>
+    <span class="chip">OpenAPI</span><span class="chip">Web dashboard</span>
+    <span class="chip g">Nutanix NFS mounts</span><span class="chip g">Zyvor Production Licence</span>
   </div>
-  <div class="foot"><span><b>zyvor.dev/docs/transiva-platform</b></span><span class="r">Platform adds 10+ providers &amp; dashboard</span></div>
+  <div class="foot"><span><b>zyvor.dev/docs/transiva-platform</b></span><span class="r">Enterprise: Transiva Platform</span></div>
 </div>
 </body>
 </html>

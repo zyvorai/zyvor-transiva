@@ -1,7 +1,7 @@
 #!/bin/bash
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
-# HyperSDK Test Runner Script
+# Transiva Test Runner Script
 # Runs tests intelligently with proper filtering and reporting
 
 set -e
@@ -23,7 +23,7 @@ usage() {
     cat <<EOF
 Usage: $0 [OPTIONS] [PACKAGE]
 
-Run Go tests for HyperSDK with intelligent filtering and reporting.
+Run Go tests for Transiva with intelligent filtering and reporting.
 
 OPTIONS:
     -h, --help          Show this help message
@@ -147,7 +147,7 @@ fi
 
 # Print configuration
 echo -e "${BLUE}========================================${NC}"
-echo -e "${BLUE}HyperSDK Test Runner${NC}"
+echo -e "${BLUE}Transiva Test Runner${NC}"
 echo -e "${BLUE}========================================${NC}"
 echo -e "Package:  ${GREEN}${PACKAGE}${NC}"
 echo -e "Timeout:  ${YELLOW}${TIMEOUT}${NC}"

@@ -28,11 +28,7 @@ What actually happened.
 
 ## 📊 Environment
 
-**HyperSDK Version:**
-```bash
-$ hypervisord --version
-v2.0.0
-```
+**Transiva version** (release tag, or `git describe --tags` for source builds):
 
 **Operating System:**
 - OS: [e.g., Fedora 40, Ubuntu 22.04]
@@ -46,9 +42,7 @@ v2.0.0
 
 **Provider:**
 - [ ] vSphere
-- [ ] AWS
-- [ ] Azure
-- [ ] GCP
+- [ ] Nutanix AHV
 - [ ] Other: ___________
 
 ## 📝 Logs
@@ -65,7 +59,7 @@ Paste relevant logs here
 <summary>Job Details</summary>
 
 ```bash
-$ hyperctl query --id <job-id>
+$ curl -H "X-API-Key: $TRANSIVA_API_KEY" http://localhost:8080/jobs/<job-id>
 # Paste output here
 ```
 </details>

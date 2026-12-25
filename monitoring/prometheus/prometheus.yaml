@@ -19,7 +19,7 @@ rule_files:
 
 # Scrape configurations
 scrape_configs:
-  # HyperSDK daemon
+  # Transiva daemon
   - job_name: 'transiva'
     static_configs:
       - targets:

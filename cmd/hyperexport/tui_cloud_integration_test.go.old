@@ -55,7 +55,7 @@ func TestS3Integration(t *testing.T) {
 	defer os.RemoveAll(tmpDir)
 
 	testFile := filepath.Join(tmpDir, "test.txt")
-	testContent := []byte("HyperSDK cloud upload test")
+	testContent := []byte("Transiva cloud upload test")
 	if err := ioutil.WriteFile(testFile, testContent, 0644); err != nil {
 		t.Fatalf("Failed to create test file: %v", err)
 	}
@@ -169,7 +169,7 @@ func TestAzureIntegration(t *testing.T) {
 	defer os.RemoveAll(tmpDir)
 
 	testFile := filepath.Join(tmpDir, "test.txt")
-	testContent := []byte("HyperSDK Azure test")
+	testContent := []byte("Transiva Azure test")
 	if err := ioutil.WriteFile(testFile, testContent, 0644); err != nil {
 		t.Fatalf("Failed to create test file: %v", err)
 	}
@@ -237,7 +237,7 @@ func TestGCSIntegration(t *testing.T) {
 	defer os.RemoveAll(tmpDir)
 
 	testFile := filepath.Join(tmpDir, "test.txt")
-	testContent := []byte("HyperSDK GCS test")
+	testContent := []byte("Transiva GCS test")
 	if err := ioutil.WriteFile(testFile, testContent, 0644); err != nil {
 		t.Fatalf("Failed to create test file: %v", err)
 	}
@@ -307,7 +307,7 @@ func TestSFTPIntegration(t *testing.T) {
 	defer os.RemoveAll(tmpDir)
 
 	testFile := filepath.Join(tmpDir, "test.txt")
-	testContent := []byte("HyperSDK SFTP test")
+	testContent := []byte("Transiva SFTP test")
 	if err := ioutil.WriteFile(testFile, testContent, 0644); err != nil {
 		t.Fatalf("Failed to create test file: %v", err)
 	}

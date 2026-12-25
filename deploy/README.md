@@ -1,6 +1,6 @@
-# HyperSDK Kubernetes Operator Deployment
+# Transiva Kubernetes Operator Deployment
 
-This directory contains deployment manifests and installation scripts for the HyperSDK Kubernetes Operator.
+This directory contains deployment manifests and installation scripts for the Transiva Kubernetes Operator.
 
 ## Quick Start
 
@@ -20,7 +20,7 @@ This directory contains deployment manifests and installation scripts for the Hy
 This will:
 1. Install Custom Resource Definitions (CRDs)
 2. Create namespace and RBAC
-3. Deploy the HyperSDK operator
+3. Deploy the Transiva operator
 
 ### Verify Installation
 
@@ -393,7 +393,6 @@ spec:
     maxDelayHours: 4.0        # Max delay window
 ```
 
-See [Carbon-Aware Quick Start](../docs/CARBON_AWARE_QUICK_START.md) for details.
 
 ### With Incremental Backups
 
@@ -423,7 +422,7 @@ spec:
 
 ## Migration from v2.0
 
-HyperSDK v2.1 introduces Kubernetes operator. No changes to existing workflows.
+Transiva v2.1 introduces Kubernetes operator. No changes to existing workflows.
 
 **New capabilities**:
 - Declarative backups via CRDs
@@ -441,9 +440,9 @@ HyperSDK v2.1 introduces Kubernetes operator. No changes to existing workflows.
 
 - **Documentation**: [Complete guides](../docs/)
 - **Examples**: [More examples](examples/)
-- **Issues**: [GitHub Issues](https://github.com/zyvorai/transiva/issues)
+- **Issues**: [GitHub Issues](https://github.com/zyvorai/zyvor-transiva/issues)
 
 ---
 
-*HyperSDK Kubernetes Operator - v2.1.0*
+*Transiva Kubernetes Operator - v2.1.0*
 *Declarative VM Backup and Restore for Kubernetes*

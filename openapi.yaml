@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 openapi: 3.0.3
 info:
-  title: HyperSDK API
+  title: Transiva API
   description: |
     VM migration and export platform providing unified VM export across 9 cloud/virtualization platforms with carbon-aware scheduling.
 
@@ -15,8 +15,8 @@ info:
     - Scheduled backups
   version: 2.0.0
   contact:
-    name: HyperSDK
-    url: https://github.com/zyvorai/transiva
+    name: Transiva
+    url: https://github.com/zyvorai/zyvor-transiva
   license:
     name: LicenseRef-Zyvor-Production-2.0
     url: https://github.com/zyvorai/zyvor-transiva/blob/main/LICENSE

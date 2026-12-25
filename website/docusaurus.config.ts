@@ -53,6 +53,8 @@ const config: Config = {
   ],
 
   themeConfig: {
+    // Social card. scripts/sync-marketing.mjs copies docs/social into static/docs/social.
+    image: 'docs/social/transiva-social-preview.png',
     colorMode: {
       defaultMode: 'dark',
       respectPrefersColorScheme: false,

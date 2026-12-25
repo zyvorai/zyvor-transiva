@@ -1,7 +1,7 @@
 #!/bin/bash
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
-# HyperSDK API Testing Script
+# Transiva API Testing Script
 # Tests all new dashboard API endpoints
 
 BASE_URL="http://localhost:8080"
@@ -9,7 +9,7 @@ GREEN='\033[0;32m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
-echo "🚀 Testing HyperSDK API Endpoints"
+echo "🚀 Testing Transiva API Endpoints"
 echo "=================================="
 echo
 

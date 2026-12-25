@@ -52,7 +52,7 @@ func main() {
 	pterm.DefaultHeader.WithFullWidth().
 		WithBackgroundStyle(pterm.NewStyle(pterm.BgDarkGray)).
 		WithTextStyle(pterm.NewStyle(pterm.FgLightWhite)).
-		Println("HyperSDK Kubernetes Operator")
+		Println("Transiva Kubernetes Operator")
 
 	pterm.Info.Printfln("Version: %s", version)
 	pterm.Info.Printfln("Workers per controller: %d", *workers)
@@ -107,9 +107,9 @@ func main() {
 		os.Exit(1)
 	}
 
-	// TODO: Add HyperSDK types to scheme
+	// TODO: Add Transiva types to scheme
 	// if err := v1alpha1.AddToScheme(operatorScheme); err != nil {
-	// 	pterm.Error.Printfln("Failed to add HyperSDK types to scheme: %v", err)
+	// 	pterm.Error.Printfln("Failed to add Transiva types to scheme: %v", err)
 	// 	os.Exit(1)
 	// }
 

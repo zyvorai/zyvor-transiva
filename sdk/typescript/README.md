@@ -1,6 +1,6 @@
-# HyperSDK TypeScript Client
+# Transiva TypeScript Client
 
-TypeScript/JavaScript client library for the HyperSDK VM migration and export platform.
+TypeScript/JavaScript client library for the Transiva VM migration and export platform.
 
 ## Features
 
@@ -9,7 +9,7 @@ TypeScript/JavaScript client library for the HyperSDK VM migration and export pl
 - 🔐 Built-in authentication support
 - ✅ Comprehensive error handling
 - 🌐 Works in Node.js and browsers
-- 📦 Support for all HyperSDK operations:
+- 📦 Support for all Transiva operations:
   - Job submission and monitoring
   - VM discovery and operations
   - Schedule management
@@ -20,8 +20,12 @@ TypeScript/JavaScript client library for the HyperSDK VM migration and export pl
 
 ## Installation
 
+The SDK is not published to a package registry; install it from this repository.
+
 ```bash
-npm install @transiva/client
+git clone https://github.com/zyvorai/zyvor-transiva.git
+(cd zyvor-transiva/sdk/typescript && npm install && npm run build)
+npm install ./zyvor-transiva/sdk/typescript
 ```
 
 Or with yarn:
@@ -35,10 +39,10 @@ yarn add @transiva/client
 ### Basic Usage (TypeScript)
 
 ```typescript
-import { HyperSDK, JobDefinition, JobStatus, ExportFormat } from '@transiva/client';
+import { Transiva, JobDefinition, JobStatus, ExportFormat } from '@transiva/client';
 
 // Initialize client
-const client = new HyperSDK({
+const client = new Transiva({
   baseURL: 'http://localhost:8080',
   timeout: 30000,
 });
@@ -89,9 +93,9 @@ main();
 ### Basic Usage (JavaScript)
 
 ```javascript
-const { HyperSDK } = require('@transiva/client');
+const { Transiva } = require('@transiva/client');
 
-const client = new HyperSDK('http://localhost:8080');
+const client = new Transiva('http://localhost:8080');
 
 client.submitJob({
   vm_path: '/Datacenter/vm/my-vm',
@@ -371,9 +375,9 @@ console.log(`Equivalent: ${report.equivalent}`);
 #### Complete Workflow Example
 
 ```typescript
-import { HyperSDK, JobDefinition } from '@transiva/client';
+import { Transiva, JobDefinition } from '@transiva/client';
 
-const client = new HyperSDK('http://localhost:8080');
+const client = new Transiva('http://localhost:8080');
 
 // 1. Check grid status
 const status = await client.getCarbonStatus('US-CAL-CISO');
@@ -410,7 +414,7 @@ console.log(`Job ID: ${jobId}`);
 ### Custom Configuration
 
 ```typescript
-const client = new HyperSDK({
+const client = new Transiva({
   baseURL: 'https://transiva.example.com',
   apiKey: 'your-api-key',
   timeout: 60000, // 60 second timeout
@@ -459,19 +463,19 @@ console.log(`Submitted ${jobIds.length} jobs`);
 
 ```typescript
 import {
-  HyperSDKError,
+  TransivaError,
   AuthenticationError,
   JobNotFoundError,
   APIError,
 } from '@transiva/client';
 
 try {
-  const client = new HyperSDK('http://localhost:8080');
+  const client = new Transiva('http://localhost:8080');
   await client.login('admin', 'wrong-password');
 } catch (error) {
   if (error instanceof AuthenticationError) {
     console.error('Login failed:', error.message);
-  } else if (error instanceof HyperSDKError) {
+  } else if (error instanceof TransivaError) {
     console.error('SDK error:', error.message);
   } else {
     console.error('Unexpected error:', error);
@@ -624,5 +628,5 @@ Please contact sales@zyvor.dev before sending a contribution; contributions are 
 Zyvor Production Licence v2.0 (LicenseRef-Zyvor-Production-2.0). See the repository LICENSE. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0.
 ## Support
 
-- **Issues**: https://github.com/zyvorai/transiva/issues
-- **Documentation**: https://github.com/zyvorai/transiva
+- **Issues**: https://github.com/zyvorai/zyvor-transiva/issues
+- **Documentation**: https://github.com/zyvorai/zyvor-transiva

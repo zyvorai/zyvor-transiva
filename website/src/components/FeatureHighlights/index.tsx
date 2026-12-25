@@ -16,14 +16,14 @@ const FeatureList: FeatureItem[] = [
   {
     title: 'Two sources, one workflow',
     description:
-      'vSphere and Nutanix AHV behave identically — same CLI, same jobs, same output layout. No provider-specific tribal knowledge required.',
-    to: 'https://github.com/zyvorai/transiva#why-teams-start-here',
+      'vSphere and Nutanix AHV through the same CLI and daemon.',
+    to: 'https://github.com/zyvorai/zyvor-transiva#why-teams-start-here',
   },
   {
-    title: 'Resumable jobs over REST',
+    title: 'Export jobs over REST',
     description:
-      'transivad (compat: hypervisord) runs fleet exports as a daemon with a REST surface; transivactl (compat: hyperctl) drives list/export/info/submit.',
-    to: 'https://github.com/zyvorai/transiva/blob/main/openapi.yaml',
+      'transivad (compat: hypervisord) runs fleet exports as a daemon with a REST API and a web dashboard.',
+    to: 'https://github.com/zyvorai/zyvor-transiva/blob/main/openapi.yaml',
   },
   {
     title: 'Offline exports, untouched source',
@@ -35,19 +35,19 @@ const FeatureList: FeatureItem[] = [
     title: 'Scriptable end to end',
     description:
       'Interactive CLI for one-offs, daemon + REST for fleets. Legacy hyper* binary names stay as compatibility aliases for at least one major release.',
-    to: 'https://github.com/zyvorai/transiva#binaries',
+    to: 'https://github.com/zyvorai/zyvor-transiva#binaries',
   },
   {
     title: 'Clean handoff into the Zyvor suite',
     description:
       'Export with Transiva → convert with h2kvm → assure with GuestKit → host on Machina → operate on Zeus OS. This repo covers discover and export.',
-    to: 'https://github.com/zyvorai/h2kvm',
+    to: 'https://github.com/zyvorai/zyvor-h2kvm',
   },
   {
     title: 'Source-available',
     description:
-      'Zyvor Production Licence v2.0, no phone-home, no agent in the guest. Ships as source, Docker images, and RPM packages.',
-    to: 'https://github.com/zyvorai/transiva/blob/main/LICENSE',
+      'Zyvor Production Licence v2.0, no phone-home, no agent in the guest. Ships as source, with Dockerfiles and an RPM spec.',
+    to: 'https://github.com/zyvorai/zyvor-transiva/blob/main/LICENSE',
   },
 ];
 

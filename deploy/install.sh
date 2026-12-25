@@ -6,7 +6,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "==========================================="
-echo "HyperSDK Kubernetes Operator Installation"
+echo "Transiva Kubernetes Operator Installation"
 echo "==========================================="
 echo ""
 
@@ -48,7 +48,7 @@ echo "✓ RBAC configured successfully"
 echo ""
 
 # Step 3: Deploy operator
-echo "Step 3/3: Deploying HyperSDK operator..."
+echo "Step 3/3: Deploying Transiva operator..."
 kubectl apply -f "${SCRIPT_DIR}/operator/deployment.yaml"
 
 # Wait for operator to be ready

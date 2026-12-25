@@ -158,7 +158,7 @@ sudo systemctl start h2kvm.target
 sudo systemctl stop h2kvm.target
 ```
 
-## Usage with HyperSDK
+## Usage with Transiva
 
 ### CLI (hyperexport)
 
@@ -510,7 +510,5 @@ watch -n 5 'ls -lh /var/lib/h2kvm/queue/ /var/lib/h2kvm/output/'
 
 ## See Also
 
-- [SYSTEMD_DAEMON_INTEGRATION.md](../SYSTEMD_DAEMON_INTEGRATION.md) - Integration architecture
-- [PIPELINE_INTEGRATION.md](../PIPELINE_INTEGRATION.md) - Pipeline details
-- h2kvm documentation: https://github.com/zyvorai/h2kvm
+- h2kvm documentation: https://github.com/zyvorai/zyvor-h2kvm
 - systemd documentation: https://www.freedesktop.org/software/systemd/man/

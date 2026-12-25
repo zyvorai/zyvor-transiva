@@ -5,7 +5,7 @@
  * Example: Monitor job progress in real-time
  */
 
-import { HyperSDK, JobStatus } from '../src';
+import { Transiva, JobStatus } from '../src';
 
 function formatBytes(bytes: number): string {
   const units = ['B', 'KB', 'MB', 'GB', 'TB'];
@@ -20,7 +20,7 @@ function formatBytes(bytes: number): string {
   return `${value.toFixed(2)} ${units[unitIndex]}`;
 }
 
-async function monitorJob(client: HyperSDK, jobId: string): Promise<number> {
+async function monitorJob(client: Transiva, jobId: string): Promise<number> {
   console.log(`Monitoring job: ${jobId}\n`);
 
   while (true) {
@@ -99,7 +99,7 @@ async function monitorJob(client: HyperSDK, jobId: string): Promise<number> {
   return 0;
 }
 
-async function monitorAllJobs(client: HyperSDK): Promise<number> {
+async function monitorAllJobs(client: Transiva): Promise<number> {
   console.log('Monitoring all jobs...\n');
 
   while (true) {
@@ -162,7 +162,7 @@ async function main() {
   const mode = jobId ? 'single' : 'all';
 
   // Initialize client
-  const client = new HyperSDK('http://localhost:8080');
+  const client = new Transiva('http://localhost:8080');
 
   try {
     // Login (if authentication is enabled)

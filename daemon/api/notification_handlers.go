@@ -183,7 +183,7 @@ func (s *Server) handleTestWebhook(w http.ResponseWriter, r *http.Request) {
 	// Send test webhook
 	testPayload := map[string]interface{}{
 		"event":     "test",
-		"message":   "This is a test webhook from HyperSDK",
+		"message":   "This is a test webhook from Transiva",
 		"timestamp": time.Now().Format(time.RFC3339),
 	}
 

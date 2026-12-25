@@ -1,6 +1,6 @@
 [Unit]
 Description=Transivad - VM Export Daemon (compat: Hypervisord)
-Documentation=https://github.com/zyvorai/transiva
+Documentation=https://github.com/zyvorai/zyvor-transiva
 After=network-online.target
 Wants=network-online.target h2kvm-daemon.service
 

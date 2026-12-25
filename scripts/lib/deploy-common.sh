@@ -1,11 +1,11 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 # shellcheck shell=bash
-# HyperSDK deploy library (self-contained under scripts/lib/).
+# Transiva deploy library (self-contained under scripts/lib/).
 
 _DEPLOY_LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-DEPLOY_UI_PROJECT="HyperSDK"
+DEPLOY_UI_PROJECT="Transiva"
 DEPLOY_UI_ICON="🚀"
 DEPLOY_UI_ICON_UNINSTALL="🗑️"
 DEPLOY_UI_ICON_MAGIC="✨"
@@ -407,7 +407,7 @@ test_endpoint() {
     rm -f "$body"
 }
 echo ''
-echo '  🩺 HyperSDK endpoints ──'
+echo '  🩺 Transiva endpoints ──'
 test_endpoint 'Health'       'https://localhost:5080/api/v1/health'          200
 test_endpoint 'Status'       'https://localhost:5080/api/v1/status'          200
 test_endpoint 'Dashboard'    'https://localhost:5080/web/dashboard/'         200

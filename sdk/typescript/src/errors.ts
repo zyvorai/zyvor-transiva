@@ -2,31 +2,31 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 /**
- * HyperSDK error classes
+ * Transiva error classes
  */
 
-export class HyperSDKError extends Error {
+export class TransivaError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = 'HyperSDKError';
+    this.name = 'TransivaError';
   }
 }
 
-export class AuthenticationError extends HyperSDKError {
+export class AuthenticationError extends TransivaError {
   constructor(message: string) {
     super(message);
     this.name = 'AuthenticationError';
   }
 }
 
-export class JobNotFoundError extends HyperSDKError {
+export class JobNotFoundError extends TransivaError {
   constructor(message: string) {
     super(message);
     this.name = 'JobNotFoundError';
   }
 }
 
-export class APIError extends HyperSDKError {
+export class APIError extends TransivaError {
   public statusCode?: number;
   public response?: any;
 
@@ -38,16 +38,19 @@ export class APIError extends HyperSDKError {
   }
 }
 
-export class ValidationError extends HyperSDKError {
+export class ValidationError extends TransivaError {
   constructor(message: string) {
     super(message);
     this.name = 'ValidationError';
   }
 }
 
-export class WebSocketError extends HyperSDKError {
+export class WebSocketError extends TransivaError {
   constructor(message: string) {
     super(message);
     this.name = 'WebSocketError';
   }
 }
+
+/** @deprecated use TransivaError */
+export { TransivaError as HyperSDKError };

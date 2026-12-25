@@ -1,24 +1,24 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
-"""HyperSDK exceptions."""
+"""Transiva exceptions."""
 
 
-class HyperSDKError(Exception):
-    """Base exception for all HyperSDK errors."""
+class TransivaError(Exception):
+    """Base exception for all Transiva errors."""
     pass
 
 
-class AuthenticationError(HyperSDKError):
+class AuthenticationError(TransivaError):
     """Authentication failed."""
     pass
 
 
-class JobNotFoundError(HyperSDKError):
+class JobNotFoundError(TransivaError):
     """Job not found."""
     pass
 
 
-class APIError(HyperSDKError):
+class APIError(TransivaError):
     """API request failed."""
 
     def __init__(self, message: str, status_code: int = None, response: dict = None):
@@ -27,11 +27,15 @@ class APIError(HyperSDKError):
         self.response = response
 
 
-class ValidationError(HyperSDKError):
+class ValidationError(TransivaError):
     """Request validation failed."""
     pass
 
 
-class WebSocketError(HyperSDKError):
+class WebSocketError(TransivaError):
     """WebSocket connection error."""
     pass
+
+
+# Deprecated name, kept so existing code keeps working.
+HyperSDKError = TransivaError

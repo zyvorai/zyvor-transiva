@@ -1,4 +1,4 @@
-# Alertmanager configuration for HyperSDK
+# Alertmanager configuration for Transiva
 
 global:
   resolve_timeout: 5m
@@ -47,25 +47,25 @@ receivers:
     email_configs:
       - to: 'team@example.com'
         headers:
-          Subject: '[HyperSDK] {{ .GroupLabels.alertname }}'
+          Subject: '[Transiva] {{ .GroupLabels.alertname }}'
 
   - name: 'team-jobs'
     email_configs:
       - to: 'jobs-team@example.com'
         headers:
-          Subject: '[HyperSDK Jobs] {{ .GroupLabels.alertname }}'
+          Subject: '[Transiva Jobs] {{ .GroupLabels.alertname }}'
 
   - name: 'team-infra'
     email_configs:
       - to: 'infra-team@example.com'
         headers:
-          Subject: '[HyperSDK Infra] {{ .GroupLabels.alertname }}'
+          Subject: '[Transiva Infra] {{ .GroupLabels.alertname }}'
 
   - name: 'team-providers'
     email_configs:
       - to: 'providers-team@example.com'
         headers:
-          Subject: '[HyperSDK Providers] {{ .GroupLabels.alertname }}'
+          Subject: '[Transiva Providers] {{ .GroupLabels.alertname }}'
 
   - name: 'pagerduty'
     pagerduty_configs:

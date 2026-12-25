@@ -217,7 +217,7 @@ CFGEOF
 cat > "$BUILD_DIR/transivad.service" <<'UNITEOF'
 [Unit]
 Description=Transivad - VM export daemon and dashboard
-Documentation=https://github.com/zyvorai/transiva
+Documentation=https://github.com/zyvorai/zyvor-transiva
 After=network-online.target
 Wants=network-online.target
 

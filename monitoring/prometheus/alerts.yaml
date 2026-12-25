@@ -3,15 +3,15 @@ groups:
     interval: 30s
     rules:
       # Service availability
-      - alert: HyperSDKDown
+      - alert: TransivaDown
         expr: up{job="transiva"} == 0
         for: 1m
         labels:
           severity: critical
           component: service
         annotations:
-          summary: "HyperSDK service is down"
-          description: "HyperSDK service on {{ $labels.instance }} has been down for more than 1 minute"
+          summary: "Transiva service is down"
+          description: "Transiva service on {{ $labels.instance }} has been down for more than 1 minute"
 
       # Job failures
       - alert: HighJobFailureRate

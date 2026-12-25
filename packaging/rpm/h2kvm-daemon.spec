@@ -4,7 +4,7 @@ Release:        1%{?dist}
 Summary:        Systemd daemon for h2kvm VM conversion
 
 License:        LicenseRef-Zyvor-Production-2.0
-URL:            https://github.com/zyvorai/h2kvm
+URL:            https://github.com/zyvorai/zyvor-h2kvm
 Source0:        %{name}-%{version}.tar.gz
 
 # This package is the renamed successor to hyper2kvm-daemon; Provides/Obsoletes
@@ -154,12 +154,12 @@ fi
 %dir %attr(755,h2kvm,h2kvm) %{_localstatedir}/cache/h2kvm
 
 %changelog
-* Thu Aug 27 2026 HyperSDK Team <noreply@anthropic.com> - 1.0.0-1
+* Thu Aug 27 2026 Transiva Team <noreply@anthropic.com> - 1.0.0-1
 - Renamed from hyper2kvm-daemon to h2kvm-daemon, following the upstream
   hyper2kvm -> h2kvm project rename (github.com/zyvorai/h2kvm). Provides/
   Obsoletes hyper2kvm-daemon for in-place upgrades; unit files keep their
   pre-rename names available via systemd Alias=.
-* Sat Jan 24 2026 HyperSDK Team <noreply@anthropic.com> - 1.0.0-1
+* Sat Jan 24 2026 Transiva Team <noreply@anthropic.com> - 1.0.0-1
 - Initial RPM release
 - Systemd service units for hyper2kvm daemon
 - Configuration templates for vSphere and AWS

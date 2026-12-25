@@ -111,7 +111,7 @@ services:
       - monitoring
     restart: unless-stopped
 
-  # Example HyperSDK service (replace with actual service)
+  # Example Transiva service (replace with actual service)
   # transiva:
   #   image: transiva:latest
   #   container_name: transiva
