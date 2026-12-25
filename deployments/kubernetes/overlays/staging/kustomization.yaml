@@ -25,12 +25,13 @@ patchesStrategicMerge:
 # Images (use staging tag)
 images:
 - name: transiva/hypervisord
-  newName: transiva/hypervisord
-  newTag: staging
+  newName: ghcr.io/zyvorai/transiva-hypervisord
+  newTag: main
 
 # ConfigMap generator for staging-specific config
 configMapGenerator:
 - name: hypervisord-config
+  namespace: transiva  # must match the base ConfigMap, or merge cannot find it
   behavior: merge
   literals:
   - log_level=info

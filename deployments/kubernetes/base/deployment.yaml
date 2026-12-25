@@ -94,6 +94,14 @@ spec:
               key: download_workers
 
         # Redis configuration
+        # Optional key that scripts send as X-API-Key (see README)
+        - name: TRANSIVA_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: transiva-api-key
+              key: api-key
+              optional: true
+
         - name: REDIS_ENABLED
           value: "false"  # Enable if Redis service is deployed
 
