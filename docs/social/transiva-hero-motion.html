@@ -1,0 +1,143 @@
+<!doctype html>
+<!-- Animated README banner. Frame p in [0,1) comes from the URL hash; build-hero-gif.py renders the loop. -->
+<html lang="en"><head><meta charset="utf-8"><title>Transiva banner</title>
+<style>
+html,body{margin:0;padding:0;background:#03060d;overflow:hidden}
+svg{display:block;font-family:'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif}
+.m{font-family:'SF Mono',Menlo,Consolas,monospace}
+</style></head><body>
+<svg id="s" width="1200" height="630" viewBox="0 0 1200 630"></svg>
+<script>
+var p = parseFloat(location.hash.slice(1) || '0.62'), TAU = Math.PI * 2, NS = 'http://www.w3.org/2000/svg';
+var svg = document.getElementById('s');
+var BLUE = '#2997ff', CYAN = '#64d2ff', VIOLET = '#bf5af2', GREEN = '#30d158', AMBER = '#ff9f0a', INK = '#f5f5f7', DIM = '#8e9bb0';
+function el(n, a, parent, text) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; (parent || svg).appendChild(e); return e; }
+function T(x, y, s, size, fill, extra, parent) { var a = { x: x, y: y, 'font-size': size, fill: fill }; for (var k in extra || {}) a[k] = extra[k]; return el('text', a, parent, s); }
+function R(x, y, w, h, r, a, parent) { a.x = x; a.y = y; a.width = w; a.height = h; a.rx = r; return el('rect', a, parent); }
+function frac(v) { return ((v % 1) + 1) % 1; }
+function hex(cx, cy, r, rot) { var o = []; for (var i = 0; i < 6; i++) { var a = TAU * i / 6 + rot; o.push((cx + r * Math.cos(a)).toFixed(1) + ',' + (cy + r * Math.sin(a)).toFixed(1)); } return o.join(' '); }
+
+var defs = el('defs', {});
+function rad(id, color, o) { var g = el('radialGradient', { id: id }, defs); el('stop', { offset: 0, 'stop-color': color, 'stop-opacity': o }, g); el('stop', { offset: 1, 'stop-color': color, 'stop-opacity': 0 }, g); }
+rad('gb', BLUE, .30); rad('gv', VIOLET, .20); rad('gg', GREEN, .16); rad('gc', CYAN, .55);
+var lg = el('linearGradient', { id: 'word', x1: 0, x2: 1 }, defs);
+[[0, '#ffffff'], [.45, '#e3f0ff'], [.8, BLUE], [1, CYAN]].forEach(function (s) { el('stop', { offset: s[0], 'stop-color': s[1] }, lg); });
+
+R(0, 0, 1200, 630, 0, { fill: '#03060d' });
+el('ellipse', { cx: 600, cy: 370, rx: 340, ry: 250, fill: 'url(#gb)' });
+el('ellipse', { cx: 120, cy: 420, rx: 280, ry: 230, fill: 'url(#gv)' });
+el('ellipse', { cx: 1090, cy: 400, rx: 280, ry: 230, fill: 'url(#gg)' });
+for (var x = 0; x <= 1200; x += 48) el('line', { x1: x, y1: 190, x2: x, y2: 540, stroke: '#14233b', 'stroke-width': 1, opacity: .45 });
+for (var y = 192; y <= 540; y += 48) el('line', { x1: 0, y1: y, x2: 1200, y2: y, stroke: '#14233b', 'stroke-width': 1, opacity: .45 });
+
+// headline
+T(48, 92, 'Transiva', 78, 'url(#word)', { 'font-weight': 800, 'letter-spacing': '-3.5' });
+T(398, 66, 'Move VMs off VMware and Nutanix.', 34, INK, { 'font-weight': 700, 'letter-spacing': '-.6' });
+T(398, 104, 'Discover them, export their disks as jobs, hand off to KVM.', 24, '#a9b6cc');
+el('line', { x1: 48, y1: 134, x2: 1152, y2: 134, stroke: '#1d3153' });
+T(48, 166, 'SOURCE', 15, DIM, { 'class': 'm', 'letter-spacing': 4 });
+T(600, 166, 'TRANSIVA · CLI + DAEMON + REST API', 15, DIM, { 'class': 'm', 'letter-spacing': 3, 'text-anchor': 'middle' });
+T(1152, 166, 'DESTINATION', 15, DIM, { 'class': 'm', 'letter-spacing': 4, 'text-anchor': 'end' });
+
+// source hypervisors
+function vm(x, y, color, o, scale, parent) {
+  var g = el('g', { transform: 'translate(' + x + ',' + y + ') scale(' + (scale || 1) + ')', opacity: o == null ? 1 : o }, parent);
+  R(-17, -13, 34, 26, 5, { fill: '#08152b', stroke: color, 'stroke-width': 2.2 }, g);
+  R(-11, -7, 22, 4, 2, { fill: color }, g); R(-11, 1, 14, 4, 2, { fill: color, opacity: .55 }, g);
+  return g;
+}
+function rack(x, y, name, sub, color, offset) {
+  R(x, y, 210, 150, 14, { fill: '#071022', stroke: color, 'stroke-opacity': .65, 'stroke-width': 1.6 });
+  T(x + 18, y + 32, name, 21, INK, { 'font-weight': 700 });
+  T(x + 18, y + 54, sub, 13, color, { 'class': 'm' });
+  for (var r = 0; r < 2; r++) for (var c = 0; c < 4; c++) {
+    var i = r * 4 + c, blink = .45 + .55 * Math.max(0, Math.sin(TAU * (2 * p + i * .13 + offset)));
+    vm(x + 36 + c * 46, y + 88 + r * 36, color, .55 + .45 * blink, 1);
+  }
+}
+rack(48, 188, 'VMware vSphere', 'vCenter / ESXi', BLUE, 0);
+rack(48, 364, 'Nutanix AHV', 'Prism + NFS mounts', CYAN, .5);
+
+// rails
+function path(d, color) {
+  el('path', { d: d, fill: 'none', stroke: color, 'stroke-width': 10, 'stroke-opacity': .10 });
+  var e = el('path', { d: d, fill: 'none', stroke: color, 'stroke-width': 1.8, 'stroke-opacity': .8, 'stroke-dasharray': '3 13', 'stroke-dashoffset': -16 * 6 * p, 'stroke-linecap': 'round' });
+  return e;
+}
+var inA = path('M258 263 C 370 263 390 351 508 351', BLUE);
+var inB = path('M258 439 C 370 439 390 363 508 363', CYAN);
+var out = path('M692 357 L 936 357', VIOLET);
+function along(pt, q) { return pt.getPointAtLength(q * pt.getTotalLength()); }
+[[inA, BLUE, 0], [inB, CYAN, 1 / 6]].forEach(function (s) {
+  [0, 1 / 3, 2 / 3].forEach(function (off) {
+    var q = frac(p * 2 / 1 * .5 + off + s[2]), a = along(s[0], q);
+    var o = Math.min(1, q * 7, (1 - q) * 7);
+    for (var t = 1; t < 6; t++) { var u = q - t * .022; if (u > 0) { var b = along(s[0], u); el('circle', { cx: b.x, cy: b.y, r: 5 - t * .7, fill: s[1], opacity: o * (1 - t / 6) * .8 }); } }
+    vm(a.x, a.y, s[1], o, 1.1 - .35 * q);
+  });
+});
+
+// core
+var cx = 600, cy = 357;
+[0, 1 / 3, 2 / 3].forEach(function (off) { var q = frac(p + off); el('polygon', { points: hex(cx, cy, 92 + 58 * q, 0), fill: 'none', stroke: CYAN, 'stroke-width': 1.5, opacity: .5 * (1 - q) * Math.min(1, q * 6) }); });
+el('circle', { cx: cx, cy: cy, r: 130, fill: 'url(#gc)', opacity: .35 + .12 * Math.sin(TAU * 2 * p) });
+el('polygon', { points: hex(cx, cy, 108, TAU * p / 6), fill: 'none', stroke: BLUE, 'stroke-width': 2, 'stroke-dasharray': '24 12' });
+el('polygon', { points: hex(cx, cy, 92, 0), fill: '#06132a', stroke: CYAN, 'stroke-width': 2.6 });
+el('polygon', { points: hex(cx, cy, 74, -TAU * p / 6), fill: 'none', stroke: VIOLET, 'stroke-width': 1.2, opacity: .7 });
+// export job: progress fills once per loop
+var prog = Math.min(1, p / .8), done = p >= .8;
+el('circle', { cx: cx, cy: cy, r: 52, fill: 'none', stroke: '#16294a', 'stroke-width': 7 });
+el('circle', { cx: cx, cy: cy, r: 52, fill: 'none', stroke: done ? GREEN : CYAN, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-dasharray': (TAU * 52 * Math.max(.02, prog)) + ' 999', transform: 'rotate(-90 ' + cx + ' ' + cy + ')' });
+if (done) el('path', { d: 'M578 357 l15 15 l30 -32', fill: 'none', stroke: GREEN, 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+else { T(cx, cy + 4, 'export', 21, INK, { 'text-anchor': 'middle', 'font-weight': 700 }); T(cx, cy + 24, 'job', 16, CYAN, { 'text-anchor': 'middle', 'class': 'm' }); }
+
+// disks leaving the core
+function disk(x, y, o, color) {
+  var g = el('g', { transform: 'translate(' + x + ',' + y + ')', opacity: o });
+  el('path', { d: 'M-17 -12 v24 a17 6 0 0 0 34 0 v-24', fill: '#160c2e', stroke: color, 'stroke-width': 2.2 }, g);
+  el('ellipse', { cx: 0, cy: -12, rx: 17, ry: 6, fill: '#2a1650', stroke: color, 'stroke-width': 2.2 }, g);
+  el('path', { d: 'M-17 0 a17 6 0 0 0 34 0', fill: 'none', stroke: color, 'stroke-width': 1.4, opacity: .6 }, g);
+}
+[0, 1 / 3, 2 / 3].forEach(function (off) {
+  var q = frac(p + off + .1), a = along(out, q), o = Math.min(1, q * 7, (1 - q) * 7);
+  for (var t = 1; t < 6; t++) { var u = q - t * .025; if (u > 0) { var b = along(out, u); el('circle', { cx: b.x, cy: b.y, r: 5 - t * .7, fill: VIOLET, opacity: o * (1 - t / 6) }); } }
+  disk(a.x, a.y, o, q > .5 ? GREEN : VIOLET);
+});
+// manifest card over the outgoing rail
+R(734, 214, 176, 96, 12, { fill: '#0b0f22', stroke: VIOLET, 'stroke-width': 1.6 });
+T(822, 238, 'artifact-manifest', 14, INK, { 'class': 'm', 'text-anchor': 'middle' });
+['SHA-256 per disk', 'offline verify', 'Ed25519 signature'].forEach(function (s, i) {
+  var on = p > .2 + i * .18, yy = 260 + i * 19;
+  el('circle', { cx: 750, cy: yy - 4, r: 5, fill: on ? GREEN : '#22304a' });
+  T(763, yy, s, 13, on ? '#d5ffe0' : DIM, { 'class': 'm' });
+});
+el('line', { x1: 822, y1: 310, x2: 822, y2: 340, stroke: VIOLET, 'stroke-dasharray': '3 4', opacity: .7 });
+T(822, 398, 'OVF · OVA · qcow2 · raw', 14, DIM, { 'class': 'm', 'text-anchor': 'middle' });
+
+// destination
+R(942, 188, 210, 326, 14, { fill: '#061610', stroke: GREEN, 'stroke-opacity': .65, 'stroke-width': 1.6 });
+R(960, 206, 174, 58, 10, { fill: '#0b2418', stroke: GREEN, 'stroke-width': 1.4 });
+T(1047, 232, 'h2kvm', 22, INK, { 'font-weight': 700, 'text-anchor': 'middle' });
+T(1047, 252, 'converts (separate step)', 11.5, '#9fe8b4', { 'class': 'm', 'text-anchor': 'middle' });
+var gear = el('g', { transform: 'translate(1047,303) rotate(' + 90 * p + ')' });
+for (var i = 0; i < 8; i++) R(-4, -27, 8, 12, 2, { fill: GREEN, transform: 'rotate(' + 45 * i + ')' }, gear);
+el('circle', { r: 17, fill: 'none', stroke: GREEN, 'stroke-width': 7 }, gear);
+T(1047, 362, 'KVM', 32, INK, { 'font-weight': 800, 'text-anchor': 'middle' });
+T(1047, 383, 'libvirt · KubeVirt', 13, '#9fe8b4', { 'class': 'm', 'text-anchor': 'middle' });
+for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++) {
+  var n = r * 3 + c, lit = frac(p - n * .085) < .55;
+  vm(993 + c * 54, 415 + r * 34, lit ? GREEN : '#2c4a3a', 1, 1);
+  if (lit) el('circle', { cx: 1008 + c * 54, cy: 404 + r * 34, r: 3.5, fill: GREEN });
+}
+
+// the four stages, lit in turn
+var stages = [['1 · DISCOVER', 'list and inspect VMs', BLUE], ['2 · EXPORT', 'jobs; downloads resume', CYAN], ['3 · VERIFY', 'checksums, signatures', VIOLET], ['4 · HAND OFF', 'h2kvm converts for KVM', GREEN]];
+var now = Math.floor(p * 4) % 4;
+stages.forEach(function (s, i) {
+  var x = 48 + i * 280, on = i === now;
+  R(x, 540, 264, 66, 12, { fill: on ? '#0d1b33' : '#070d19', stroke: on ? s[2] : '#1b2b47', 'stroke-width': on ? 2.2 : 1.2 });
+  T(x + 18, 567, s[0], 17, on ? s[2] : '#aab6ca', { 'class': 'm', 'font-weight': 700, 'letter-spacing': 1.5 });
+  T(x + 18, 592, s[1], 15, on ? INK : DIM);
+  if (on) R(x + 18, 600, 228 * frac(p * 4), 3, 1.5, { fill: s[2] });
+});
+</script></body></html>
