@@ -330,7 +330,8 @@ func TestUpdateProgress(t *testing.T) {
 		PercentComplete: 25.0,
 	}
 
-	// Update progress
+	// Update progress, after the export goroutine has stopped writing it
+	mgr.wg.Wait()
 	mgr.updateProgress(jobID, progress)
 
 	// Verify progress was updated
@@ -556,6 +557,7 @@ func TestGetJobWithProgress(t *testing.T) {
 	}
 
 	// Set progress on the job
+	mgr.wg.Wait() // the export goroutine also writes this job; let it finish first
 	mgr.mu.Lock()
 	if job, exists := mgr.jobs[jobID]; exists {
 		job.Progress = &models.JobProgress{
@@ -605,6 +607,7 @@ func TestGetJobWithResult(t *testing.T) {
 	}
 
 	// Set result on the job
+	mgr.wg.Wait() // the export goroutine also writes this job; let it finish first
 	mgr.mu.Lock()
 	if job, exists := mgr.jobs[jobID]; exists {
 		job.Result = &models.JobResult{
@@ -683,6 +686,7 @@ func TestListJobsWithProgressAndResult(t *testing.T) {
 	}
 
 	// Set progress and result
+	mgr.wg.Wait() // the export goroutine also writes this job; let it finish first
 	mgr.mu.Lock()
 	if job, exists := mgr.jobs[jobID]; exists {
 		job.Progress = &models.JobProgress{
@@ -738,6 +742,7 @@ func TestListJobsFilteringWithProgress(t *testing.T) {
 		}
 
 		// Set different statuses and add progress
+		mgr.wg.Wait() // the export goroutine also writes this job; let it finish first
 		mgr.mu.Lock()
 		if job, exists := mgr.jobs[jobID]; exists {
 			switch i {
@@ -810,6 +815,7 @@ func TestGetJobDeepCopyIsolation(t *testing.T) {
 	}
 
 	// Set progress and result
+	mgr.wg.Wait() // the export goroutine also writes this job; let it finish first
 	mgr.mu.Lock()
 	if job, exists := mgr.jobs[jobID]; exists {
 		job.Progress = &models.JobProgress{
