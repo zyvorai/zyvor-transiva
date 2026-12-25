@@ -27,6 +27,9 @@ import (
 	"github.com/zyvorai/transiva/providers/vsphere"
 )
 
+// version is set at build time with -ldflags "-X main.version=..."; -X cannot set a const.
+var version = "0.0.1"
+
 // Command-line flags
 var (
 	vmName         = flag.String("vm", "", "VM name to export (skips interactive selection)")
@@ -200,7 +203,7 @@ func main() {
 
 	// Show version if requested
 	if *showVersion {
-		fmt.Println("HyperExport v0.2.0")
+		fmt.Println("HyperExport " + version)
 		fmt.Println("Multi-cloud VM export tool")
 		os.Exit(0)
 	}
