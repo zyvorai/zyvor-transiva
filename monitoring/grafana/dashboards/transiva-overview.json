@@ -89,18 +89,9 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "transiva_jobs_active",
+          "expr": "transiva_active_jobs",
           "refId": "A",
           "legendFormat": "Active Jobs"
-        },
-        {
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "expr": "transiva_queue_length",
-          "refId": "B",
-          "legendFormat": "Queue Length"
         }
       ],
       "title": "Job Activity",
@@ -109,7 +100,9 @@
   ],
   "schemaVersion": 38,
   "style": "dark",
-  "tags": ["transiva"],
+  "tags": [
+    "transiva"
+  ],
   "templating": {
     "list": []
   },

@@ -6,7 +6,6 @@ package capabilities
 import (
 	"context"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"testing"
 	"time"
@@ -36,12 +35,11 @@ func TestDetectWithMockBinaries(t *testing.T) {
 	tmpDir := t.TempDir()
 
 	// Create mock binaries
-	mockCTL := filepath.Join(tmpDir, "hyperctl")
 	mockGovc := filepath.Join(tmpDir, "govc")
 	mockOvftool := filepath.Join(tmpDir, "ovftool")
 
 	// Create executable mock files
-	for _, path := range []string{mockCTL, mockGovc, mockOvftool} {
+	for _, path := range []string{mockGovc, mockOvftool} {
 		f, err := os.Create(path)
 		if err != nil {
 			t.Fatalf("failed to create mock binary %s: %v", path, err)
@@ -79,8 +77,8 @@ func TestDetectWithMockBinaries(t *testing.T) {
 	}
 
 	// Check that detection ran for all methods
-	if len(caps) < 4 {
-		t.Errorf("Expected 4 export methods, got %d", len(caps))
+	if len(caps) < 3 {
+		t.Errorf("Expected 3 export methods, got %d", len(caps))
 	}
 }
 
@@ -100,19 +98,19 @@ func TestGetBestMethod(t *testing.T) {
 		t.Errorf("Expected web, got %s", best)
 	}
 
-	// Add CTL with higher priority
-	detector.capabilities[ExportMethodCTL] = &ExportCapability{
-		Method:    ExportMethodCTL,
+	// Add ovftool, which outranks web
+	detector.capabilities[ExportMethodOvftool] = &ExportCapability{
+		Method:    ExportMethodOvftool,
 		Available: true,
 		Priority:  1,
 	}
 
 	best = detector.GetBestMethod()
-	if best != ExportMethodCTL {
-		t.Errorf("Expected ctl, got %s", best)
+	if best != ExportMethodOvftool {
+		t.Errorf("Expected ovftool, got %s", best)
 	}
 
-	// Add govc
+	// Add govc, which outranks ovftool
 	detector.capabilities[ExportMethodGovc] = &ExportCapability{
 		Method:    ExportMethodGovc,
 		Available: true,
@@ -120,8 +118,8 @@ func TestGetBestMethod(t *testing.T) {
 	}
 
 	best = detector.GetBestMethod()
-	if best != ExportMethodCTL {
-		t.Errorf("Expected ctl (highest priority), got %s", best)
+	if best != ExportMethodGovc {
+		t.Errorf("Expected govc (highest priority), got %s", best)
 	}
 }
 
@@ -129,8 +127,8 @@ func TestGetDefaultMethod(t *testing.T) {
 	log := logger.New("info")
 	detector := NewDetector(log)
 
-	detector.capabilities[ExportMethodCTL] = &ExportCapability{
-		Method:    ExportMethodCTL,
+	detector.capabilities[ExportMethodGovc] = &ExportCapability{
+		Method:    ExportMethodGovc,
 		Available: true,
 		Priority:  1,
 	}
@@ -148,24 +146,24 @@ func TestIsAvailable(t *testing.T) {
 	detector := NewDetector(log)
 
 	// Initially nothing is available
-	if detector.IsAvailable(ExportMethodCTL) {
-		t.Error("CTL should not be available before detection")
+	if detector.IsAvailable(ExportMethodGovc) {
+		t.Error("govc should not be available before detection")
 	}
 
-	// Mark CTL as available
-	detector.capabilities[ExportMethodCTL] = &ExportCapability{
-		Method:    ExportMethodCTL,
+	// Mark govc as available
+	detector.capabilities[ExportMethodGovc] = &ExportCapability{
+		Method:    ExportMethodGovc,
 		Available: true,
 		Priority:  1,
 	}
 
-	if !detector.IsAvailable(ExportMethodCTL) {
-		t.Error("CTL should be available after adding to capabilities")
+	if !detector.IsAvailable(ExportMethodGovc) {
+		t.Error("govc should be available after adding to capabilities")
 	}
 
 	// Check unavailable method
-	if detector.IsAvailable(ExportMethodGovc) {
-		t.Error("Govc should not be available")
+	if detector.IsAvailable(ExportMethodOvftool) {
+		t.Error("ovftool should not be available")
 	}
 }
 
@@ -174,11 +172,11 @@ func TestGetCapabilities(t *testing.T) {
 	detector := NewDetector(log)
 
 	// Add some capabilities
-	detector.capabilities[ExportMethodCTL] = &ExportCapability{
-		Method:    ExportMethodCTL,
+	detector.capabilities[ExportMethodGovc] = &ExportCapability{
+		Method:    ExportMethodGovc,
 		Available: true,
 		Priority:  1,
-		Path:      "/usr/bin/hyperctl",
+		Path:      "/usr/bin/govc",
 	}
 
 	detector.capabilities[ExportMethodWeb] = &ExportCapability{
@@ -194,41 +192,12 @@ func TestGetCapabilities(t *testing.T) {
 		t.Errorf("Expected 2 capabilities, got %d", len(caps))
 	}
 
-	if cap, ok := caps[ExportMethodCTL]; !ok {
-		t.Error("CTL capability not found")
+	if cap, ok := caps[ExportMethodGovc]; !ok {
+		t.Error("govc capability not found")
 	} else {
 		if cap.Priority != 1 {
 			t.Errorf("Expected priority 1, got %d", cap.Priority)
 		}
-	}
-}
-
-func TestDetectCTL(t *testing.T) {
-	log := logger.New("info")
-	detector := NewDetector(log)
-
-	cap := detector.detectCTL()
-
-	if cap == nil {
-		t.Fatal("detectCTL returned nil")
-	}
-
-	if cap.Method != ExportMethodCTL {
-		t.Errorf("Expected method ctl, got %s", cap.Method)
-	}
-
-	if cap.Priority != 1 {
-		t.Errorf("Expected priority 1, got %d", cap.Priority)
-	}
-
-	// Check if hyperctl is actually available in PATH
-	_, err := exec.LookPath("hyperctl")
-	if err == nil && !cap.Available {
-		t.Error("hyperctl found in PATH but marked as unavailable")
-	}
-
-	if err != nil && cap.Available {
-		t.Error("hyperctl not found in PATH but marked as available")
 	}
 }
 
@@ -246,8 +215,8 @@ func TestDetectGovc(t *testing.T) {
 		t.Errorf("Expected method govc, got %s", cap.Method)
 	}
 
-	if cap.Priority != 2 {
-		t.Errorf("Expected priority 2, got %d", cap.Priority)
+	if cap.Priority != 1 {
+		t.Errorf("Expected priority 1, got %d", cap.Priority)
 	}
 }
 
@@ -265,8 +234,8 @@ func TestDetectOvftool(t *testing.T) {
 		t.Errorf("Expected method ovftool, got %s", cap.Method)
 	}
 
-	if cap.Priority != 3 {
-		t.Errorf("Expected priority 3, got %d", cap.Priority)
+	if cap.Priority != 2 {
+		t.Errorf("Expected priority 2, got %d", cap.Priority)
 	}
 }
 
@@ -288,8 +257,8 @@ func TestDetectWeb(t *testing.T) {
 		t.Error("Web method should always be available")
 	}
 
-	if cap.Priority != 4 {
-		t.Errorf("Expected priority 4, got %d", cap.Priority)
+	if cap.Priority != 3 {
+		t.Errorf("Expected priority 3, got %d", cap.Priority)
 	}
 
 	if cap.Path != "internal" {
@@ -318,7 +287,6 @@ func TestConcurrentDetection(t *testing.T) {
 	caps := detector.GetCapabilities()
 
 	expectedMethods := []ExportMethod{
-		ExportMethodCTL,
 		ExportMethodGovc,
 		ExportMethodOvftool,
 		ExportMethodWeb,
@@ -353,10 +321,9 @@ func TestMethodPriorities(t *testing.T) {
 		method   ExportMethod
 		priority int
 	}{
-		{ExportMethodCTL, 1},
-		{ExportMethodGovc, 2},
-		{ExportMethodOvftool, 3},
-		{ExportMethodWeb, 4},
+		{ExportMethodGovc, 1},
+		{ExportMethodOvftool, 2},
+		{ExportMethodWeb, 3},
 	}
 
 	log := logger.New("info")
@@ -367,8 +334,6 @@ func TestMethodPriorities(t *testing.T) {
 			var cap *ExportCapability
 
 			switch tt.method {
-			case ExportMethodCTL:
-				cap = detector.detectCTL()
 			case ExportMethodGovc:
 				cap = detector.detectGovc()
 			case ExportMethodOvftool:
@@ -400,12 +365,6 @@ func TestGetBestMethodWithUnavailableMethods(t *testing.T) {
 	detector := NewDetector(log)
 
 	// Add methods but mark them as unavailable
-	detector.capabilities[ExportMethodCTL] = &ExportCapability{
-		Method:    ExportMethodCTL,
-		Available: false,
-		Priority:  1,
-	}
-
 	detector.capabilities[ExportMethodGovc] = &ExportCapability{
 		Method:    ExportMethodGovc,
 		Available: false,
@@ -429,84 +388,21 @@ func TestGetBestMethodSkipsUnavailable(t *testing.T) {
 	log := logger.New("info")
 	detector := NewDetector(log)
 
-	// CTL unavailable, govc available
-	detector.capabilities[ExportMethodCTL] = &ExportCapability{
-		Method:    ExportMethodCTL,
+	// govc unavailable, ovftool available
+	detector.capabilities[ExportMethodGovc] = &ExportCapability{
+		Method:    ExportMethodGovc,
 		Available: false,
 		Priority:  1,
 	}
 
-	detector.capabilities[ExportMethodGovc] = &ExportCapability{
-		Method:    ExportMethodGovc,
+	detector.capabilities[ExportMethodOvftool] = &ExportCapability{
+		Method:    ExportMethodOvftool,
 		Available: true,
 		Priority:  2,
 	}
 
 	best := detector.GetBestMethod()
-	if best != ExportMethodGovc {
-		t.Errorf("Expected govc (skipping unavailable CTL), got %s", best)
-	}
-}
-
-func TestDetectCTLNotFound(t *testing.T) {
-	log := logger.New("info")
-	detector := NewDetector(log)
-
-	// Ensure hyperctl is not in PATH
-	oldPath := os.Getenv("PATH")
-	_ = os.Setenv("PATH", "/nonexistent")
-	defer func() { _ = os.Setenv("PATH", oldPath) }()
-
-	cap := detector.detectCTL()
-
-	if cap.Available {
-		t.Error("Expected CTL to be unavailable when binary not found")
-	}
-
-	if cap.Method != ExportMethodCTL {
-		t.Errorf("Expected method to be CTL, got %s", cap.Method)
-	}
-
-	if cap.Priority != 1 {
-		t.Errorf("Expected priority 1, got %d", cap.Priority)
-	}
-
-	if cap.Path != "" {
-		t.Errorf("Expected empty path when binary not found, got %s", cap.Path)
-	}
-}
-
-func TestDetectCTLVersionCheckFails(t *testing.T) {
-	log := logger.New("info")
-	detector := NewDetector(log)
-
-	// Create a mock binary that will fail version check
-	tmpDir := t.TempDir()
-	mockCTL := filepath.Join(tmpDir, "hyperctl")
-
-	// Create a script that exits with error
-	script := "#!/bin/sh\nexit 1\n"
-	if err := os.WriteFile(mockCTL, []byte(script), 0755); err != nil {
-		t.Fatalf("Failed to create mock binary: %v", err)
-	}
-
-	// Modify PATH
-	oldPath := os.Getenv("PATH")
-	_ = os.Setenv("PATH", tmpDir+":"+oldPath)
-	defer func() { _ = os.Setenv("PATH", oldPath) }()
-
-	cap := detector.detectCTL()
-
-	// Should still be available even if version check fails
-	if !cap.Available {
-		t.Error("Expected CTL to be available even when version check fails")
-	}
-
-	if cap.Version != "unknown" {
-		t.Errorf("Expected version to be 'unknown', got %s", cap.Version)
-	}
-
-	if cap.Path != mockCTL {
-		t.Errorf("Expected path to be %s, got %s", mockCTL, cap.Path)
+	if best != ExportMethodOvftool {
+		t.Errorf("Expected ovftool (skipping unavailable govc), got %s", best)
 	}
 }

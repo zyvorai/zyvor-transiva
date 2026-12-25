@@ -38,3 +38,26 @@ development daemon started with `--no-auth`.
   (stored as a hash in `$TRANSIVA_SESSION_FILE`, default `/var/lib/transiva/sessions.json`, mode 0600), renew
   while in use (24 hour idle window) and end 7 days after sign-in at the latest.
 - Five failed sign-ins for an account within five minutes lock that account for five minutes (HTTP 429).
+
+## Metrics
+
+`GET /metrics` serves Prometheus metrics on the API port and is protected like
+any other API route: send `X-API-Key: <key>` or `Authorization: Bearer <key>`.
+With authentication disabled it is open to anyone who can reach the port.
+
+```yaml
+# prometheus.yml
+scrape_configs:
+  - job_name: transiva
+    static_configs:
+      - targets: ['transiva.example.com:8080']
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/transiva_api_key
+```
+
+There is no read-only key, so a scraper holding it can use the whole API.
+
+Metrics are on by default. Turn them off with `metrics:` / `enabled: false` in
+the config file, or `TRANSIVA_METRICS_ENABLED=false` (the environment wins).
+The `endpoint` label is the route pattern, never the requested path.

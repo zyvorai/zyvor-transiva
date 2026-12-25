@@ -22,10 +22,7 @@ serviceAccount:
   # The name of the service account to use.
   name: ""
 
-podAnnotations:
-  prometheus.io/scrape: "true"
-  prometheus.io/port: "8081"
-  prometheus.io/path: "/metrics"
+podAnnotations: {}
 
 podSecurityContext:
   runAsNonRoot: true
@@ -43,7 +40,6 @@ securityContext:
 service:
   type: ClusterIP
   port: 8080
-  metricsPort: 8081
   annotations: {}
 
 # LoadBalancer service (optional)
@@ -160,7 +156,10 @@ config:
 
   # Daemon
   daemonAddr: "0.0.0.0:8080"
-  metricsAddr: "0.0.0.0:8081"
+
+  # Prometheus metrics: GET /metrics on the API port, behind API authentication
+  metrics:
+    enabled: true
 
   # Database
   databasePath: "/data/transiva.db"
@@ -257,6 +256,12 @@ monitoring:
     scrapeTimeout: 10s
     labels: {}
     # release: prometheus
+    # Secret holding the API key the daemon runs with (TRANSIVA_API_KEY), in the
+    # release namespace. Prometheus sends it as a bearer token; without it every
+    # scrape is rejected with 401. The key grants full API access.
+    apiKeySecret:
+      name: ""
+      key: api-key
 
   prometheusRule:
     enabled: false

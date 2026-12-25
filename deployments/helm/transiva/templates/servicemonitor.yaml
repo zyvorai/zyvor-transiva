@@ -1,4 +1,4 @@
-{{- if .Values.monitoring.serviceMonitor.enabled }}
+{{- if and .Values.monitoring.serviceMonitor.enabled .Values.config.metrics.enabled }}
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
@@ -12,9 +12,19 @@ spec:
   selector:
     matchLabels:
       {{- include "transiva.selectorLabels" . | nindent 6 }}
+      transiva.zyvor.ai/metrics: "true"
   endpoints:
-    - port: metrics
+    - port: http
       interval: {{ .Values.monitoring.serviceMonitor.interval }}
       scrapeTimeout: {{ .Values.monitoring.serviceMonitor.scrapeTimeout }}
       path: /metrics
+      {{- with .Values.monitoring.serviceMonitor.apiKeySecret }}
+      {{- if .name }}
+      authorization:
+        type: Bearer
+        credentials:
+          name: {{ .name }}
+          key: {{ .key }}
+      {{- end }}
+      {{- end }}
 {{- end }}

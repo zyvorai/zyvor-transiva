@@ -4,6 +4,8 @@ metadata:
   name: {{ include "transiva.fullname" . }}
   labels:
     {{- include "transiva.labels" . | nindent 4 }}
+    # Picks this Service, not the -external one, for the ServiceMonitor
+    transiva.zyvor.ai/metrics: "true"
   {{- with .Values.service.annotations }}
   annotations:
     {{- toYaml . | nindent 4 }}
@@ -15,10 +17,6 @@ spec:
       targetPort: http
       protocol: TCP
       name: http
-    - port: {{ .Values.service.metricsPort }}
-      targetPort: metrics
-      protocol: TCP
-      name: metrics
   selector:
     {{- include "transiva.selectorLabels" . | nindent 4 }}
 ---

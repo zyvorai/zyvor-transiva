@@ -22,13 +22,6 @@ tests:
             targetPort: http
             protocol: TCP
             name: http
-      - contains:
-          path: spec.ports
-          content:
-            port: 8081
-            targetPort: metrics
-            protocol: TCP
-            name: metrics
 
   - it: should create LoadBalancer service when specified
     set:

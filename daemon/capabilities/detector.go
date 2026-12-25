@@ -17,7 +17,6 @@ import (
 type ExportMethod string
 
 const (
-	ExportMethodCTL     ExportMethod = "ctl"
 	ExportMethodGovc    ExportMethod = "govc"
 	ExportMethodOvftool ExportMethod = "ovftool"
 	ExportMethodWeb     ExportMethod = "web"
@@ -55,13 +54,12 @@ func (d *Detector) Detect(ctx context.Context) error {
 
 	// Detect each method concurrently
 	var wg sync.WaitGroup
-	detections := make(chan *ExportCapability, 4)
+	detections := make(chan *ExportCapability, 3)
 
 	methods := []struct {
 		method ExportMethod
 		fn     func() *ExportCapability
 	}{
-		{ExportMethodCTL, d.detectCTL},
 		{ExportMethodGovc, d.detectGovc},
 		{ExportMethodOvftool, d.detectOvftool},
 		{ExportMethodWeb, d.detectWeb},
@@ -120,9 +118,8 @@ func (d *Detector) GetBestMethod() ExportMethod {
 	d.mu.RLock()
 	defer d.mu.RUnlock()
 
-	// Priority order: CTL (1) > govc (2) > ovftool (3) > web (4)
+	// Priority order: govc (1) > ovftool (2) > web (3)
 	priorityOrder := []ExportMethod{
-		ExportMethodCTL,
 		ExportMethodGovc,
 		ExportMethodOvftool,
 		ExportMethodWeb,
@@ -153,50 +150,12 @@ func (d *Detector) IsAvailable(method ExportMethod) bool {
 	return exists && cap.Available
 }
 
-// detectCTL checks for hyperctl binary
-func (d *Detector) detectCTL() *ExportCapability {
-	cap := &ExportCapability{
-		Method:      ExportMethodCTL,
-		Available:   false,
-		Priority:    1,
-		LastChecked: time.Now(),
-	}
-
-	// Look for "hyperctl" in PATH
-	path, err := exec.LookPath("hyperctl")
-	if err != nil {
-		return cap
-	}
-
-	cap.Path = path
-
-	// Try to get version
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
-
-	cmd := exec.CommandContext(ctx, "hyperctl", "version")
-	output, err := cmd.Output()
-	if err != nil {
-		// Binary exists but version check failed - still mark as available
-		cap.Available = true
-		cap.Version = "unknown"
-		return cap
-	}
-
-	// Parse version from output
-	version := strings.TrimSpace(string(output))
-	cap.Version = version
-	cap.Available = true
-
-	return cap
-}
-
 // detectGovc checks for govc binary
 func (d *Detector) detectGovc() *ExportCapability {
 	cap := &ExportCapability{
 		Method:      ExportMethodGovc,
 		Available:   false,
-		Priority:    2,
+		Priority:    1,
 		LastChecked: time.Now(),
 	}
 
@@ -233,7 +192,7 @@ func (d *Detector) detectOvftool() *ExportCapability {
 	cap := &ExportCapability{
 		Method:      ExportMethodOvftool,
 		Available:   false,
-		Priority:    3,
+		Priority:    2,
 		LastChecked: time.Now(),
 	}
 
@@ -281,7 +240,7 @@ func (d *Detector) detectWeb() *ExportCapability {
 		Available:   true, // Always available (built-in via govmomi)
 		Version:     "built-in",
 		Path:        "internal",
-		Priority:    4,
+		Priority:    3,
 		LastChecked: time.Now(),
 	}
 }

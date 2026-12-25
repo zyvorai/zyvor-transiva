@@ -27,7 +27,7 @@ tests:
     asserts:
       - equal:
           path: spec.endpoints[0].port
-          value: metrics
+          value: http
       - equal:
           path: spec.endpoints[0].path
           value: /metrics
@@ -89,3 +89,26 @@ tests:
       - equal:
           path: metadata.namespace
           value: monitoring
+
+  - it: should send the API key when a secret is named
+    set:
+      monitoring:
+        serviceMonitor:
+          enabled: true
+          apiKeySecret:
+            name: transiva-api-key
+    asserts:
+      - equal:
+          path: spec.endpoints[0].authorization.credentials.name
+          value: transiva-api-key
+      - equal:
+          path: spec.endpoints[0].authorization.credentials.key
+          value: api-key
+
+  - it: should not create ServiceMonitor when metrics are disabled
+    set:
+      config.metrics.enabled: false
+      monitoring.serviceMonitor.enabled: true
+    asserts:
+      - hasDocuments:
+          count: 0

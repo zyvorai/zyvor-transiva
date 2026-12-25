@@ -78,7 +78,7 @@ function updateBackupJobsTable(backups) {
                         <div class="icon">📦</div>
                         <p>No backup jobs found</p>
                         <p style="font-size: 0.875rem; margin-top: 10px;">
-                            Create one with: <code>hyperctl k8s -op backup-create ...</code>
+                            Create one with: <code>kubectl apply -f backupjob.yaml</code>
                         </p>
                     </div>
                 </td>
@@ -127,7 +127,7 @@ function updateSchedulesTable(schedules) {
                         <div class="icon">⏰</div>
                         <p>No backup schedules found</p>
                         <p style="font-size: 0.875rem; margin-top: 10px;">
-                            Create one with: <code>hyperctl k8s -op schedule-create ...</code>
+                            Create one with: <code>kubectl apply -f backupschedule.yaml</code>
                         </p>
                     </div>
                 </td>
@@ -170,7 +170,7 @@ function updateRestoresTable(restores) {
                         <div class="icon">♻️</div>
                         <p>No restore jobs found</p>
                         <p style="font-size: 0.875rem; margin-top: 10px;">
-                            Create one with: <code>hyperctl k8s -op restore-create ...</code>
+                            Create one with: <code>kubectl apply -f restorejob.yaml</code>
                         </p>
                     </div>
                 </td>

@@ -21,8 +21,7 @@ services:
     hostname: hypervisord
 
     ports:
-      - "${DAEMON_PORT:-8080}:8080"     # REST API
-      - "${METRICS_PORT:-8081}:8081"    # Prometheus metrics
+      - "${DAEMON_PORT:-8080}:8080"     # REST API and /metrics
 
     environment:
       # Daemon configuration
@@ -37,6 +36,9 @@ services:
       - REDIS_ENABLED=${REDIS_ENABLED:-true}
       - REDIS_ADDR=redis:6379
       - REDIS_PASSWORD=${REDIS_PASSWORD:-}
+
+      # API key: without it, every route except /health is refused
+      - TRANSIVA_API_KEY=${TRANSIVA_API_KEY:-}
 
       # vSphere configuration
       - GOVC_URL=${GOVC_URL:-}
@@ -62,7 +64,9 @@ services:
       - transiva-logs:/var/log/transiva
 
     networks:
-      - transiva-net
+      transiva-net:
+        aliases:
+          - transiva  # the scrape target in monitoring/prometheus
 
     depends_on:
       - redis
@@ -129,14 +133,22 @@ services:
 
     volumes:
       - ../../monitoring/prometheus/prometheus.yaml:/etc/prometheus/prometheus.yml:ro,z
-      - ../../monitoring/prometheus/alerts.yaml:/etc/prometheus/alerts.yml:ro,z
+      - ../../monitoring/prometheus/alerts.yaml:/etc/prometheus/alerts.yaml:ro,z
       - prometheus-data:/prometheus
 
+    environment:
+      - TRANSIVA_API_KEY=${TRANSIVA_API_KEY:-}
+
+    # /metrics needs the API key: write it to the file Prometheus reads it from
+    entrypoint: ["/bin/sh", "-c"]
     command:
-      - '--config.file=/etc/prometheus/prometheus.yml'
-      - '--storage.tsdb.path=/prometheus'
-      - '--storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-15d}'
-      - '--web.enable-lifecycle'
+      - >-
+        printf '%s' "$$TRANSIVA_API_KEY" > /tmp/api_key &&
+        exec /bin/prometheus
+        --config.file=/etc/prometheus/prometheus.yml
+        --storage.tsdb.path=/prometheus
+        "--storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-15d}"
+        --web.enable-lifecycle
 
     networks:
       - transiva-net

@@ -66,8 +66,8 @@ func TestHandleCapabilities_Success(t *testing.T) {
 		t.Fatal("capabilities is not a map")
 	}
 
-	// Should have all 4 methods
-	expectedMethods := []string{"ctl", "govc", "ovftool", "web"}
+	// Should have all 3 methods
+	expectedMethods := []string{"govc", "ovftool", "web"}
 	for _, method := range expectedMethods {
 		if _, ok := caps[method]; !ok {
 			t.Errorf("Missing capability for method: %s", method)
@@ -161,8 +161,8 @@ func TestHandleCapabilities_VerifyCapabilityFields(t *testing.T) {
 		t.Error("Web method should always be available")
 	}
 
-	if webCap.Priority != 4 {
-		t.Errorf("Expected priority 4 for web, got %d", webCap.Priority)
+	if webCap.Priority != 3 {
+		t.Errorf("Expected priority 3 for web, got %d", webCap.Priority)
 	}
 
 	if webCap.Path != "internal" {

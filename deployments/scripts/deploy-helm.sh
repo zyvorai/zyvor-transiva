@@ -276,7 +276,7 @@ show_access_info() {
                 echo ""
                 log_info "Health Check: curl http://${external_ip}:8080/health"
                 log_info "Dashboard: http://${external_ip}:8080/web/dashboard/"
-                log_info "Metrics: curl http://${external_ip}:8081/metrics"
+                log_info "Metrics: curl -H \"X-API-Key: \$TRANSIVA_API_KEY\" http://${external_ip}:8080/metrics"
             else
                 log_warning "LoadBalancer IP not yet assigned. Check with:"
                 echo "  kubectl get svc -n ${NAMESPACE} ${RELEASE_NAME}"

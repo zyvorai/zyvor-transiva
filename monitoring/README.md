@@ -11,14 +11,20 @@ This monitoring stack provides:
 - **Alertmanager**: Alert routing and notification
 - **Alert Rules**: Pre-configured alerts for critical conditions
 
+## The metrics endpoint
+
+The daemon serves `/metrics` on its API port (8080), behind the same authentication as the API. Send the API key as `Authorization: Bearer <key>` or `X-API-Key`. There is no read-only key, so protect wherever Prometheus keeps it. Turn the endpoint off with `metrics.enabled: false` in the config file, or `TRANSIVA_METRICS_ENABLED=false`.
+
 ## Quick Start
 
 ### Docker Compose
 
 ```bash
 cd monitoring
-docker-compose up -d
+TRANSIVA_API_KEY=<the daemon's key> docker compose up -d
 ```
+
+Prometheus scrapes `transiva:8080`, so run the daemon on the `transiva-monitoring` network under that name, or edit the target in `prometheus/`.
 
 Access the services:
 - **Grafana**: http://localhost:3000 (admin/admin)
@@ -27,230 +33,35 @@ Access the services:
 
 ### Kubernetes
 
-```bash
-kubectl apply -f monitoring/k8s/
-```
+Use the [ServiceMonitor and PrometheusRule](../deployments/kubernetes/monitoring) or the Helm chart's `monitoring.serviceMonitor` values.
 
 ## Dashboards
 
-### Transiva Overview
-
-**File**: `grafana/dashboards/transiva-overview.json`
-
-Provides a high-level view of the Transiva service:
-
-- **Service Status**: Uptime and health
-- **Active Jobs**: Current running jobs
-- **Completed/Failed Jobs**: Success metrics
-- **HTTP Request Rate**: API traffic
-- **HTTP Latency**: p50, p95 percentiles
-- **Resource Usage**: CPU, memory, goroutines
-- **Rate Limiting**: Rejection rates
-
-**Key Metrics**:
-- `transiva_jobs_total{status}` - Total jobs by status
-- `transiva_http_requests_total` - HTTP request counter
-- `transiva_http_request_duration_seconds` - Request latency histogram
-- `process_resident_memory_bytes` - Memory usage
-- `process_cpu_seconds_total` - CPU usage
-- `go_goroutines` - Goroutine count
-
-### Transiva Jobs
-
-**File**: `grafana/dashboards/transiva-jobs.json`
-
-Detailed job execution metrics:
-
-- **Job Duration**: p50, p95, p99 percentiles
-- **Job Completion Rate**: Success/failure rates
-- **Job Progress**: Average progress for running jobs
-- **Queue Length**: Pending jobs backlog
-- **VMDK Transfer Rate**: Disk transfer speeds
-- **Jobs by Provider**: AWS, Azure, GCP breakdown
-
-**Key Metrics**:
-- `transiva_job_duration_seconds` - Job execution time histogram
-- `transiva_job_completions_total{status}` - Job completion counter
-- `transiva_job_progress{status}` - Current job progress (0-100)
-- `transiva_job_queue_length` - Queue backlog
-- `transiva_vmdk_bytes_transferred_total` - VMDK transfer counter
+- `grafana/dashboards/transiva-overview.json`: active export jobs.
+- `grafana/dashboards/transiva-jobs.json`: job duration, completion rate and jobs by provider.
 
 ## Alert Rules
 
-### Service Availability
-
-**TransivaDown**
-- **Severity**: Critical
-- **Condition**: Service down for >1 minute
-- **Action**: Immediate investigation required
-
-### Job Monitoring
-
-**HighJobFailureRate**
-- **Severity**: Warning
-- **Condition**: >10% job failure rate over 5 minutes
-- **Action**: Check logs for error patterns
-
-**JobStuckInRunning**
-- **Severity**: Warning
-- **Condition**: Job running for >1 hour
-- **Action**: Check job status, consider manual intervention
-
-**QueueBacklog**
-- **Severity**: Warning
-- **Condition**: >100 jobs in queue for >10 minutes
-- **Action**: Scale workers or investigate slow jobs
-
-### HTTP Performance
-
-**HighHTTPLatency**
-- **Severity**: Warning
-- **Condition**: p95 latency >5 seconds for 5 minutes
-- **Action**: Check database, network, or application performance
-
-**HighHTTPErrorRate**
-- **Severity**: Warning
-- **Condition**: >5% 5xx errors over 5 minutes
-- **Action**: Check application logs and health
-
-### Resource Usage
-
-**HighMemoryUsage**
-- **Severity**: Warning
-- **Condition**: Memory >2GB for 5 minutes
-- **Action**: Check for memory leaks
-
-**HighCPUUsage**
-- **Severity**: Warning
-- **Condition**: CPU >80% for 10 minutes
-- **Action**: Scale horizontally or optimize code
-
-**TooManyGoroutines**
-- **Severity**: Warning
-- **Condition**: >10,000 goroutines for 10 minutes
-- **Action**: Check for goroutine leaks
-
-### Provider Integration
-
-**ProviderAPIErrors**
-- **Severity**: Warning
-- **Condition**: >1 API error/s over 5 minutes
-- **Action**: Check provider credentials and quotas
-
-**SlowVMDKTransfer**
-- **Severity**: Warning
-- **Condition**: Transfer rate <10MB/s for 15 minutes
-- **Action**: Check network bandwidth and storage I/O
+Defined in `prometheus/alerts.yaml` (and the identical `alerts.yml`): daemon down, failing export jobs, API latency and 5xx rate, memory, CPU and goroutines.
 
 ## Metrics Exposed
 
-### Job Metrics
+| Metric | Labels |
+|---|---|
+| `transiva_jobs_total` | `status` (started, completed, failed), `provider` (vsphere, nutanix) |
+| `transiva_job_duration_seconds` | `status`, `provider` |
+| `transiva_active_jobs` | |
+| `transiva_api_requests_total` | `method`, `endpoint` (route pattern), `status_code` |
+| `transiva_api_request_duration_seconds` | `method`, `endpoint` |
+| `transiva_build_info` | `version`, `go_version` |
 
-```prometheus
-# Job counters
-transiva_jobs_total{status, provider}
-transiva_job_completions_total{status}
-
-# Job duration
-transiva_job_duration_seconds{bucket, le}
-
-# Job progress
-transiva_job_progress{job_id, status}
-
-# Queue metrics
-transiva_job_queue_length
-transiva_job_start_time{job_id, status}
-```
-
-### HTTP Metrics
-
-```prometheus
-# Request counters
-transiva_http_requests_total{method, path, status}
-
-# Request duration
-transiva_http_request_duration_seconds{method, path, bucket, le}
-
-# Request size
-transiva_http_request_size_bytes{method, path, bucket, le}
-transiva_http_response_size_bytes{method, path, bucket, le}
-```
-
-### Resource Metrics
-
-```prometheus
-# Process metrics (from Prometheus client)
-process_resident_memory_bytes
-process_cpu_seconds_total
-process_open_fds
-
-# Go metrics (from Prometheus client)
-go_goroutines
-go_memstats_alloc_bytes
-go_memstats_heap_objects
-```
-
-### Rate Limiting Metrics
-
-```prometheus
-# Rate limit rejections
-transiva_ratelimit_requests_rejected_total{user}
-
-# Per-user limits
-transiva_ratelimit_user_limit{user}
-```
-
-### Provider Metrics
-
-```prometheus
-# Provider API calls
-transiva_provider_api_calls_total{provider, operation}
-
-# Provider API errors
-transiva_provider_api_errors_total{provider, operation, error_type}
-
-# Provider API duration
-transiva_provider_api_duration_seconds{provider, operation}
-```
-
-### Transfer Metrics
-
-```prometheus
-# VMDK transfer
-transiva_vmdk_bytes_transferred_total{vm_name}
-transiva_vmdk_transfer_duration_seconds{vm_name}
-```
-
-### Authentication Metrics
-
-```prometheus
-# Auth attempts
-transiva_auth_attempts_total{method}
-transiva_auth_failures_total{method, reason}
-transiva_auth_sessions_active
-```
-
-### Secrets Management Metrics
-
-```prometheus
-# Secrets operations
-transiva_secrets_operations_total{backend, operation}
-transiva_secrets_manager_health{backend}
-```
-
-### Audit Log Metrics
-
-```prometheus
-# Audit events
-transiva_audit_events_total{event_type, status}
-transiva_audit_log_write_failures_total
-```
+The standard `go_*`, `process_*` and `promhttp_*` metrics are exported too. Requests rejected for missing or wrong credentials are not counted, and neither are WebSocket connections.
 
 ## Configuration
 
 ### Prometheus
 
-Edit `prometheus/prometheus.yaml` to configure:
+Edit `prometheus/prometheus.yaml` (or `prometheus.yml`) to configure:
 
 - **Scrape interval**: How often to collect metrics
 - **Retention**: How long to keep data
@@ -316,158 +127,6 @@ receivers:
       - service_key: 'your-service-key'
 ```
 
-## Docker Compose Setup
-
-Create `docker-compose.yaml`:
-
-```yaml
-version: '3.8'
-
-services:
-  prometheus:
-    image: prom/prometheus:latest
-    container_name: prometheus
-    ports:
-      - "9090:9090"
-    volumes:
-      - ./prometheus/prometheus.yaml:/etc/prometheus/prometheus.yml
-      - ./prometheus/alerts.yaml:/etc/prometheus/alerts.yaml
-      - prometheus-data:/prometheus
-    command:
-      - '--config.file=/etc/prometheus/prometheus.yml'
-      - '--storage.tsdb.path=/prometheus'
-      - '--web.console.libraries=/etc/prometheus/console_libraries'
-      - '--web.console.templates=/etc/prometheus/consoles'
-      - '--storage.tsdb.retention.time=30d'
-      - '--web.enable-lifecycle'
-    restart: unless-stopped
-
-  grafana:
-    image: grafana/grafana:latest
-    container_name: grafana
-    ports:
-      - "3000:3000"
-    environment:
-      - GF_SECURITY_ADMIN_PASSWORD=admin
-      - GF_USERS_ALLOW_SIGN_UP=false
-    volumes:
-      - ./grafana/provisioning/:/etc/grafana/provisioning/
-      - ./grafana/dashboards/:/etc/grafana/provisioning/dashboards/
-      - grafana-data:/var/lib/grafana
-    restart: unless-stopped
-    depends_on:
-      - prometheus
-
-  alertmanager:
-    image: prom/alertmanager:latest
-    container_name: alertmanager
-    ports:
-      - "9093:9093"
-    volumes:
-      - ./alertmanager/config.yaml:/etc/alertmanager/config.yml
-      - alertmanager-data:/alertmanager
-    command:
-      - '--config.file=/etc/alertmanager/config.yml'
-      - '--storage.path=/alertmanager'
-    restart: unless-stopped
-
-  node-exporter:
-    image: prom/node-exporter:latest
-    container_name: node-exporter
-    ports:
-      - "9100:9100"
-    restart: unless-stopped
-
-volumes:
-  prometheus-data:
-  grafana-data:
-  alertmanager-data:
-```
-
-## Kubernetes Deployment
-
-### ServiceMonitor (Prometheus Operator)
-
-```yaml
-apiVersion: monitoring.coreos.com/v1
-kind: ServiceMonitor
-metadata:
-  name: transiva
-  namespace: monitoring
-spec:
-  selector:
-    matchLabels:
-      app: transiva
-  endpoints:
-    - port: metrics
-      interval: 15s
-      path: /metrics
-```
-
-### PrometheusRule
-
-```yaml
-apiVersion: monitoring.coreos.com/v1
-kind: PrometheusRule
-metadata:
-  name: transiva-alerts
-  namespace: monitoring
-spec:
-  groups:
-    - name: transiva
-      interval: 30s
-      rules:
-        # Import from prometheus/alerts.yaml
-```
-
-## Instrumenting Your Code
-
-### Add Prometheus Metrics
-
-```go
-import (
-    "github.com/prometheus/client_golang/prometheus"
-    "github.com/prometheus/client_golang/prometheus/promauto"
-    "github.com/prometheus/client_golang/prometheus/promhttp"
-)
-
-var (
-    jobsTotal = promauto.NewCounterVec(
-        prometheus.CounterOpts{
-            Name: "transiva_jobs_total",
-            Help: "Total number of jobs",
-        },
-        []string{"status", "provider"},
-    )
-
-    jobDuration = promauto.NewHistogramVec(
-        prometheus.HistogramOpts{
-            Name: "transiva_job_duration_seconds",
-            Help: "Job execution duration",
-            Buckets: prometheus.ExponentialBuckets(1, 2, 10),
-        },
-        []string{"provider"},
-    )
-)
-
-// Expose metrics endpoint
-http.Handle("/metrics", promhttp.Handler())
-```
-
-### Record Metrics
-
-```go
-// Increment counter
-jobsTotal.WithLabelValues("completed", "aws").Inc()
-
-// Record duration
-timer := prometheus.NewTimer(jobDuration.WithLabelValues("aws"))
-defer timer.ObserveDuration()
-
-// Set gauge
-jobQueueLength.Set(float64(len(queue)))
-```
-
 ## Best Practices
 
 1. **Use Labels Wisely**: Don't create high-cardinality labels
@@ -523,8 +182,8 @@ groups:
       - record: job:transiva_job_duration_seconds:p95
         expr: histogram_quantile(0.95, rate(transiva_job_duration_seconds_bucket[5m]))
 
-      - record: job:transiva_http_requests:rate5m
-        expr: rate(transiva_http_requests_total[5m])
+      - record: job:transiva_api_requests:rate5m
+        expr: rate(transiva_api_requests_total[5m])
 ```
 
 ### Federated Prometheus

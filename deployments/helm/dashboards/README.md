@@ -110,7 +110,7 @@ helm upgrade --install prometheus-stack prometheus-community/kube-prometheus-sta
 
 - **Prometheus**: For metrics collection
   - ServiceMonitor should be enabled (`monitoring.serviceMonitor.enabled=true`)
-  - Metrics endpoint accessible at `:8081/metrics`
+  - Metrics endpoint is `/metrics` on the API port (8080) and needs the API key (`monitoring.serviceMonitor.apiKeySecret`)
 
 ### Required Metrics
 
@@ -118,11 +118,11 @@ The dashboards expect the following Prometheus metrics:
 
 **Application Metrics** (from Transiva):
 ```
-transiva_http_requests_total
-transiva_http_request_duration_seconds_bucket
+transiva_api_requests_total{method,endpoint,status_code}
+transiva_api_request_duration_seconds_bucket{method,endpoint}
 transiva_active_jobs
-transiva_jobs_completed_total{status="success|failed"}
-transiva_export_duration_seconds_bucket
+transiva_jobs_total{status="started|completed|failed",provider}
+transiva_job_duration_seconds_bucket{status,provider}
 ```
 
 **System Metrics** (from kube-state-metrics and node-exporter):
@@ -187,12 +187,6 @@ sum(rate(container_fs_reads_bytes_total{namespace="transiva"}[5m]))
 sum(rate(container_fs_writes_bytes_total{namespace="transiva"}[5m]))
 ```
 
-**Database Connections** (if exposing custom metrics):
-```promql
-transiva_database_connections_active
-transiva_database_connections_idle
-```
-
 ## Troubleshooting
 
 ### No Data Showing
@@ -200,8 +194,8 @@ transiva_database_connections_idle
 **Check Prometheus**:
 ```bash
 # Verify metrics are being scraped
-kubectl port-forward -n transiva svc/transiva 8081:8081
-curl http://localhost:8081/metrics
+kubectl port-forward -n transiva svc/transiva 8080:8080
+curl -H "X-API-Key: $TRANSIVA_API_KEY" http://localhost:8080/metrics
 
 # Check ServiceMonitor
 kubectl get servicemonitor -n transiva

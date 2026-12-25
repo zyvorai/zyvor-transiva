@@ -25,6 +25,10 @@ scrape_configs:
     static_configs:
       - targets: ['transiva:8080']
     metrics_path: '/metrics'
+    # The daemon's API key; the compose files write it here
+    authorization:
+      type: Bearer
+      credentials_file: /tmp/api_key
     scrape_interval: 10s
 
   # Prometheus self-monitoring

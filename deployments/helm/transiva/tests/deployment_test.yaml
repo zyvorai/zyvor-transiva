@@ -117,20 +117,6 @@ tests:
           path: spec.template.spec.containers[0].readinessProbe.httpGet.port
           value: http
 
-  - it: should add prometheus annotations when enabled
-    set:
-      monitoring.serviceMonitor.enabled: true
-    asserts:
-      - equal:
-          path: spec.template.metadata.annotations["prometheus.io/scrape"]
-          value: "true"
-      - equal:
-          path: spec.template.metadata.annotations["prometheus.io/port"]
-          value: "8081"
-      - equal:
-          path: spec.template.metadata.annotations["prometheus.io/path"]
-          value: "/metrics"
-
   - it: should set node selector when specified
     set:
       nodeSelector:

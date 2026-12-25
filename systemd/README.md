@@ -210,17 +210,14 @@ Submit jobs via the web dashboard with daemon mode enabled:
 }
 ```
 
-### Monitoring with hyperctl
+### Monitoring
 
 ```bash
-# Check daemon status
-hyperctl daemon -op status
+# Daemon status
+curl -H "X-API-Key: $TRANSIVA_API_KEY" http://localhost:8080/status
 
-# Check specific instance
-hyperctl daemon -op status -instance vsphere
-
-# List all instances
-hyperctl daemon -op list
+# Prometheus metrics
+curl -H "X-API-Key: $TRANSIVA_API_KEY" http://localhost:8080/metrics
 ```
 
 ## Management
@@ -496,13 +493,14 @@ hyperexport --vm "/DC1/vm/web01" \
 sudo systemctl start h2kvm.service
 
 # Batch export multiple VMs
-for vm in $(hyperctl list -filter prod | grep -v '^#' | awk '{print $2}'); do
+# vms.txt: one VM path per line
+while read -r vm; do
   hyperexport --vm "$vm" \
     --output /batch-exports \
     --manifest \
     --pipeline \
     --h2kvm-daemon &
-done
+done < vms.txt
 
 # Monitor progress
 watch -n 5 'ls -lh /var/lib/h2kvm/queue/ /var/lib/h2kvm/output/'

@@ -64,7 +64,7 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "sum(up{job=\"transiva\"})",
+          "expr": "count(up{job=~\".*transiva.*|hypervisord\"} == 1)",
           "refId": "A"
         }
       ],
@@ -143,8 +143,8 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "rate(transiva_http_requests_total[5m])",
-          "legendFormat": "{{method}} {{path}}",
+          "expr": "sum by (endpoint) (rate(transiva_api_requests_total[5m]))",
+          "legendFormat": "{{endpoint}}",
           "refId": "A"
         }
       ],
@@ -239,17 +239,17 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "sum(rate(transiva_http_requests_total{status=~\"2..\"}[5m])) / sum(rate(transiva_http_requests_total[5m])) * 100",
+          "expr": "sum(rate(transiva_api_requests_total{status_code=~\"2..\"}[5m])) / sum(rate(transiva_api_requests_total[5m])) * 100",
           "legendFormat": "2xx Success",
           "refId": "A"
         },
         {
-          "expr": "sum(rate(transiva_http_requests_total{status=~\"4..\"}[5m])) / sum(rate(transiva_http_requests_total[5m])) * 100",
+          "expr": "sum(rate(transiva_api_requests_total{status_code=~\"4..\"}[5m])) / sum(rate(transiva_api_requests_total[5m])) * 100",
           "legendFormat": "4xx Client Error",
           "refId": "B"
         },
         {
-          "expr": "sum(rate(transiva_http_requests_total{status=~\"5..\"}[5m])) / sum(rate(transiva_http_requests_total[5m])) * 100",
+          "expr": "sum(rate(transiva_api_requests_total{status_code=~\"5..\"}[5m])) / sum(rate(transiva_api_requests_total[5m])) * 100",
           "legendFormat": "5xx Server Error",
           "refId": "C"
         }
@@ -329,17 +329,17 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "histogram_quantile(0.50, rate(transiva_http_request_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(transiva_api_request_duration_seconds_bucket[5m])))",
           "legendFormat": "p50",
           "refId": "A"
         },
         {
-          "expr": "histogram_quantile(0.95, rate(transiva_http_request_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(transiva_api_request_duration_seconds_bucket[5m])))",
           "legendFormat": "p95",
           "refId": "B"
         },
         {
-          "expr": "histogram_quantile(0.99, rate(transiva_http_request_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(transiva_api_request_duration_seconds_bucket[5m])))",
           "legendFormat": "p99",
           "refId": "C"
         }
@@ -472,12 +472,12 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "increase(transiva_jobs_completed_total{status=\"success\"}[1h])",
+          "expr": "sum(increase(transiva_jobs_total{status=\"completed\"}[1h]))",
           "legendFormat": "Success",
           "refId": "A"
         },
         {
-          "expr": "increase(transiva_jobs_completed_total{status=\"failed\"}[1h])",
+          "expr": "sum(increase(transiva_jobs_total{status=\"failed\"}[1h]))",
           "legendFormat": "Failed",
           "refId": "B"
         }
@@ -557,17 +557,17 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "histogram_quantile(0.50, rate(transiva_export_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.50, sum by (le) (rate(transiva_job_duration_seconds_bucket[5m])))",
           "legendFormat": "p50",
           "refId": "A"
         },
         {
-          "expr": "histogram_quantile(0.95, rate(transiva_export_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(transiva_job_duration_seconds_bucket[5m])))",
           "legendFormat": "p95",
           "refId": "B"
         },
         {
-          "expr": "histogram_quantile(0.99, rate(transiva_export_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.99, sum by (le) (rate(transiva_job_duration_seconds_bucket[5m])))",
           "legendFormat": "p99",
           "refId": "C"
         }
@@ -647,7 +647,7 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "process_resident_memory_bytes{job=\"transiva\"}",
+          "expr": "process_resident_memory_bytes{job=~\".*transiva.*|hypervisord\"}",
           "legendFormat": "{{pod}}",
           "refId": "A"
         }
@@ -727,7 +727,7 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "rate(process_cpu_seconds_total{job=\"transiva\"}[5m]) * 100",
+          "expr": "rate(process_cpu_seconds_total{job=~\".*transiva.*|hypervisord\"}[5m]) * 100",
           "legendFormat": "{{pod}}",
           "refId": "A"
         }
@@ -739,7 +739,11 @@
   "refresh": "10s",
   "schemaVersion": 36,
   "style": "dark",
-  "tags": ["transiva", "kubernetes", "vm-export"],
+  "tags": [
+    "transiva",
+    "kubernetes",
+    "vm-export"
+  ],
   "templating": {
     "list": [
       {
@@ -767,7 +771,7 @@
           "value": "transiva"
         },
         "datasource": "$datasource",
-        "definition": "label_values(up{job=~\"transiva.*\"}, namespace)",
+        "definition": "label_values(transiva_build_info, namespace)",
         "hide": 0,
         "includeAll": false,
         "label": "Namespace",
@@ -775,7 +779,7 @@
         "name": "namespace",
         "options": [],
         "query": {
-          "query": "label_values(up{job=~\"transiva.*\"}, namespace)",
+          "query": "label_values(transiva_build_info, namespace)",
           "refId": "StandardVariableQuery"
         },
         "refresh": 1,

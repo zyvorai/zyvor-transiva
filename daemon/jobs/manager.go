@@ -14,6 +14,7 @@ import (
 	"github.com/zyvorai/transiva/config"
 	"github.com/zyvorai/transiva/daemon/capabilities"
 	"github.com/zyvorai/transiva/daemon/exporters"
+	"github.com/zyvorai/transiva/daemon/metrics"
 	"github.com/zyvorai/transiva/daemon/models"
 	"github.com/zyvorai/transiva/logger"
 	"github.com/zyvorai/transiva/providers"
@@ -349,6 +350,13 @@ func (m *Manager) executeJob(jobID string) {
 	// GetJob under m.mu, and this goroutine doesn't hold that lock while
 	// the export runs.
 	defCopy := job.Definition
+	// The label comes from which exporter runs, not from the client's string.
+	provider := string(providers.ProviderVSphere)
+	m.normalizeJobDefinition(&defCopy)
+	if exporters.IsNutanixJob(&defCopy) {
+		provider = string(providers.ProviderNutanix)
+	}
+	metrics.RecordJobStart(provider)
 	err := m.runExport(jobID, &defCopy)
 
 	// Update final status
@@ -377,6 +385,7 @@ func (m *Manager) executeJob(jobID string) {
 			m.webhookManager.SendJobCompleted(job)
 		}
 	}
+	metrics.RecordJobCompletion(provider, string(job.Status), endTime.Sub(now).Seconds())
 
 	m.mu.Unlock()
 }

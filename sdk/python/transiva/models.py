@@ -28,7 +28,6 @@ class ExportFormat(str, Enum):
 
 class ExportMethod(str, Enum):
     """Export method enum."""
-    CTL = "ctl"
     GOVC = "govc"
     OVFTOOL = "ovftool"
     WEB = "web"

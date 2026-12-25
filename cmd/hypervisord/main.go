@@ -201,7 +201,7 @@ func main() {
 
 	// Create API config
 	apiConfig := &api.Config{}
-	apiConfig.Metrics.Enabled = false
+	apiConfig.Metrics.Enabled = cfg.MetricsEnabled()
 	apiConfig.Security.EnableAuth, apiConfig.Security.APIKey = authSettings(*noAuth, os.Getenv)
 	if !apiConfig.Security.EnableAuth {
 		pterm.Warning.Println("API authentication is DISABLED (--no-auth / TRANSIVA_DISABLE_AUTH=1): anyone who can reach this port can use the API")
@@ -231,7 +231,7 @@ func main() {
 	pterm.Info.Println("Waiting for jobs... (Press Ctrl+C to stop)")
 
 	// Show API endpoints
-	showEndpoints(cfg.DaemonAddr)
+	showEndpoints(cfg.DaemonAddr, apiConfig.Metrics.Enabled)
 
 	// Wait for signal or error
 	select {
@@ -326,9 +326,8 @@ func showCapabilities(detector *capabilities.Detector) {
 		{"Method", "Available", "Priority", "Path"},
 	}
 
-	// Priority order: ctl, govc, ovftool, web
+	// Priority order: govc, ovftool, web
 	methods := []capabilities.ExportMethod{
-		capabilities.ExportMethodCTL,
 		capabilities.ExportMethodGovc,
 		capabilities.ExportMethodOvftool,
 		capabilities.ExportMethodWeb,
@@ -367,7 +366,7 @@ func showCapabilities(detector *capabilities.Detector) {
 	pterm.Println()
 }
 
-func showEndpoints(addr string) {
+func showEndpoints(addr string, metricsEnabled bool) {
 	baseURL := fmt.Sprintf("http://%s", addr)
 
 	endpoints := [][]string{
@@ -389,6 +388,10 @@ func showEndpoints(addr string) {
 		{baseURL + "/vms/info?provider=nutanix&vm={name|uuid}", "GET", "Get Nutanix VM details"},
 		{baseURL + "/providers/list", "GET", "List registered providers"},
 		{baseURL + "/providers/capabilities?provider=nutanix", "GET", "Provider export capabilities"},
+	}
+
+	if metricsEnabled {
+		endpoints = append(endpoints, []string{baseURL + "/metrics", "GET", "Prometheus metrics (needs API key)"})
 	}
 
 	pterm.DefaultSection.Println("Available API Endpoints")

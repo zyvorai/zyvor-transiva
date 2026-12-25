@@ -69,7 +69,7 @@ const jobId = await client.submitJob({
 
 ## Migrating from 2.x to 3.0
 
-Version 3.0.0 of both SDKs removes the `HyperSDK` names. There are no aliases, so rename them in your code. Behaviour is unchanged.
+Version 3.0.0 of both SDKs removes the `HyperSDK` names. There are no aliases, so rename them in your code. Behaviour is unchanged. The `ctl` export method (`ExportMethod.CTL`) is also gone: the daemon no longer offers it.
 
 | Removed | Use instead | SDK |
 |---------|-------------|-----|

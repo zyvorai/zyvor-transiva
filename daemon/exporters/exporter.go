@@ -67,9 +67,6 @@ func (f *ExporterFactory) CreateExporter(method capabilities.ExportMethod) (Expo
 	cap := caps[method]
 
 	switch method {
-	case capabilities.ExportMethodCTL:
-		return NewCTLExporter(cap.Path, f.logger), nil
-
 	case capabilities.ExportMethodGovc:
 		return NewGovcExporter(cap.Path, f.logger), nil
 
@@ -93,7 +90,6 @@ func (f *ExporterFactory) GetOrCreateDefault() (Exporter, error) {
 // GetAvailableMethods returns a list of available export methods in priority order
 func (f *ExporterFactory) GetAvailableMethods() []capabilities.ExportMethod {
 	methods := []capabilities.ExportMethod{
-		capabilities.ExportMethodCTL,
 		capabilities.ExportMethodGovc,
 		capabilities.ExportMethodOvftool,
 		capabilities.ExportMethodWeb,

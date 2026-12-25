@@ -5,6 +5,7 @@ package config
 
 import (
 	"os"
+	"path/filepath"
 	"testing"
 	"time"
 )
@@ -539,5 +540,33 @@ func TestNutanixPortFromEnvironment(t *testing.T) {
 		if got := FromEnvironment().Nutanix.Port; got != tc.want {
 			t.Errorf("NUTANIX_PORT=%q: got %d, want %d", tc.val, got, tc.want)
 		}
+	}
+}
+
+func TestMetricsSwitch(t *testing.T) {
+	t.Setenv("TRANSIVA_METRICS_ENABLED", "")
+	if !FromEnvironment().MetricsEnabled() {
+		t.Error("metrics should be on by default")
+	}
+
+	path := filepath.Join(t.TempDir(), "c.yaml")
+	if err := os.WriteFile(path, []byte("metrics:\n  enabled: false\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	cfg, err := FromFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cfg.MergeWithEnv().MetricsEnabled() {
+		t.Error("metrics.enabled: false should turn metrics off")
+	}
+
+	t.Setenv("TRANSIVA_METRICS_ENABLED", "true")
+	if !cfg.MergeWithEnv().MetricsEnabled() {
+		t.Error("the environment should override the file")
+	}
+	t.Setenv("TRANSIVA_METRICS_ENABLED", "0")
+	if FromEnvironment().MetricsEnabled() {
+		t.Error("TRANSIVA_METRICS_ENABLED=0 should turn metrics off")
 	}
 }

@@ -44,7 +44,7 @@ type JobDefinition struct {
 	Datacenter     string                 `json:"datacenter,omitempty" yaml:"datacenter,omitempty"`
 	Format         string                 `json:"format,omitempty" yaml:"format,omitempty"`               // Export format: qcow2, raw, vmdk, ova
 	Provider       string                 `json:"provider,omitempty" yaml:"provider,omitempty"`           // vsphere, nutanix, etc.
-	ExportMethod   string                 `json:"export_method,omitempty" yaml:"export_method,omitempty"` // ctl, govc, ovftool, web, nutanix, or "" for auto
+	ExportMethod   string                 `json:"export_method,omitempty" yaml:"export_method,omitempty"` // govc, ovftool, web, nutanix, or "" for auto
 	Method         string                 `json:"method,omitempty" yaml:"method,omitempty"`               // Alias for ExportMethod (web API compatibility)
 	Compress       bool                   `json:"compress,omitempty" yaml:"compress,omitempty"`
 	Thin           bool                   `json:"thin,omitempty" yaml:"thin,omitempty"`
@@ -203,7 +203,7 @@ type BatchJobDefinition struct {
 	Jobs []JobDefinition `json:"jobs" yaml:"jobs"`
 }
 
-// QueryRequest represents a query from hyperctl
+// QueryRequest represents a job query from a client
 type QueryRequest struct {
 	JobIDs []string    `json:"job_ids,omitempty"` // Specific job IDs to query
 	Status []JobStatus `json:"status,omitempty"`  // Filter by status

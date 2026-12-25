@@ -441,21 +441,21 @@ class VMDashboard {
         const targetName = prompt(`Enter name for cloned VM:`, `${name}-clone`);
         if (!targetName) return;
         console.log(`Cloning VM: ${namespace}/${name} to ${targetName}`);
-        alert(`Cloning VM ${name} to ${targetName}. Use hyperctl k8s -op vm-clone.`);
+        alert(`Cloning VM ${name} to ${targetName}. Create a VMOperation resource with kubectl to do this.`);
     }
 
     async snapshotVM(namespace, name) {
         const snapshotName = prompt(`Enter snapshot name:`, `${name}-snapshot-${Date.now()}`);
         if (!snapshotName) return;
         console.log(`Creating snapshot of VM: ${namespace}/${name}`);
-        alert(`Creating snapshot ${snapshotName}. Use hyperctl k8s -op vm-snapshot-create.`);
+        alert(`Creating snapshot ${snapshotName}. Create a VMSnapshot resource with kubectl to do this.`);
     }
 
     async migrateVM(namespace, name) {
         const targetNode = prompt(`Enter target node name:`);
         if (!targetNode) return;
         console.log(`Migrating VM: ${namespace}/${name} to ${targetNode}`);
-        alert(`Migrating VM ${name} to ${targetNode}. Use hyperctl k8s -op vm-migrate.`);
+        alert(`Migrating VM ${name} to ${targetNode}. Create a VMOperation resource with kubectl to do this.`);
     }
 
     async deleteVM(namespace, name) {
@@ -468,12 +468,12 @@ class VMDashboard {
         const vmName = prompt(`Enter name for new VM:`);
         if (!vmName) return;
         console.log(`Creating VM from template: ${templateName}`);
-        alert(`Creating VM ${vmName} from template ${templateName}. Use hyperctl k8s -op vm-create.`);
+        alert(`Creating VM ${vmName} from template ${templateName}. Create a VirtualMachine resource with kubectl to do this.`);
     }
 
     async restoreSnapshot(namespace, name) {
         console.log(`Restoring snapshot: ${namespace}/${name}`);
-        alert(`Restoring snapshot ${name}. Use the RestoreJob CRD or hyperctl command.`);
+        alert(`Restoring snapshot ${name}. Use the RestoreJob CRD with kubectl.`);
     }
 
     async deleteSnapshot(namespace, name) {

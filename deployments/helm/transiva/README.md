@@ -18,7 +18,33 @@ helm install transiva ./deployments/helm/transiva \
   --set credentials.vsphere.password="your-password"
 ```
 
-The daemon does not serve Prometheus metrics, so the chart's metrics port and ServiceMonitor have nothing to scrape.
+## Metrics
+
+The daemon serves Prometheus metrics at `/metrics` on the API port (8080), behind the same authentication as the API. They are on by default; turn them off with `--set config.metrics.enabled=false`. This needs an image built from a release later than v0.2.0.
+
+To scrape with the Prometheus Operator, keep the API key in a Secret and give it to both the daemon and the ServiceMonitor:
+
+```bash
+kubectl create secret generic transiva-api-key -n transiva \
+  --from-literal=api-key="$(openssl rand -hex 32)"
+```
+
+```yaml
+extraEnv:
+  - name: TRANSIVA_API_KEY
+    valueFrom:
+      secretKeyRef:
+        name: transiva-api-key
+        key: api-key
+monitoring:
+  serviceMonitor:
+    enabled: true
+    apiKeySecret:
+      name: transiva-api-key
+      key: api-key
+```
+
+Prometheus sends the key as `Authorization: Bearer <key>`. There is no read-only key: whoever can read that Secret can use the whole API. With `networkPolicy.enabled=true`, add an ingress rule that lets Prometheus reach port 8080.
 
 Releases after v0.2.0 are set up to publish the chart to `oci://ghcr.io/zyvorai/charts/transiva`. The `oci://` commands below apply from then on.
 
@@ -136,7 +162,7 @@ helm install my-transiva ./deployments/helm/transiva \
 
 ## Accessing the Application
 
-Transiva exposes a web server on port 8080 and metrics on port 8081.
+Transiva serves the web dashboard, the API and `/metrics` on port 8080.
 
 ### Kubernetes (Ingress)
 
@@ -203,17 +229,10 @@ kubectl port-forward svc/my-transiva 8080:8080 -n transiva
 http://localhost:8080
 ```
 
-**Forward Both Web and Metrics**:
+**Read the Metrics** (with the port-forward above running):
 
 ```bash
-# Forward both ports
-kubectl port-forward svc/my-transiva 8080:8080 8081:8081 -n transiva
-
-# Access web server
-http://localhost:8080
-
-# Access metrics
-http://localhost:8081/metrics
+curl -H "X-API-Key: $TRANSIVA_API_KEY" http://localhost:8080/metrics
 ```
 
 ### Quick Access Commands
@@ -260,7 +279,6 @@ This removes all the Kubernetes components associated with the chart and deletes
 |-----------|-------------|---------|
 | `service.type` | Service type | `ClusterIP` |
 | `service.port` | Service port | `8080` |
-| `service.metricsPort` | Metrics port | `8081` |
 | `externalService.enabled` | Enable LoadBalancer service | `true` |
 | `externalService.type` | External service type | `LoadBalancer` |
 
@@ -315,7 +333,10 @@ This removes all the Kubernetes components associated with the chart and deletes
 
 | Parameter | Description | Default |
 |-----------|-------------|---------|
+| `config.metrics.enabled` | Serve `/metrics` on the API port | `true` |
 | `monitoring.serviceMonitor.enabled` | Enable ServiceMonitor | `false` |
+| `monitoring.serviceMonitor.apiKeySecret.name` | Secret with the API key to scrape with | `""` |
+| `monitoring.serviceMonitor.apiKeySecret.key` | Key in that Secret | `api-key` |
 | `monitoring.serviceMonitor.interval` | Scrape interval | `30s` |
 | `monitoring.prometheusRule.enabled` | Enable PrometheusRule | `false` |
 

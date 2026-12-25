@@ -6,8 +6,8 @@ Container, Podman and Kubernetes files for the `transivad` daemon. For running f
 
 - **The v0.2.0 daemon image cannot start**, and no Helm chart has been published for it. The fix is not in a release yet. Until it is, build the image from this repository; do not pull `latest` and expect it to work.
 - An image built from this source serves the web dashboard (it is compiled into the daemon); the v0.2.0 image does not. The Dockerfiles build for `amd64` and `arm64` and need BuildKit.
-- The daemon does **not** serve Prometheus metrics, so the Prometheus, Grafana and ServiceMonitor files here have nothing to scrape from it.
-- Every API route except `/health` needs `TRANSIVA_API_KEY` to be set and sent as `X-API-Key` ([authentication](../docs/authentication.md)).
+- Prometheus metrics are at `/metrics` on the API port (8080). The scraper must send the API key, as `X-API-Key` or `Authorization: Bearer <key>`; the ServiceMonitor, Prometheus and compose files here do. The v0.2.0 image does not serve them.
+- Every API route except `/health` (including `/metrics`) needs `TRANSIVA_API_KEY` to be set and sent as `X-API-Key` or a bearer token ([authentication](../docs/authentication.md)).
 
 ## Build the image
 
