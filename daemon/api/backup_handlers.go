@@ -14,13 +14,15 @@ import (
 	"regexp"
 	"strings"
 	"time"
+
+	"github.com/zyvorai/transiva/internal/envcompat"
 )
 
 // Backup storage directory (configurable via environment variable)
 var BackupStorageDir = getBackupStorageDir()
 
 func getBackupStorageDir() string {
-	if dir := os.Getenv("HYPERSDK_BACKUP_DIR"); dir != "" {
+	if dir := envcompat.Getenv("BACKUP_DIR"); dir != "" {
 		return dir
 	}
 	return "/var/lib/libvirt/backups"

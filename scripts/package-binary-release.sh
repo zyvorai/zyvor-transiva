@@ -11,7 +11,7 @@ REPO_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 DO_BUILD=false
 SKIP_DASHBOARD=false
-OUT_DIR="${HYPERSDK_PACKAGE_DIR:-${REPO_DIR}/dist}"
+OUT_DIR="${TRANSIVA_PACKAGE_DIR:-${HYPERSDK_PACKAGE_DIR:-${REPO_DIR}/dist}}"
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -29,7 +29,7 @@ done
 # shellcheck source=lib/deploy-common.sh
 source "${SCRIPT_DIR}/lib/deploy-common.sh"
 transiva_build_metadata "${REPO_DIR}"
-VERSION="${HYPERSDK_PACKAGE_VERSION:-${HYPERSDK_VERSION:-dev}}"
+VERSION="${TRANSIVA_PACKAGE_VERSION:-${HYPERSDK_PACKAGE_VERSION:-${TRANSIVA_BUILD_VERSION:-dev}}}"
 ARTIFACT="transiva-${VERSION}-linux-amd64"
 
 if $DO_BUILD; then
@@ -42,11 +42,10 @@ if $DO_BUILD; then
         transiva_build_dashboard "${REPO_DIR}"
     fi
     make build-daemon build-export
-    make build-ctl || echo "WARN: hyperctl build skipped"
 fi
 
-# shellcheck source=lib/package-hypersdk-client-bundle.sh
-source "${SCRIPT_DIR}/lib/package-hypersdk-client-bundle.sh"
+# shellcheck source=lib/package-transiva-client-bundle.sh
+source "${SCRIPT_DIR}/lib/package-transiva-client-bundle.sh"
 
 STAGE="${OUT_DIR}/${ARTIFACT}"
 echo "Assemble user bundle → ${OUT_DIR}/${ARTIFACT}.tar.gz"

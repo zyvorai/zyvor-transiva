@@ -65,7 +65,7 @@ curl -H "X-API-Key: $TRANSIVA_API_KEY" http://localhost:8080/status
 
 - Every API route except `/health`, the dashboard files and `/api/login` needs the API key or a session token.
 - Dashboard sign-in needs a Linux build with PAM (`make build-daemon GO_TAGS=pam`); see [authentication.md](authentication.md).
-- In a `--config` file, `username` and `password` are read, but the vCenter address is not taken from the `vcenter_url` key. Set `GOVC_URL` in the environment.
+- A `--config` file can set `vcenter_url`, `username`, `password` and `daemon_addr`; the `GOVC_*` and `DAEMON_ADDR` environment variables override them.
 - The daemon does not serve Prometheus metrics.
 
 REST reference: [openapi.yaml](../openapi.yaml). Containers and Kubernetes: [deployments/](../deployments/README.md).

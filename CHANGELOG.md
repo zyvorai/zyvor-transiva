@@ -5,14 +5,19 @@ All notable changes to Transiva are recorded here. The format follows
 
 ## [Unreleased]
 
-## [Unreleased]
-
 ### Fixed
 - The `transiva-hypervisord` image could not start: a musl binary on a glibc base. It is now linked statically.
 - Helm chart release: the chart directory did not match what the tests and workflows expected.
 - Helm chart: the pod never started, because the permissions init container needs root under `runAsNonRoot`.
+- Config files: `vcenter_url`, `daemon_addr`, `download_workers`, `chunk_size`, `retry_*`, `log_level`, `progress_style`, `show_eta`, `refresh_rate` and `connection_pool` were silently ignored.
+- The web dashboard is compiled into the daemon, so it is served from any working directory and from the container image.
+- Build, install and packaging scripts no longer refer to commands that are not in this repository.
 
 ### Changed
+- **Breaking:** a `daemon_addr` in a config file now takes effect. `0.0.0.0:8080`, as in the example, listens on all interfaces where the daemon previously stayed on localhost. `connection_pool.enabled: true` also takes effect.
+- **Breaking:** manifests record `transiva_version` instead of `hypersdk_version`. Old manifests are still read. Go: `ManifestMetadata.TransivaVersion`, `nutanix.ClientConfigFromTransiva`.
+- Environment variables are now `TRANSIVA_*`. The old `HYPERSDK_*` names still work and are deprecated.
+- `cmd/transiva-dashboard`, `cmd/transiva-operator`, the CRD files and the Grafana dashboard files are renamed to match.
 - **Breaking:** Prometheus metrics are renamed from `hypersdk_*` to `transiva_*`. Update dashboards and alerts.
 - The chart is published only to `oci://ghcr.io/zyvorai/charts/transiva`, and its image tag defaults to the chart's app version.
 

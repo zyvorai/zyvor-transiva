@@ -575,8 +575,8 @@ func TestBuilderMetadata(t *testing.T) {
 	}
 	builder.WithMetadata("0.1.0", "job-123", tags)
 
-	if builder.manifest.Metadata.HyperSDKVersion != "0.1.0" {
-		t.Errorf("Expected transiva version %q, got %q", "0.1.0", builder.manifest.Metadata.HyperSDKVersion)
+	if builder.manifest.Metadata.TransivaVersion != "0.1.0" {
+		t.Errorf("Expected transiva version %q, got %q", "0.1.0", builder.manifest.Metadata.TransivaVersion)
 	}
 
 	if builder.manifest.Metadata.JobID != "job-123" {
@@ -632,7 +632,7 @@ func TestBuilderChaining(t *testing.T) {
 		t.Error("Pipeline not set correctly in chained build")
 	}
 
-	if manifest.Metadata == nil || manifest.Metadata.HyperSDKVersion != "0.1.0" {
+	if manifest.Metadata == nil || manifest.Metadata.TransivaVersion != "0.1.0" {
 		t.Error("Metadata not set correctly in chained build")
 	}
 }
@@ -1727,8 +1727,8 @@ func TestWithMetadata(t *testing.T) {
 		t.Fatal("Expected metadata to be set")
 	}
 
-	if builder.manifest.Metadata.HyperSDKVersion != "1.0.0" {
-		t.Errorf("Expected HyperSDKVersion='1.0.0', got '%s'", builder.manifest.Metadata.HyperSDKVersion)
+	if builder.manifest.Metadata.TransivaVersion != "1.0.0" {
+		t.Errorf("Expected TransivaVersion='1.0.0', got '%s'", builder.manifest.Metadata.TransivaVersion)
 	}
 
 	if builder.manifest.Metadata.JobID != "job-123" {
@@ -1763,8 +1763,8 @@ func TestWithMetadata_NilTags(t *testing.T) {
 		t.Fatal("Expected metadata to be set")
 	}
 
-	if builder.manifest.Metadata.HyperSDKVersion != "1.0.0" {
-		t.Errorf("Expected HyperSDKVersion='1.0.0', got '%s'", builder.manifest.Metadata.HyperSDKVersion)
+	if builder.manifest.Metadata.TransivaVersion != "1.0.0" {
+		t.Errorf("Expected TransivaVersion='1.0.0', got '%s'", builder.manifest.Metadata.TransivaVersion)
 	}
 
 	if builder.manifest.Metadata.JobID != "job-123" {
@@ -1794,8 +1794,8 @@ func TestWithMetadata_UpdateExisting(t *testing.T) {
 	}
 
 	// Should be updated to latest values
-	if builder.manifest.Metadata.HyperSDKVersion != "2.0.0" {
-		t.Errorf("Expected HyperSDKVersion='2.0.0', got '%s'", builder.manifest.Metadata.HyperSDKVersion)
+	if builder.manifest.Metadata.TransivaVersion != "2.0.0" {
+		t.Errorf("Expected TransivaVersion='2.0.0', got '%s'", builder.manifest.Metadata.TransivaVersion)
 	}
 
 	if builder.manifest.Metadata.JobID != "job-456" {

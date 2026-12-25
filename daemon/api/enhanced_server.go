@@ -10,7 +10,6 @@ import (
 	"fmt"
 	"net"
 	"net/http"
-	"path/filepath"
 	"strings"
 	"time"
 
@@ -19,6 +18,7 @@ import (
 	"github.com/zyvorai/transiva/config"
 	"github.com/zyvorai/transiva/daemon/auth"
 	"github.com/zyvorai/transiva/daemon/capabilities"
+	"github.com/zyvorai/transiva/daemon/dashboard"
 	"github.com/zyvorai/transiva/daemon/jobs"
 	"github.com/zyvorai/transiva/daemon/metrics"
 	"github.com/zyvorai/transiva/daemon/models"
@@ -304,8 +304,7 @@ func (es *EnhancedServer) registerEnhancedRoutes() {
 	// By default (web.disabled=false), React dashboard is enabled
 	if !es.config.Web.Disabled {
 		// React dashboard (production build)
-		reactDir := filepath.Join(".", "daemon", "dashboard", "static-react")
-		reactFileServer := http.FileServer(http.Dir(reactDir))
+		reactFileServer := http.FileServer(http.FS(dashboard.ReactFS()))
 		mux.Handle("/web/dashboard/", http.StripPrefix("/web/dashboard/", reactFileServer))
 
 		// Redirect root to React dashboard

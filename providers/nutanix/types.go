@@ -43,8 +43,8 @@ type ClientConfig struct {
 	ClusterFilter string
 }
 
-// ClientConfigFromHypersdk converts transiva config to Nutanix client settings.
-func ClientConfigFromHypersdk(cfg *config.NutanixConfig) *ClientConfig {
+// ClientConfigFromTransiva converts transiva config to Nutanix client settings.
+func ClientConfigFromTransiva(cfg *config.NutanixConfig) *ClientConfig {
 	if cfg == nil {
 		return &ClientConfig{
 			Port:          9440,

@@ -1,6 +1,6 @@
 # Docker Compose
 
-Builds the daemon from this repository and runs it with Redis, Prometheus and Grafana. Read the [deployment notes](../README.md#read-this-first) first: the daemon serves no metrics, the image has no web dashboard, and the published v0.2.0 image cannot start.
+Builds the daemon from this repository and runs it with Redis, Prometheus and Grafana. Read the [deployment notes](../README.md#read-this-first) first: the daemon serves no metrics, and the published v0.2.0 image cannot start.
 
 ## Start
 

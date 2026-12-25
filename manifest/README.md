@@ -247,7 +247,7 @@ func exportVM(ctx context.Context, vmPath string, opts ExportOptions) error {
 
     // 4. Configure pipeline
     builder.WithPipeline(true, true, true, true).
-        WithMetadata(hypersdkVersion, jobID, tags)
+        WithMetadata(transivaVersion, jobID, tags)
 
     // 5. Build and save
     m, err := builder.Build()

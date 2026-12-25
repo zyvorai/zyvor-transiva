@@ -175,7 +175,7 @@ web/dashboard/        # Actual dashboard files (served by API)
 └── vm-console.html   # Console viewer
 ```
 
-**Note:** The dashboard files are served from `web/dashboard/` directory, not `daemon/dashboard/static/`.
+**Note:** `/web/dashboard/` serves the React build in `daemon/dashboard/static-react/`. It is compiled into the daemon; a copy of that directory under the working directory takes precedence.
 
 ## API Integration
 

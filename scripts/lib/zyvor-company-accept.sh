@@ -6,7 +6,11 @@ set -euo pipefail
 PRODUCT="Transiva"
 CODE_LICENSE="Zyvor Production Licence v2.0"
 LICENSE_FILE="LICENSE"
-ENV_PREFIX="HYPERSDK"
+ENV_PREFIX="TRANSIVA"
+LEGACY_ENV_PREFIX="HYPERSDK"  # deprecated, still honoured
+# Terms hash before the environment variable was renamed in section 8; the terms
+# themselves are unchanged, so an acceptance recorded against it still counts.
+PREVIOUS_TERMS_HASH="261659a35c72b8ed162646a91a8d55d1c7ebcb840772951ab5440122652682e9"
 RECORD_DIR="transiva"
 
 zyvor_terms_file() { echo "${1:?}/ZYVOR-COMPANY-TERMS.md"; }
@@ -27,10 +31,10 @@ zyvor_terms_already_recorded() {
   rec="$(zyvor_terms_record_path)"
   [[ -f "$rec" ]] || return 1
   command -v python3 &>/dev/null || return 1
-  python3 - "$rec" "$h" <<'PY' >/dev/null 2>&1
+  python3 - "$rec" "$h" "$PREVIOUS_TERMS_HASH" <<'PY' >/dev/null 2>&1
 import json, sys
 with open(sys.argv[1]) as f: d = json.load(f)
-sys.exit(0 if d.get("termsHash")==sys.argv[2] and d.get("accepted") else 1)
+sys.exit(0 if d.get("termsHash") in sys.argv[2:4] and d.get("accepted") else 1)
 PY
 }
 
@@ -76,6 +80,9 @@ require_zyvor_company_accept() {
   zyvor_terms_already_recorded "$root" && return 0
   local _zyvor_accept=""
   eval "_zyvor_accept=\"\${${ENV_PREFIX}_ZYVOR_ACCEPT:-}\""
+  if [[ -z "$_zyvor_accept" ]]; then
+    eval "_zyvor_accept=\"\${${LEGACY_ENV_PREFIX}_ZYVOR_ACCEPT:-}\""
+  fi
   if [[ "$_zyvor_accept" == "1" ]]; then
     zyvor_terms_write_record "$root" "${USER:-unknown}"
     echo "✅ Zyvor terms accepted"

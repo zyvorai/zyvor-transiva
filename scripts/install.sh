@@ -23,14 +23,14 @@ mkdir -p /var/log/hypervisord
 # Copy binaries
 echo "Installing binaries..."
 cp build/hypervisord /usr/local/bin/
-cp build/hyperctl /usr/local/bin/
+cp build/hyperexport /usr/local/bin/
 chmod +x /usr/local/bin/hypervisord
-chmod +x /usr/local/bin/hyperctl
+chmod +x /usr/local/bin/hyperexport
 
 # Copy config if it doesn't exist
 if [ ! -f /etc/hypervisord/config.yaml ]; then
   echo "Installing default config..."
-  cp config.yaml.example /etc/hypervisord/config.yaml
+  cp config.example.yaml /etc/hypervisord/config.yaml
   echo "IMPORTANT: Edit /etc/hypervisord/config.yaml with your vCenter credentials"
 fi
 
@@ -48,4 +48,4 @@ echo "  3. Enable auto-start: sudo systemctl enable hypervisord"
 echo "  4. Check status: sudo systemctl status hypervisord"
 echo "  5. View logs: sudo journalctl -u hypervisord -f"
 echo ""
-echo "Query the daemon with: hyperctl status"
+echo "Check the daemon with: curl http://localhost:8080/health"

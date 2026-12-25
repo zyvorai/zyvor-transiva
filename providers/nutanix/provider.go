@@ -56,7 +56,7 @@ func NewProvider(cfg providers.ProviderConfig, log logger.Logger) (providers.Pro
 		nutanixCfg.Port = 9440
 	}
 
-	clientCfg := ClientConfigFromHypersdk(nutanixCfg)
+	clientCfg := ClientConfigFromTransiva(nutanixCfg)
 	client, err := NewClient(clientCfg, log)
 	if err != nil {
 		return nil, err
