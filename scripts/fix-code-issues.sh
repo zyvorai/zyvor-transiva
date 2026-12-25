@@ -1,7 +1,7 @@
 #!/bin/bash
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
-# HyperSDK Code Issues Auto-Fix Script
+# Transiva Code Issues Auto-Fix Script
 # Addresses critical compilation and quality issues
 
 set -e
@@ -11,7 +11,7 @@ PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 cd "$PROJECT_ROOT"
 
-echo "=== HyperSDK Code Auto-Fix Script ==="
+echo "=== Transiva Code Auto-Fix Script ==="
 echo "Project Root: $PROJECT_ROOT"
 echo ""
 

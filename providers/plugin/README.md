@@ -1,10 +1,10 @@
 # Provider Plugin System
 
-Dynamic provider loading for HyperSDK.
+Dynamic provider loading for Transiva.
 
 ## Overview
 
-The plugin system allows HyperSDK to load provider implementations at runtime without recompiling the daemon. This enables:
+The plugin system allows Transiva to load provider implementations at runtime without recompiling the daemon. This enables:
 
 ✅ **Community Contributions** - Add support for new cloud providers
 ✅ **Rapid Development** - Test and iterate without daemon restart

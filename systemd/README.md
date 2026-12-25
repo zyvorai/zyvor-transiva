@@ -158,7 +158,7 @@ sudo systemctl start h2kvm.target
 sudo systemctl stop h2kvm.target
 ```
 
-## Usage with HyperSDK
+## Usage with Transiva
 
 ### CLI (hyperexport)
 

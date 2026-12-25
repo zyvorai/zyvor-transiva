@@ -2,14 +2,17 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 /**
- * HyperSDK TypeScript Client
+ * Transiva TypeScript Client
  *
  * VM migration and export platform client library.
  */
 
-export { HyperSDK, HyperSDKConfig } from './client';
+import { Transiva } from './client';
+export { Transiva };
+export { HyperSDK } from './client';
+export type { TransivaConfig, HyperSDKConfig } from './client';
 
-export {
+export type {
   JobStatus,
   ExportFormat,
   ExportMethod,
@@ -38,6 +41,7 @@ export {
 } from './models';
 
 export {
+  TransivaError,
   HyperSDKError,
   AuthenticationError,
   JobNotFoundError,
@@ -46,4 +50,4 @@ export {
   WebSocketError,
 } from './errors';
 
-export default { HyperSDK };
+export default { Transiva };

@@ -1,6 +1,6 @@
-# HyperSDK Monitoring
+# Transiva Monitoring
 
-Comprehensive monitoring and alerting setup for HyperSDK using Prometheus and Grafana.
+Comprehensive monitoring and alerting setup for Transiva using Prometheus and Grafana.
 
 ## Overview
 
@@ -33,11 +33,11 @@ kubectl apply -f monitoring/k8s/
 
 ## Dashboards
 
-### HyperSDK Overview
+### Transiva Overview
 
 **File**: `grafana/dashboards/transiva-overview.json`
 
-Provides a high-level view of the HyperSDK service:
+Provides a high-level view of the Transiva service:
 
 - **Service Status**: Uptime and health
 - **Active Jobs**: Current running jobs
@@ -55,7 +55,7 @@ Provides a high-level view of the HyperSDK service:
 - `process_cpu_seconds_total` - CPU usage
 - `go_goroutines` - Goroutine count
 
-### HyperSDK Jobs
+### Transiva Jobs
 
 **File**: `grafana/dashboards/transiva-jobs.json`
 
@@ -79,7 +79,7 @@ Detailed job execution metrics:
 
 ### Service Availability
 
-**HyperSDKDown**
+**TransivaDown**
 - **Severity**: Critical
 - **Condition**: Service down for >1 minute
 - **Action**: Immediate investigation required
@@ -266,8 +266,8 @@ Dashboard provisioning:
 apiVersion: 1
 
 providers:
-  - name: 'HyperSDK'
-    folder: 'HyperSDK'
+  - name: 'Transiva'
+    folder: 'Transiva'
     type: file
     options:
       path: /etc/grafana/provisioning/dashboards
@@ -309,7 +309,7 @@ receivers:
     slack_configs:
       - api_url: 'https://hooks.slack.com/services/...'
         channel: '#alerts'
-        title: 'HyperSDK Alert'
+        title: 'Transiva Alert'
 
   - name: 'pagerduty'
     pagerduty_configs:

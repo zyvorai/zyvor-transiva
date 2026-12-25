@@ -1,4 +1,4 @@
-# Prometheus alert rules for HyperSDK
+# Prometheus alert rules for Transiva
 
 groups:
   - name: transiva_alerts
@@ -60,15 +60,15 @@ groups:
           description: "Queue has more than 100 pending jobs (current: {{ $value }})"
 
       # Service down alert
-      - alert: HyperSDKDown
+      - alert: TransivaDown
         expr: up{job="transiva"} == 0
         for: 1m
         labels:
           severity: critical
           component: daemon
         annotations:
-          summary: "HyperSDK daemon is down"
-          description: "HyperSDK daemon is not responding to scrape requests"
+          summary: "Transiva daemon is down"
+          description: "Transiva daemon is not responding to scrape requests"
 
       # High HTTP error rate
       - alert: HighHTTPErrorRate

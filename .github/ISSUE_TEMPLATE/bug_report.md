@@ -28,7 +28,7 @@ What actually happened.
 
 ## 📊 Environment
 
-**HyperSDK Version:**
+**Transiva Version:**
 ```bash
 $ hypervisord --version
 v2.0.0

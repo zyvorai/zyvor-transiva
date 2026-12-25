@@ -1,6 +1,6 @@
-# HyperSDK Client Libraries
+# Transiva Client Libraries
 
-Official client libraries for the HyperSDK VM migration and export platform.
+Official client libraries for the Transiva VM migration and export platform.
 
 ## Available SDKs
 
@@ -15,9 +15,9 @@ pip install transiva
 
 **Quick Start:**
 ```python
-from transiva import HyperSDK, JobDefinition, VCenterConfig
+from transiva import Transiva, JobDefinition, VCenterConfig
 
-client = HyperSDK("http://localhost:8080")
+client = Transiva("http://localhost:8080")
 job_id = client.submit_job(JobDefinition(
     vm_path="/Datacenter/vm/my-vm",
     output_dir="/exports",
@@ -44,9 +44,9 @@ npm install @transiva/client
 
 **Quick Start:**
 ```typescript
-import { HyperSDK, JobDefinition } from '@transiva/client';
+import { Transiva, JobDefinition } from '@transiva/client';
 
-const client = new HyperSDK('http://localhost:8080');
+const client = new Transiva('http://localhost:8080');
 const jobId = await client.submitJob({
   vm_path: '/Datacenter/vm/my-vm',
   output_dir: '/exports',
@@ -64,7 +64,7 @@ const jobId = await client.submitJob({
 
 ## Features
 
-Both SDKs provide complete coverage of the HyperSDK API:
+Both SDKs provide complete coverage of the Transiva API:
 
 ### ✅ Core Features
 - **Job Management** - Submit, monitor, and cancel VM export jobs
@@ -201,7 +201,7 @@ await client.addWebhook({
 
 ## OpenAPI Specification
 
-The HyperSDK API is fully documented using OpenAPI 3.0:
+The Transiva API is fully documented using OpenAPI 3.0:
 
 📄 **[OpenAPI Specification](../openapi.yaml)**
 
@@ -270,4 +270,4 @@ We welcome contributions! To add support for a new language:
 Zyvor Production Licence v2.0 (LicenseRef-Zyvor-Production-2.0). See the repository LICENSE. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0.
 ---
 
-Made with ❤️ by the HyperSDK team
+Made with ❤️ by the Transiva team

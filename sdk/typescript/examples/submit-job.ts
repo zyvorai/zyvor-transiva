@@ -2,14 +2,14 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 /**
- * Example: Submit a VM export job to HyperSDK
+ * Example: Submit a VM export job to Transiva
  */
 
-import { HyperSDK, JobDefinition, ExportFormat } from '../src';
+import { Transiva, JobDefinition, ExportFormat } from '../src';
 
 async function main() {
   // Initialize client
-  const client = new HyperSDK('http://localhost:8080');
+  const client = new Transiva('http://localhost:8080');
 
   try {
     // Login (if authentication is enabled)

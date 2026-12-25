@@ -19,8 +19,8 @@ func TestDefaultConfig(t *testing.T) {
 		t.Error("expected OpenAPI to be enabled by default")
 	}
 
-	if config.Title != "HyperSDK API" {
-		t.Errorf("expected title 'HyperSDK API', got %s", config.Title)
+	if config.Title != "Transiva API" {
+		t.Errorf("expected title 'Transiva API', got %s", config.Title)
 	}
 
 	if config.Version != "1.0.0" {
@@ -371,7 +371,7 @@ func TestSwaggerUIHandler(t *testing.T) {
 		t.Error("expected spec path in HTML")
 	}
 
-	if !containsString(body, "HyperSDK API Documentation") {
+	if !containsString(body, "Transiva API Documentation") {
 		t.Error("expected page title")
 	}
 }

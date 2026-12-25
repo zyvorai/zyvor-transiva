@@ -143,7 +143,7 @@ func (m *CustomDashboardManager) createDefaultDashboard() error {
 	defaultDashboard := &CustomDashboard{
 		ID:          "default",
 		Name:        "Default Dashboard",
-		Description: "Default HyperSDK dashboard with all metrics",
+		Description: "Default Transiva dashboard with all metrics",
 		IsDefault:   true,
 		CreatedAt:   time.Now(),
 		UpdatedAt:   time.Now(),

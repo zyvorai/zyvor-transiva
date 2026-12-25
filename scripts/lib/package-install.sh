@@ -17,8 +17,8 @@ fi
 pkg_parse_install_args "$@"
 
 _PKG_SESSION_START=${SECONDS}
-pkg_install_welcome "HyperSDK"
-pkg_banner "HyperSDK" "Multi-cloud VM platform · client bundle"
+pkg_install_welcome "Transiva"
+pkg_banner "Transiva" "Multi-cloud VM platform · client bundle"
 pkg_step_init 4
 
 pkg_step "System dependencies"
@@ -37,7 +37,7 @@ pkg_step "Smoke test"
 [[ -x ./test-package.sh ]] && ./test-package.sh || pkg_warn "test-package.sh"
 pkg_step_done
 
-pkg_install_finish "HyperSDK" https 5080 "/web/dashboard/" \
+pkg_install_finish "Transiva" https 5080 "/web/dashboard/" \
   "Start: ./bin/hypervisord" \
   "CLI: ./bin/hyperctl --help" \
   "Help: cat HELP.txt · ./install.sh --help" \

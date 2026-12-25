@@ -1,6 +1,6 @@
 apiVersion: v2
 name: transiva-operator
-description: A Helm chart for HyperSDK Kubernetes Operator - Declarative VM backup and restore
+description: A Helm chart for Transiva Kubernetes Operator - Declarative VM backup and restore
 type: application
 version: 2.1.0
 appVersion: "2.1.0"

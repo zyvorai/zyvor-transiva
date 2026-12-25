@@ -1,6 +1,6 @@
 ---
 name: Feature Request
-about: Suggest a new feature for HyperSDK
+about: Suggest a new feature for Transiva
 title: '[FEATURE] '
 labels: enhancement
 assignees: ''

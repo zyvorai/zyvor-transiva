@@ -1,6 +1,6 @@
-# HyperSDK Deployment Guide
+# Transiva Deployment Guide
 
-This directory contains all deployment configurations for HyperSDK across Docker, Podman, and Kubernetes environments.
+This directory contains all deployment configurations for Transiva across Docker, Podman, and Kubernetes environments.
 
 ## Quick Start
 
@@ -108,7 +108,7 @@ deployments/
 
 ## Components
 
-HyperSDK consists of two main components:
+Transiva consists of two main components:
 
 1. **hypervisord** - Main daemon with REST API (port 8080) and metrics (port 8081)
 2. **hyperexport** - Standalone CLI tool for VM exports
@@ -256,7 +256,7 @@ The stack includes:
 - **Alertmanager** on port 9093 - Alert routing (optional)
 
 Pre-configured dashboards:
-- HyperSDK Overview
+- Transiva Overview
 - Export Jobs Performance
 - System Resources
 

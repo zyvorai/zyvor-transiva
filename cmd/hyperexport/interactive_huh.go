@@ -681,7 +681,7 @@ func printBanner() {
 			WithBackgroundStyle(styleOrange).
 			WithTextStyle(pterm.NewStyle(pterm.FgBlack)).
 			WithMargin(4).
-			Sprint("    HyperSDK    "),
+			Sprint("    Transiva    "),
 	)
 	pterm.Println()
 

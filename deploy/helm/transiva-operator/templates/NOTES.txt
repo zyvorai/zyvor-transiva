@@ -1,4 +1,4 @@
-🎉 HyperSDK Operator has been successfully installed!
+🎉 Transiva Operator has been successfully installed!
 
 Namespace: {{ include "transiva-operator.namespace" . }}
 Release:   {{ .Release.Name }}

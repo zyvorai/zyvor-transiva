@@ -1,4 +1,4 @@
-# Prometheus configuration for HyperSDK monitoring
+# Prometheus configuration for Transiva monitoring
 
 global:
   scrape_interval: 15s
@@ -20,7 +20,7 @@ rule_files:
 
 # Scrape configurations
 scrape_configs:
-  # HyperSDK daemon metrics
+  # Transiva daemon metrics
   - job_name: 'transiva'
     static_configs:
       - targets: ['transiva:8080']

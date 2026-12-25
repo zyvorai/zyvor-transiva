@@ -80,7 +80,7 @@ jobs:
             - default
           EOF
 
-      - name: Deploy HyperSDK
+      - name: Deploy Transiva
         run: |
           kubectl create namespace transiva
 
@@ -200,7 +200,7 @@ jobs:
             namespace: metallb-system
           EOF
 
-          # Deploy HyperSDK
+          # Deploy Transiva
           kubectl create namespace transiva
           kubectl create secret generic vsphere-credentials \
             --from-literal=url="https://test" \

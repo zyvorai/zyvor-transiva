@@ -1,11 +1,11 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 # shellcheck shell=bash
-# Emoji-rich deploy UI for HyperSDK (self-contained; no cross-repo imports).
+# Emoji-rich deploy UI for Transiva (self-contained; no cross-repo imports).
 # Configure via deploy-common.sh before sourcing, or set:
 #   DEPLOY_UI_PROJECT DEPLOY_UI_ICON DEPLOY_UI_PORT DEPLOY_UI_SCHEME ...
 
-DEPLOY_UI_PROJECT="${DEPLOY_UI_PROJECT:-HyperSDK}"
+DEPLOY_UI_PROJECT="${DEPLOY_UI_PROJECT:-Transiva}"
 DEPLOY_UI_ICON="${DEPLOY_UI_ICON:-🚀}"
 DEPLOY_UI_ICON_UNINSTALL="${DEPLOY_UI_ICON_UNINSTALL:-🗑️}"
 DEPLOY_UI_ICON_MAGIC="${DEPLOY_UI_ICON_MAGIC:-✨}"

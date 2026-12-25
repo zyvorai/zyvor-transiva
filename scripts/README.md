@@ -1,4 +1,4 @@
-# HyperSDK Development Scripts
+# Transiva Development Scripts
 
 This directory contains helpful scripts for development, testing, and quality assurance.
 
@@ -407,4 +407,4 @@ Improvements to these scripts are welcome! Please:
 ---
 
 **Last Updated:** 2026-01-27
-**Maintained by:** HyperSDK Contributors
+**Maintained by:** Transiva Contributors

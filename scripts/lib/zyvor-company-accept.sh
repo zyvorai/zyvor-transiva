@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 # Zyvor company terms — does not replace LICENSE (Zyvor Production Licence v2.0).
 set -euo pipefail
-PRODUCT="HyperSDK"
+PRODUCT="Transiva"
 CODE_LICENSE="Zyvor Production Licence v2.0"
 LICENSE_FILE="LICENSE"
 ENV_PREFIX="HYPERSDK"

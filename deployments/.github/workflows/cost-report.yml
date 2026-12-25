@@ -40,7 +40,7 @@ jobs:
           cpu_req=$(grep -A 1 "cpu:" /tmp/manifests.yaml | grep -v "cpu:" | head -1 | awk '{print $2}')
           mem_req=$(grep -A 1 "memory:" /tmp/manifests.yaml | grep -v "memory:" | head -1 | awk '{print $2}')
 
-          echo "| HyperSDK | ${cpu_req:-N/A} | N/A | ${mem_req:-N/A} | N/A |" >> /tmp/cost-report.md
+          echo "| Transiva | ${cpu_req:-N/A} | N/A | ${mem_req:-N/A} | N/A |" >> /tmp/cost-report.md
           echo "" >> /tmp/cost-report.md
 
       - name: Analyze storage requirements

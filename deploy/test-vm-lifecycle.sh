@@ -1,7 +1,7 @@
 #!/bin/bash
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
-# HyperSDK VM Lifecycle Test Script
+# Transiva VM Lifecycle Test Script
 # Tests complete VM lifecycle on Kubernetes
 #
 # Usage: ./test-vm-lifecycle.sh
@@ -57,7 +57,7 @@ trap cleanup EXIT
 
 # Main test flow
 main() {
-    log_info "Starting HyperSDK VM Lifecycle Test"
+    log_info "Starting Transiva VM Lifecycle Test"
 
     # Check prerequisites
     log_info "Checking prerequisites..."

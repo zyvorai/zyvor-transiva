@@ -19,7 +19,7 @@ alerting:
 
 # Scrape configurations
 scrape_configs:
-  # HyperSDK Daemon
+  # Transiva Daemon
   - job_name: 'transiva'
     metrics_path: '/metrics'
     static_configs:

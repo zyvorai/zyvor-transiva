@@ -1,7 +1,7 @@
 #!/bin/bash
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
-# HyperSDK Pre-Commit Quality Checks
+# Transiva Pre-Commit Quality Checks
 # Run this before committing to ensure code quality
 
 set -e
@@ -49,7 +49,7 @@ print_warning() {
 CHECKS_FAILED=0
 
 # Main
-print_header "HyperSDK Pre-Commit Checks"
+print_header "Transiva Pre-Commit Checks"
 echo ""
 
 # 1. Format check and fix

@@ -6,7 +6,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "============================================="
-echo "HyperSDK Kubernetes Operator Uninstallation"
+echo "Transiva Kubernetes Operator Uninstallation"
 echo "============================================="
 echo ""
 
@@ -16,9 +16,9 @@ if ! command -v kubectl &> /dev/null; then
     exit 1
 fi
 
-echo "⚠️  WARNING: This will delete all HyperSDK resources including:"
+echo "⚠️  WARNING: This will delete all Transiva resources including:"
 echo "  - BackupJobs, BackupSchedules, RestoreJobs"
-echo "  - The HyperSDK operator"
+echo "  - The Transiva operator"
 echo "  - CRDs (this will delete ALL custom resources)"
 echo ""
 read -p "Are you sure you want to continue? (yes/no): " -r

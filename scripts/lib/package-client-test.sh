@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
-# Smoke-test HyperSDK client bundle after install.
+# Smoke-test Transiva client bundle after install.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
@@ -16,7 +16,7 @@ export PKG_INSTALL_ROOT="${ROOT}"
 
 _PKG_SESSION_START=${SECONDS}
 pkg_counters_reset
-pkg_banner "HyperSDK package test" "hypervisord · hyperctl · optional API"
+pkg_banner "Transiva package test" "hypervisord · hyperctl · optional API"
 
 if [[ -x ./bin/hypervisord ]]; then
   pkg_ok "bin/hypervisord present"

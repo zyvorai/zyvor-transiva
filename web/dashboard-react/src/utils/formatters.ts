@@ -1,7 +1,7 @@
 // Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-// Formatting utilities for HyperSDK
+// Formatting utilities for Transiva
 
 export function formatBytes(bytes: number): string {
   if (bytes === 0) return '0 B';

@@ -1,6 +1,6 @@
-# HyperSDK Docker Deployment
+# Transiva Docker Deployment
 
-Complete Docker and Docker Compose deployment for HyperSDK with monitoring stack.
+Complete Docker and Docker Compose deployment for Transiva with monitoring stack.
 
 ## Quick Start
 
@@ -49,7 +49,7 @@ docker-compose logs -f hypervisord
 
 Once deployed, services are available at:
 
-- **HyperSDK API**: http://localhost:8080
+- **Transiva API**: http://localhost:8080
 - **Metrics**: http://localhost:8081/metrics
 - **Prometheus**: http://localhost:9090
 - **Grafana**: http://localhost:3000 (username: admin, password: admin)
@@ -76,7 +76,7 @@ The Docker Compose stack includes:
 
 4. **grafana** - Dashboards and visualization
    - Port 3000
-   - Pre-configured with HyperSDK dashboards
+   - Pre-configured with Transiva dashboards
    - Connected to Prometheus data source
 
 ## Configuration
@@ -324,7 +324,7 @@ process_cpu_seconds_total
 1. Open Grafana: http://localhost:3000
 2. Login (admin/admin)
 3. Navigate to Dashboards
-4. Open "HyperSDK Overview" or "HyperSDK Jobs"
+4. Open "Transiva Overview" or "Transiva Jobs"
 
 ## Troubleshooting
 

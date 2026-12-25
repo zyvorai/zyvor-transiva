@@ -7,3 +7,4 @@ __pycache__/
 *.pyc
 .deploy-last
 website/static/docs/
+/hypervisord

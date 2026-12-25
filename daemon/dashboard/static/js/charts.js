@@ -1,7 +1,7 @@
 // Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-// HyperSDK Dashboard Charts - Lightweight Canvas-based Charting
+// Transiva Dashboard Charts - Lightweight Canvas-based Charting
 
 /**
  * Simple line chart implementation using HTML5 Canvas

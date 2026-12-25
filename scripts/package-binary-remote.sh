@@ -2,7 +2,7 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 # ============================================================================
-# package-binary-remote.sh — Build HyperSDK on a remote Linux host and tarball it
+# package-binary-remote.sh — Build Transiva on a remote Linux host and tarball it
 # ============================================================================
 # Minimal rsync, remote `npm` dashboard + `make build` (same as deploy-remote),
 # tarball Go binaries from build/ + embedded static-react for client handoff.
@@ -72,7 +72,7 @@ RSYNC_EXCLUDES=(
 # shellcheck source=lib/package-remote-ui.sh
 source "${SCRIPT_DIR}/lib/package-remote-ui.sh"
 
-pkg_remote_banner "HyperSDK" "${VERSION}" "${REMOTE}" "${ARCH}"
+pkg_remote_banner "Transiva" "${VERSION}" "${REMOTE}" "${ARCH}"
 
 if [[ "${HYPERSDK_REMOTE_SKIP_SSH_CHECK:-}" != "1" ]]; then
     pkg_remote_phase "Preflight"
@@ -147,4 +147,4 @@ if $FETCH; then
     (cd "${LOCAL_DIST}" && shasum -a 256 -c "${TARBALL}.sha256" 2>/dev/null || sha256sum -c "${TARBALL}.sha256") && pkg_ok "Checksum verified"
 fi
 
-pkg_remote_done "HyperSDK" "${REMOTE}:${REMOTE_TARBALL}" "${REMOTE}:${OUT_DIR}/${TARBALL}.sha256"
+pkg_remote_done "Transiva" "${REMOTE}:${REMOTE_TARBALL}" "${REMOTE}:${OUT_DIR}/${TARBALL}.sha256"

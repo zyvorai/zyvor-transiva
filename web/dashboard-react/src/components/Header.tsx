@@ -32,7 +32,7 @@ export const Header: React.FC<HeaderProps> = ({ onLogout }) => {
             fontWeight: '700',
             color: '#000',
           }}>
-            HyperSDK
+            Transiva
           </h1>
 
           {/* Navigation Menu */}
@@ -98,13 +98,6 @@ export const Header: React.FC<HeaderProps> = ({ onLogout }) => {
 
         {/* Right Side Actions */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <span style={{
-            fontSize: '12px',
-            color: '#6b7280',
-            fontWeight: '500',
-          }}>
-            Support: 1-800-HyperSDK
-          </span>
           {onLogout && (
             <button
               onClick={onLogout}

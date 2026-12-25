@@ -11,7 +11,7 @@ metadata:
     app.kubernetes.io/component: operator
 
 ---
-# ClusterRole with permissions for HyperSDK CRDs and resources
+# ClusterRole with permissions for Transiva CRDs and resources
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:

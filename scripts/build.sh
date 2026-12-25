@@ -267,7 +267,7 @@ EOF
 #!/bin/bash
 set -e
 
-echo "Installing HyperSDK..."
+echo "Installing Transiva..."
 
 # Create user
 if ! id -u transiva >/dev/null 2>&1; then
@@ -314,7 +314,7 @@ EOF
 
     # Create README for distribution
     cat > ${DIST_PATH}/INSTALL.txt <<EOF
-HyperSDK v${VERSION} - Installation Instructions
+Transiva v${VERSION} - Installation Instructions
 ================================================
 
 Directory Structure:

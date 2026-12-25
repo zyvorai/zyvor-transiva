@@ -1,7 +1,7 @@
 // Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-// Package dashboard provides a real-time web dashboard for HyperSDK
+// Package dashboard provides a real-time web dashboard for Transiva
 package dashboard
 
 import (

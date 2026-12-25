@@ -1,4 +1,4 @@
-# Docker Compose for HyperSDK Monitoring Stack
+# Docker Compose for Transiva Monitoring Stack
 # Includes Prometheus, Grafana, and Alertmanager
 
 version: '3.8'

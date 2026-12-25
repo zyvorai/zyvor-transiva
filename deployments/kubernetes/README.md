@@ -1,6 +1,6 @@
-# HyperSDK Kubernetes Deployment
+# Transiva Kubernetes Deployment
 
-Production-ready Kubernetes deployment for HyperSDK using Kustomize with environment-specific overlays.
+Production-ready Kubernetes deployment for Transiva using Kustomize with environment-specific overlays.
 
 ## Quick Start
 
@@ -311,7 +311,7 @@ The PrometheusRule includes alerts for:
 
 ### Current Limitations
 
-HyperSDK uses SQLite which is single-writer, limiting scaling:
+Transiva uses SQLite which is single-writer, limiting scaling:
 
 ```yaml
 spec:

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 /**
- * HyperSDK data models
+ * Transiva data models
  */
 
 export enum JobStatus {

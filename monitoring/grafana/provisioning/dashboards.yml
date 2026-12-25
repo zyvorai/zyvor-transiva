@@ -1,11 +1,11 @@
-# Grafana dashboard provisioning for HyperSDK
+# Grafana dashboard provisioning for Transiva
 
 apiVersion: 1
 
 providers:
-  - name: 'HyperSDK Dashboards'
+  - name: 'Transiva Dashboards'
     orgId: 1
-    folder: 'HyperSDK'
+    folder: 'Transiva'
     type: file
     disableDeletion: false
     updateIntervalSeconds: 30

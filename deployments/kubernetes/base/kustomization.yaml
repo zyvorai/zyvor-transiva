@@ -43,5 +43,5 @@ images:
 
 # Common annotations
 commonAnnotations:
-  description: "HyperSDK multi-cloud VM migration platform"
+  description: "Transiva multi-cloud VM migration platform"
   documentation: "https://github.com/zyvorai/transiva"

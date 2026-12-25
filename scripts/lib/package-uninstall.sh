@@ -13,7 +13,7 @@ else
   source "$(dirname "$0")/package-uninstall-lib.sh"
 fi
 
-PRODUCT="HyperSDK"
+PRODUCT="Transiva"
 BINARIES=(hypervisord)
 BINARIES_SUBPATH=(bin/hypervisord)
 PORTS=(5080)

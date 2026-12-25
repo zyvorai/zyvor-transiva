@@ -106,9 +106,9 @@ id h2kvm
 sudo journalctl -u h2kvm.service -f
 ```
 
-## Usage with HyperSDK
+## Usage with Transiva
 
-After installing the package, use with HyperSDK:
+After installing the package, use with Transiva:
 
 ### CLI
 

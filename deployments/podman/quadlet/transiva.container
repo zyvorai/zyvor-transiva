@@ -1,9 +1,9 @@
-# Podman Quadlet file for HyperSDK
+# Podman Quadlet file for Transiva
 # Place this file in /etc/containers/systemd/ or ~/.config/containers/systemd/
 # Then run: systemctl --user daemon-reload && systemctl --user start transiva
 
 [Unit]
-Description=HyperSDK VM Export Daemon
+Description=Transiva VM Export Daemon
 Documentation=https://github.com/zyvorai/zyvor-transiva
 After=network-online.target
 Wants=network-online.target

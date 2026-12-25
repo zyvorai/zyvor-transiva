@@ -42,7 +42,7 @@ jobs:
           cluster_name: dr-drill-test
           kubectl_version: v1.29.0
 
-      - name: Install HyperSDK
+      - name: Install Transiva
         run: |
           helm install transiva deployments/helm/transiva \
             --namespace transiva --create-namespace \
@@ -274,7 +274,7 @@ jobs:
 
           ## Executive Summary
 
-          This report summarizes the results of the monthly disaster recovery drill for HyperSDK.
+          This report summarizes the results of the monthly disaster recovery drill for Transiva.
 
           ## Test Results
 

@@ -1,7 +1,7 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 # shellcheck shell=bash
-# Assemble HyperSDK user tarball (shared by remote pack and GitHub release).
+# Assemble Transiva user tarball (shared by remote pack and GitHub release).
 #
 # Usage: package_transiva_client_bundle STAGE BUILD_DIR VERSION
 
@@ -49,11 +49,11 @@ ENV_EOF
     chmod +x "${stage}/install.sh" "${stage}/install-client-deps.sh" "${stage}/test-package.sh" \
         "${stage}/install-everything.sh" "${stage}/uninstall.sh"
     chmod +x "${lib}/write-user-help.sh"
-    "${lib}/write-user-help.sh" "${stage}" "HyperSDK" platform
+    "${lib}/write-user-help.sh" "${stage}" "Transiva" platform
     cp "${lib}/START_HERE.txt" "${stage}/"
 
     cat > "${stage}/.package-lib/product.meta" <<'META'
-PRODUCT_NAME=HyperSDK
+PRODUCT_NAME=Transiva
 ACCESS_SCHEME=https
 ACCESS_PORT=5080
 ACCESS_PATH=/web/dashboard/
@@ -64,7 +64,7 @@ FINISH_EXTRA_3=
 META
 
     cat > "${stage}/QUICKSTART.txt" <<'QEOF'
-HyperSDK — 5-minute install
+Transiva — 5-minute install
 ============================
 
 1. tar xzf transiva-*-linux-amd64.tar.gz && cd transiva-*-linux-amd64
@@ -77,7 +77,7 @@ HyperSDK — 5-minute install
 
 More: README.txt
 
-Packaged by Zyvor — zyvor.dev · HyperSDK · © 2026
+Packaged by Zyvor — zyvor.dev · Transiva · © 2026
 QEOF
 
     if [[ -f "${build_dir}/scripts/zyvor-branding/ZYVOR_INSTALL.txt" ]]; then
@@ -88,7 +88,7 @@ QEOF
     "${lib}/copy-zyvor-legal-to-bundle.sh" "${stage}" "${build_dir}" --with-accept
 
     cat > "${stage}/README.txt" <<README_EOF
-HyperSDK ${version} — Linux amd64 client bundle
+Transiva ${version} — Linux amd64 client bundle
 ================================================
 
 START: cat START_HERE.txt  |  full help: cat HELP.txt
@@ -128,7 +128,7 @@ README_EOF
     "${lib}/verify-bundle-script-paths.sh" "${stage}" || return 1
 
     chmod +x "${lib}/finalize-user-bundle.sh"
-    "${lib}/finalize-user-bundle.sh" "${stage}" "${build_dir}" "HyperSDK" "${version}" || return 1
+    "${lib}/finalize-user-bundle.sh" "${stage}" "${build_dir}" "Transiva" "${version}" || return 1
 
     echo "User bundle OK"
 }

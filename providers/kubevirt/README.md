@@ -2,7 +2,7 @@
 
 ## Overview
 
-The KubeVirt provider enables HyperSDK to manage virtual machines running on Kubernetes with KubeVirt.
+The KubeVirt provider enables Transiva to manage virtual machines running on Kubernetes with KubeVirt.
 
 ## Current Status
 
@@ -177,7 +177,7 @@ Estimated implementation timeline once dependencies are resolved:
 
 ## Contributing
 
-The KubeVirt provider is part of HyperSDK v2.1.0 roadmap. For questions or contributions, please see the main project documentation.
+The KubeVirt provider is part of Transiva v2.1.0 roadmap. For questions or contributions, please see the main project documentation.
 
 ## References
 
@@ -188,6 +188,6 @@ The KubeVirt provider is part of HyperSDK v2.1.0 roadmap. For questions or contr
 
 ---
 
-*KubeVirt Provider - HyperSDK v2.1.0*
+*KubeVirt Provider - Transiva v2.1.0*
 *Status: Development - Stub Implementation*
 *Last Updated: 2026-02-04*

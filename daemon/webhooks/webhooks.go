@@ -150,7 +150,7 @@ func (m *Manager) deliverWebhook(ctx context.Context, webhook Webhook, payload P
 
 	// Set headers
 	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("User-Agent", "HyperSDK-Webhook/1.0")
+	req.Header.Set("User-Agent", "Transiva-Webhook/1.0")
 	for key, value := range webhook.Headers {
 		req.Header.Set(key, value)
 	}

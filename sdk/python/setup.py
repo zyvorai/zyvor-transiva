@@ -12,7 +12,7 @@ setup(
     version="1.0.0",
     author="ZyvorAI Labs Private Limited",
     author_email="info@zyvor.dev",
-    description="Python client library for HyperSDK VM migration platform",
+    description="Python client library for Transiva VM migration platform",
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/transiva/transiva",

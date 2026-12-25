@@ -5,7 +5,7 @@
 /**
  * Carbon-Aware Backup Example
  *
- * Demonstrates how to use HyperSDK's carbon-aware features to reduce the
+ * Demonstrates how to use Transiva's carbon-aware features to reduce the
  * carbon footprint of VM backups by 30-50%.
  *
  * Features:
@@ -16,7 +16,7 @@
  * - List available carbon zones
  */
 
-import { HyperSDK, JobDefinition } from '../src';
+import { Transiva, JobDefinition } from '../src';
 
 // Configuration
 const DAEMON_URL = 'http://localhost:8080';
@@ -25,7 +25,7 @@ const THRESHOLD = 200.0; // gCO2/kWh - good/moderate boundary
 
 async function main() {
   // Initialize client
-  const client = new HyperSDK(DAEMON_URL);
+  const client = new Transiva(DAEMON_URL);
 
   console.log('🌿 Carbon-Aware Backup Example');
   console.log('='.repeat(60));
@@ -273,7 +273,7 @@ async function printZoneComparison() {
   console.log('Zone Comparison Example:');
   console.log();
 
-  const client = new HyperSDK(DAEMON_URL);
+  const client = new Transiva(DAEMON_URL);
   const zonesToCheck = ['US-CAL-CISO', 'DE', 'SE'];
 
   console.log(`${'Zone'.padEnd(15)} ${'Intensity'.padEnd(15)} ${'Quality'.padEnd(12)} ${'Renewable'.padEnd(12)}`);

@@ -4,7 +4,7 @@
 """
 Carbon-Aware Backup Example
 
-Demonstrates how to use HyperSDK's carbon-aware features to reduce the
+Demonstrates how to use Transiva's carbon-aware features to reduce the
 carbon footprint of VM backups by 30-50%.
 
 Features:
@@ -16,7 +16,7 @@ Features:
 """
 
 from datetime import datetime, timedelta
-from transiva import HyperSDK, JobDefinition
+from transiva import Transiva, JobDefinition
 
 # Configuration
 DAEMON_URL = "http://localhost:8080"
@@ -27,7 +27,7 @@ THRESHOLD = 200.0  # gCO2/kWh - good/moderate boundary
 def main():
     """Main example workflow."""
     # Initialize client
-    client = HyperSDK(DAEMON_URL)
+    client = Transiva(DAEMON_URL)
 
     print("🌿 Carbon-Aware Backup Example")
     print("=" * 60)
@@ -250,7 +250,7 @@ def print_zone_comparison():
     print("Zone Comparison Example:")
     print()
 
-    client = HyperSDK(DAEMON_URL)
+    client = Transiva(DAEMON_URL)
     zones_to_check = ["US-CAL-CISO", "DE", "SE"]
 
     print(f"{'Zone':<15} {'Intensity':<15} {'Quality':<12} {'Renewable':<12}")
