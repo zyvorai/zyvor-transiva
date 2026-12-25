@@ -120,6 +120,19 @@ func TestNewQueueInvalidMaxWorkers(t *testing.T) {
 	}
 }
 
+// waitForDequeue waits until the workers have taken every queued job. A fixed
+// sleep races with the workers' 100ms idle poll and left a blocker queued on a
+// busy runner.
+func waitForDequeue(t *testing.T, q *Queue) {
+	t.Helper()
+	for deadline := time.Now().Add(5 * time.Second); q.Size() > 0; {
+		if time.Now().After(deadline) {
+			t.Fatalf("workers did not pick up the blocker jobs, %d still queued", q.Size())
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+}
+
 func TestEnqueue(t *testing.T) {
 	handler := func(ctx context.Context, job *Job) error {
 		<-ctx.Done()
@@ -142,7 +155,7 @@ func TestEnqueue(t *testing.T) {
 	for i := 0; i < config.MaxWorkers; i++ {
 		_ = queue.Enqueue(&Job{ID: fmt.Sprintf("blocker-%d", i), Priority: PriorityLow})
 	}
-	time.Sleep(100 * time.Millisecond) // Let workers pick up blocker jobs
+	waitForDequeue(t, queue)
 
 	job := &Job{
 		ID:       "test-1",
@@ -254,7 +267,7 @@ func TestDequeue(t *testing.T) {
 	for i := 0; i < config.MaxWorkers; i++ {
 		_ = queue.Enqueue(&Job{ID: fmt.Sprintf("blocker-%d", i), Priority: PriorityLow})
 	}
-	time.Sleep(100 * time.Millisecond) // Let workers pick up blocker jobs
+	waitForDequeue(t, queue)
 
 	job := &Job{
 		ID:       "test-1",
@@ -310,7 +323,7 @@ func TestPriorityOrdering(t *testing.T) {
 	for i := 0; i < config.MaxWorkers; i++ {
 		_ = queue.Enqueue(&Job{ID: fmt.Sprintf("blocker-%d", i), Priority: PriorityLow})
 	}
-	time.Sleep(200 * time.Millisecond) // Let workers pick up blocker jobs
+	waitForDequeue(t, queue)
 
 	// Now enqueue jobs with different priorities
 	jobs := []*Job{
@@ -360,7 +373,7 @@ func TestFIFOWithinPriority(t *testing.T) {
 	for i := 0; i < config.MaxWorkers; i++ {
 		_ = queue.Enqueue(&Job{ID: fmt.Sprintf("blocker-%d", i), Priority: PriorityLow})
 	}
-	time.Sleep(200 * time.Millisecond) // Let workers pick up blocker jobs
+	waitForDequeue(t, queue)
 
 	// Enqueue jobs with same priority
 	for i := 0; i < 5; i++ {
@@ -565,7 +578,7 @@ func TestIsEmpty(t *testing.T) {
 	for i := 0; i < config.MaxWorkers; i++ {
 		_ = queue.Enqueue(&Job{ID: fmt.Sprintf("blocker-%d", i), Priority: PriorityLow})
 	}
-	time.Sleep(100 * time.Millisecond) // Let workers pick up blocker jobs
+	waitForDequeue(t, queue)
 
 	_ = queue.Enqueue(&Job{ID: "test", Priority: PriorityNormal})
 
@@ -599,7 +612,7 @@ func TestIsFull(t *testing.T) {
 	for i := 0; i < config.MaxWorkers; i++ {
 		_ = queue.Enqueue(&Job{ID: fmt.Sprintf("blocker-%d", i), Priority: PriorityLow})
 	}
-	time.Sleep(100 * time.Millisecond) // Let workers pick up blocker jobs
+	waitForDequeue(t, queue)
 
 	// Now fill the queue
 	for i := 0; i < 5; i++ {

@@ -11,6 +11,11 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  # Only PR runs supersede each other; main and tag runs are never cancelled.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   REGISTRY: ghcr.io
   IMAGE_PREFIX: ghcr.io/${{ github.repository_owner }}

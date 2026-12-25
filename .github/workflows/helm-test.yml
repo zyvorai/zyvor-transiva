@@ -12,6 +12,11 @@ on:
       - 'deployments/helm/**'
       - '.github/workflows/helm-test.yml'
 
+concurrency:
+  # Only PR runs supersede each other; main and tag runs are never cancelled.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   lint-and-template:
     name: Lint and Template Tests
