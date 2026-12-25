@@ -1,6 +1,6 @@
 # Transiva Helm Chart Examples
 
-Use these with the local chart and your own image: no chart is published yet and the v0.2.0 image cannot start. See [the chart README](../README.md#before-you-install).
+Use these with the local chart or the published one. See [the chart README](../README.md#before-you-install).
 
 This directory contains example values files for different deployment scenarios.
 

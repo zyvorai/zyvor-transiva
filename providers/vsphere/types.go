@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	defaultDirPerm   = 0755
+	defaultDirPerm   = 0750
 	leaseWaitTimeout = 5 * time.Minute
 	downloadTimeout  = 2 * time.Hour
 )

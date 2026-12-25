@@ -4,7 +4,7 @@ Official Helm chart for deploying Transiva to Kubernetes.
 
 ## Before you install
 
-No chart has been published yet, and the v0.2.0 daemon image cannot start. Until a newer release is out, install from this repository with an image you build yourself (see [the deployment notes](../../README.md#build-the-image)) and push to a registry your cluster can reach:
+The chart is published at `oci://ghcr.io/zyvorai/charts/transiva` from 0.2.1. The v0.2.0 daemon image cannot start. To run code newer than the latest release, install from this repository with an image you build yourself (see [the deployment notes](../../README.md#build-the-image)) and push to a registry your cluster can reach:
 
 ```bash
 helm install transiva ./deployments/helm/transiva \
@@ -46,7 +46,7 @@ monitoring:
 
 Prometheus sends the key as `Authorization: Bearer <key>`. There is no read-only key: whoever can read that Secret can use the whole API. With `networkPolicy.enabled=true`, add an ingress rule that lets Prometheus reach port 8080.
 
-Releases after v0.2.0 are set up to publish the chart to `oci://ghcr.io/zyvorai/charts/transiva`. The `oci://` commands below apply from then on.
+The `oci://` commands below use the published chart.
 
 ## Introduction
 
