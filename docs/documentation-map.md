@@ -24,8 +24,3 @@ Every page in this repository's `docs/` folder. Back to the [README](../README.m
 | [social/README.md](social/README.md) | How the social images are built |
 | [LICENSE_HEADERS.md](LICENSE_HEADERS.md) | Licence header convention |
 | [legal/README.md](legal/README.md) | Legal and trademark notices |
-
-## Published site pages
-
-The `docs/` folder is also published as a static site: `index.html`, `getting-started.html`,
-`installation-guide.html` and `zyvor-enterprise.html`.
