@@ -4,7 +4,7 @@ Transiva's social images.
 
 | File | What it is |
 |---|---|
-| `transiva-social-preview.html` / `.png` | 1280×640: README header, website social card and GitHub Social preview |
+| `transiva-social-preview.html` / `.png` | 1280×640: website social card and GitHub Social preview |
 | `transiva-hero-dark.html` / `.jpg` | 2400×1260 dark illustration |
 | `transiva-social-card.html` / `.jpg` | 1600×900 (16:9) LinkedIn / X card (five-step story) |
 | `zyvor-mark-blue.svg` | the Zyvor "Z" mark in blue, used by the cards (`zyvor-logo.svg` is the original orange brand file) |

@@ -39,3 +39,17 @@ Social assets: [docs/social/](social/).
 | [netevd](https://github.com/zyvorai/zyvor-netevd) | Real-time network event tracking |
 
 [Browse all Zyvor projects →](https://zyvor.dev/about?utm_source=github&utm_medium=transiva&utm_campaign=readme_footer#support-open-source)
+
+---
+
+## Works alongside
+
+| Product | Role next to Transiva |
+|---|---|
+| **Transiva** | Discover and export VMs from vSphere and Nutanix AHV, as jobs |
+| **[Scout](https://github.com/zyvorai/scout)** | Pairs with Transiva before export: read-only readiness scoring and migration-wave planning |
+| **[h2kvm](https://github.com/zyvorai/zyvor-h2kvm)** | Converts Transiva's exported artifacts to QCOW2 and deploys them |
+| **[GuestKit](https://github.com/zyvorai/zyvor-guestkit)** | Inspects and repairs the converted guests |
+| **[Zorvia](https://github.com/zyvorai/zyvor-zorvia)** | Source-available KubeVirt platform to operate the workloads on |
+
+→ [zyvor.dev](https://zyvor.dev)

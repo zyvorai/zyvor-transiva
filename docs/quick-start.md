@@ -18,7 +18,7 @@ make build
 
 This writes `build/transivaexport` and `build/transivad`, plus the same programs under their legacy names `build/hyperexport` and `build/hypervisord`.
 
-Release note: the v0.2.0 daemon container image does not start and no Helm chart has been published for it. Build from source until a newer release is out.
+Release note: the v0.2.0 daemon container image does not start. Use a later release, or build from source.
 
 ## Export from VMware vSphere
 
@@ -52,7 +52,7 @@ Full walkthrough: **[nutanix.md](nutanix.md)**.
 
 ## Daemon, REST API and dashboard
 
-Run the daemon from the repository root, so it finds the dashboard files. It listens on `localhost:8080` unless you pass `--addr` or set `DAEMON_ADDR`.
+The daemon listens on `localhost:8080` unless you pass `--addr` or set `DAEMON_ADDR`.
 
 ```bash
 export TRANSIVA_API_KEY="$(openssl rand -hex 24)"

@@ -12,25 +12,25 @@
     background: #f5f5f7; color: #1d1d1f; text-align: center;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    display: flex; flex-direction: column; align-items: center; padding-top: 72px;
   }
-  svg { width: 80px; height: 80px; margin-bottom: 28px; }
-  h1 { font-size: 104px; line-height: 1.05; font-weight: 600; letter-spacing: -0.028em; }
-  h2 { font-size: 42px; line-height: 1.2; font-weight: 600; letter-spacing: -0.012em; margin-top: 18px; }
-  p { font-size: 27px; line-height: 1.4; color: #6e6e73; margin-top: 16px; }
-  footer { position: absolute; left: 0; right: 0; bottom: 44px; font-size: 20px; color: #86868b; }
+  .mark { width: 112px; height: 112px; }
+  h1 { font-size: 132px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; margin-top: 30px; }
+  h2 { font-size: 52px; line-height: 1.2; font-weight: 600; letter-spacing: -0.015em; margin-top: 30px; }
+  p { font-size: 34px; line-height: 1.3; color: #515154; margin-top: 16px; }
+  footer { position: absolute; left: 0; right: 0; bottom: 36px; font-size: 24px; color: #6e6e73; }
 </style>
 </head>
 <body>
   <!-- Zyvor mark, same drawing as daemon/dashboard/static-react/zyvor-mark.svg -->
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 92 92" aria-label="Zyvor">
+  <svg class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="4 4 92 92" aria-label="Zyvor">
     <rect x="4" y="4" width="92" height="92" rx="22" fill="#0B0F1A"/>
     <path d="M26 28H74V40L46 60H74V72H26V60L54 40H26Z" fill="#FFFFFF"/>
     <rect x="64" y="22" width="12" height="12" rx="3" fill="#FF6A1A"/>
   </svg>
   <h1>Transiva</h1>
-  <h2>Export virtual machines as a job.</h2>
-  <p>From VMware vSphere and Nutanix AHV. CLI, REST API and web dashboard.</p>
+  <h2>Export virtual machines as jobs.</h2>
+  <p>From VMware vSphere and Nutanix AHV.</p>
   <footer>Source-available · github.com/zyvorai/zyvor-transiva</footer>
 </body>
 </html>
