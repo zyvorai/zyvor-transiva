@@ -276,7 +276,7 @@ jobs:
     - name: Download Linux amd64 binary
       run: |
         VERSION=${GITHUB_REF#refs/tags/v}
-        wget https://github.com/zyvorai/transiva/releases/download/v${VERSION}/hypervisord-linux-amd64
+        wget https://github.com/zyvorai/zyvor-transiva/releases/download/v${VERSION}/hypervisord-linux-amd64
         chmod +x hypervisord-linux-amd64
         ./hypervisord-linux-amd64 --version || true
         file hypervisord-linux-amd64

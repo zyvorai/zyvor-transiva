@@ -278,5 +278,4 @@ Zyvor Production Licence v2.0 (same as Transiva). See the repository LICENSE.
 
 ## Support
 
-- Documentation: [../../DEPLOYMENT.md](../../DEPLOYMENT.md)
-- Issues: https://github.com/your-org/transiva/issues
+- Issues: https://github.com/zyvorai/zyvor-transiva/issues

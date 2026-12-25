@@ -1,5 +1,7 @@
 # Transiva Helm Chart Examples
 
+Use these with the local chart and your own image: no chart is published yet and the v0.2.0 image cannot start. See [the chart README](../README.md#before-you-install).
+
 This directory contains example values files for different deployment scenarios.
 
 ## Available Examples
@@ -42,7 +44,6 @@ helm install transiva oci://ghcr.io/zyvorai/charts/transiva \
   -n transiva
 ```
 
-**Documentation**: See [../../../OPENSHIFT.md](../../../OPENSHIFT.md) for complete OpenShift deployment guide.
 
 **Accessing the Application**:
 
@@ -59,7 +60,6 @@ firefox https://$ROUTE_URL
 oc port-forward svc/transiva 8080:8080 -n transiva
 ```
 
-See [Accessing the Web Server](../../../OPENSHIFT.md#accessing-the-web-server) for all access methods.
 
 ## Creating Custom Values
 

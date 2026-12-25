@@ -393,7 +393,6 @@ spec:
     maxDelayHours: 4.0        # Max delay window
 ```
 
-See [Carbon-Aware Quick Start](../docs/CARBON_AWARE_QUICK_START.md) for details.
 
 ### With Incremental Backups
 
@@ -441,7 +440,7 @@ Transiva v2.1 introduces Kubernetes operator. No changes to existing workflows.
 
 - **Documentation**: [Complete guides](../docs/)
 - **Examples**: [More examples](examples/)
-- **Issues**: [GitHub Issues](https://github.com/zyvorai/transiva/issues)
+- **Issues**: [GitHub Issues](https://github.com/zyvorai/zyvor-transiva/issues)
 
 ---
 

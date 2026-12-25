@@ -9,8 +9,10 @@ Official client libraries for the Transiva VM migration and export platform.
 Full-featured Python client with type hints and async support.
 
 **Installation:**
+The SDK is not published to a package registry; install it from this repository.
+
 ```bash
-pip install transiva
+pip install ./sdk/python
 ```
 
 **Quick Start:**
@@ -38,8 +40,11 @@ job_id = client.submit_job(JobDefinition(
 Modern TypeScript client with full type definitions.
 
 **Installation:**
+The SDK is not published to a package registry; install it from this repository.
+
 ```bash
-npm install @transiva/client
+(cd sdk/typescript && npm install && npm run build)
+npm install ./sdk/typescript   # from your project, using the path to this checkout
 ```
 
 **Quick Start:**
@@ -261,8 +266,8 @@ We welcome contributions! To add support for a new language:
 
 ## Support
 
-- **Issues**: https://github.com/zyvorai/transiva/issues
-- **Documentation**: https://github.com/zyvorai/transiva
+- **Issues**: https://github.com/zyvorai/zyvor-transiva/issues
+- **Documentation**: https://github.com/zyvorai/zyvor-transiva
 - **OpenAPI Spec**: [openapi.yaml](../openapi.yaml)
 
 ## License

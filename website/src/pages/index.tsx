@@ -48,9 +48,9 @@ function Hero() {
         </Btn>
       </Actions>
       <Terminal
-        title="hyperexport · Nutanix"
+        title="transivaexport · Nutanix"
         lines={[
-          {kind: 'cmd', text: 'hyperexport --provider nutanix -vm web-prod-01 \\'},
+          {kind: 'cmd', text: 'transivaexport --provider nutanix -vm web-prod-01 \\'},
           {kind: 'out', text: '  -resolve-containers \\'},
           {kind: 'out', text: '  -mounts default-container:/mnt/nutanix/default'},
           {kind: 'dim', text: '[*] negotiating the Prism v4 API version'},
@@ -76,7 +76,7 @@ function Why() {
             Getting out should be <Grad>a job, not a project.</Grad>
           </>
         }
-        lede="Every hypervisor renewal buries your VMs deeper in someone else's proprietary API. Getting out usually means a spreadsheet, a maintenance window, and a pile of one-off ovftool invocations that fail mid-transfer."
+        lede="Every hypervisor renewal buries your VMs deeper in someone else's proprietary API. Getting out usually means a spreadsheet, a maintenance window, and a pile of one-off ovftool invocations that start over when a transfer fails."
       />
       <div className="zv-two" style={{textAlign: 'left'}}>
         <div>
@@ -84,7 +84,7 @@ function Why() {
           <List
             items={[
               'One CLI and job model for both vSphere and Nutanix AHV.',
-              'Resumable exports through a REST daemon.',
+              'Export jobs through a REST daemon, with retried downloads.',
               'Offline artifacts: the source VM stays untouched until cutover.',
             ]}
           />
@@ -113,9 +113,9 @@ function Capabilities() {
       />
       <Bento
         tiles={[
-          {title: 'vSphere and Nutanix AHV', body: 'Discover, inventory and export from both through the same CLI, jobs and output layout.', to: 'https://github.com/zyvorai/zyvor-transiva', variant: 'dark', more: 'Source on GitHub ›'},
-          {title: 'CLI, REST and dashboard', body: 'hyperexport for interactive runs, a daemon with a REST API for fleet jobs, and a web dashboard.', to: 'https://github.com/zyvorai/zyvor-transiva#60-second-quick-start', variant: 'blue', more: 'Quick start ›'},
-          {title: 'Offline artifacts', body: 'A qcow2 plus artifact-manifest.json. The source VM is never modified.', to: '/docs/nutanix', more: 'Nutanix guide ›'},
+          {title: 'vSphere and Nutanix AHV', body: 'Discover, inventory and export from both through the same CLI and daemon.', to: 'https://github.com/zyvorai/zyvor-transiva', variant: 'dark', more: 'Source on GitHub ›'},
+          {title: 'CLI, REST and dashboard', body: 'transivaexport for interactive runs, a daemon with a REST API for fleet jobs, and a web dashboard.', to: 'https://github.com/zyvorai/zyvor-transiva#60-second-quick-start', variant: 'blue', more: 'Quick start ›'},
+          {title: 'Offline artifacts', body: 'Exported disks and a manifest, ready for conversion. The source VM stays untouched.', to: '/docs/nutanix', more: 'Nutanix guide ›'},
           {title: 'Hand-off to h2kvm', body: 'h2kvm repairs the guest offline, converts it and lands it on KVM, KubeVirt, Kairon or Machina.', to: 'https://github.com/zyvorai/zyvor-h2kvm', more: 'About h2kvm ›'},
         ]}
       />
@@ -137,7 +137,7 @@ function Flow() {
       <Steps
         steps={[
           {title: '1 · Discover', body: 'Inventory VMs, disks and storage containers from vSphere or Prism.'},
-          {title: '2 · Export', body: 'Pick the disk up (vSphere API, or NFS for Nutanix) and write a qcow2 and a manifest.'},
+          {title: '2 · Export', body: 'Download through the vSphere API, or convert NFS-mounted Nutanix disks to qcow2.'},
           {title: '3 · Hand off', body: 'h2kvm repairs and converts the artifact offline.'},
           {title: '4 · Land', body: 'Boot it on KVM or KubeVirt, or hand it to Kairon or Machina.'},
         ]}
@@ -230,7 +230,7 @@ function Open() {
             Zyvor Production Licence v2.0. <Grad>No phone-home.</Grad>
           </>
         }
-        lede="No agent in the guest. Source, Docker and RPM packaging. Two source hypervisors, CLI and REST; a commercial license is required for production use."
+        lede="No agent in the guest. Source, Dockerfiles and RPM packaging. Two source hypervisors, CLI and REST; a commercial license is required for production use."
       />
       <Actions>
         <Btn to="https://zyvor.dev/pricing">See pricing</Btn>

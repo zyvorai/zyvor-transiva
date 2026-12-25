@@ -26,8 +26,8 @@ flowchart LR
 | Stage | Tool | What it does |
 |---|---|---|
 | **Export** | **transiva** *(this repo)* | Discover via provider API, export disks + metadata |
-| Convert | [h2kvm](https://github.com/zyvorai/h2kvm) | Rewrite to QCOW2 offline, fix drivers before first boot |
-| Assure | [GuestKit](https://github.com/zyvorai/guestkit) | Offline doctor score + Passport before power-on |
+| Convert | [h2kvm](https://github.com/zyvorai/zyvor-h2kvm) | Rewrite to QCOW2 offline, fix drivers before first boot |
+| Assure | [GuestKit](https://github.com/zyvorai/zyvor-guestkit) | Offline doctor score + Passport before power-on |
 | Host | [Machina](https://zyvor.dev/machina?utm_source=github&utm_medium=transiva&utm_campaign=readme_suite) | Bare-metal KVM / libvirt on the hypervisor host |
 | Operate | [Zeus OS](https://zyvor.dev/zeus-os?utm_source=github&utm_medium=transiva&utm_campaign=readme_suite) | VMs + containers — KubeVirt lifecycle, GPU, multi-cluster |
 

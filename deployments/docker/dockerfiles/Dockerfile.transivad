@@ -51,7 +51,7 @@ FROM registry.fedoraproject.org/fedora-minimal:43
 LABEL maintainer="Zyvor AI Labs"
 LABEL org.opencontainers.image.title="Transiva transivad"
 LABEL org.opencontainers.image.description="Transiva VM export daemon with REST API"
-LABEL org.opencontainers.image.source="https://github.com/zyvorai/transiva"
+LABEL org.opencontainers.image.source="https://github.com/zyvorai/zyvor-transiva"
 LABEL org.opencontainers.image.base.name="registry.fedoraproject.org/fedora-minimal:43"
 
 # Install runtime dependencies

@@ -88,9 +88,9 @@ Version:   {{ .Chart.AppVersion }}
 
 📚 Documentation:
 
-  Homepage:    https://github.com/ssahani/transiva
-  Quick Start: https://github.com/ssahani/transiva/blob/main/docs/CARBON_AWARE_QUICK_START.md
-  Examples:    https://github.com/ssahani/transiva/tree/main/deploy/examples
+  Homepage:    https://github.com/zyvorai/zyvor-transiva
+  Quick Start: https://github.com/zyvorai/zyvor-transiva/blob/main/docs/CARBON_AWARE_QUICK_START.md
+  Examples:    https://github.com/zyvorai/zyvor-transiva/tree/main/deploy/examples
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

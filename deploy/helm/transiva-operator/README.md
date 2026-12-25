@@ -38,8 +38,8 @@ helm install transiva-operator transiva/transiva-operator \
 
 ```bash
 # Clone repository
-git clone https://github.com/zyvorai/transiva.git
-cd transiva/deploy/helm
+git clone https://github.com/zyvorai/zyvor-transiva.git
+cd zyvor-transiva/deploy/helm
 
 # Install chart
 helm install transiva-operator ./transiva-operator \
@@ -386,9 +386,9 @@ helm repo index .
 
 ## Support
 
-- **Documentation**: [https://github.com/zyvorai/transiva/tree/main/docs](https://github.com/zyvorai/transiva/tree/main/docs)
-- **Examples**: [https://github.com/zyvorai/transiva/tree/main/deploy/examples](https://github.com/zyvorai/transiva/tree/main/deploy/examples)
-- **Issues**: [https://github.com/zyvorai/transiva/issues](https://github.com/zyvorai/transiva/issues)
+- **Documentation**: [https://github.com/zyvorai/zyvor-transiva/tree/main/docs](https://github.com/zyvorai/zyvor-transiva/tree/main/docs)
+- **Examples**: [https://github.com/zyvorai/zyvor-transiva/tree/main/deploy/examples](https://github.com/zyvorai/zyvor-transiva/tree/main/deploy/examples)
+- **Issues**: [https://github.com/zyvorai/zyvor-transiva/issues](https://github.com/zyvorai/zyvor-transiva/issues)
 
 ## License
 

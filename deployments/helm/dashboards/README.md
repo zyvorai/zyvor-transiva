@@ -233,11 +233,6 @@ The cost dashboard provides estimates based on resource **requests**, not actual
 4. **Combine with logs** using Loki for complete observability
 5. **Enable dashboard versioning** in Grafana settings
 
-## Related Documentation
-
-- [OBSERVABILITY.md](../OBSERVABILITY.md) - Complete observability setup guide
-- [COST-OPTIMIZATION.md](../COST-OPTIMIZATION.md) - Cost reduction strategies
-- [OPERATIONS-RUNBOOK.md](../OPERATIONS-RUNBOOK.md) - Daily operations procedures
 
 ## Support
 

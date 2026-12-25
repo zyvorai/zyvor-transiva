@@ -370,6 +370,5 @@ After modifying `h2kvm-daemon.spec`:
 ## See Also
 
 - [systemd/README.md](../../systemd/README.md) - Systemd deployment guide
-- [SYSTEMD_DAEMON_INTEGRATION.md](../../SYSTEMD_DAEMON_INTEGRATION.md) - Integration architecture
 - [RPM Packaging Guide](https://rpm-packaging-guide.github.io/) - Official RPM docs
 - [Fedora Packaging Guidelines](https://docs.fedoraproject.org/en-US/packaging-guidelines/)

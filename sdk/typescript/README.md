@@ -20,8 +20,12 @@ TypeScript/JavaScript client library for the Transiva VM migration and export pl
 
 ## Installation
 
+The SDK is not published to a package registry; install it from this repository.
+
 ```bash
-npm install @transiva/client
+git clone https://github.com/zyvorai/zyvor-transiva.git
+(cd zyvor-transiva/sdk/typescript && npm install && npm run build)
+npm install ./zyvor-transiva/sdk/typescript
 ```
 
 Or with yarn:
@@ -624,5 +628,5 @@ Please contact sales@zyvor.dev before sending a contribution; contributions are 
 Zyvor Production Licence v2.0 (LicenseRef-Zyvor-Production-2.0). See the repository LICENSE. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0.
 ## Support
 
-- **Issues**: https://github.com/zyvorai/transiva/issues
-- **Documentation**: https://github.com/zyvorai/transiva
+- **Issues**: https://github.com/zyvorai/zyvor-transiva/issues
+- **Documentation**: https://github.com/zyvorai/zyvor-transiva

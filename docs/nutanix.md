@@ -1,6 +1,6 @@
 # Nutanix AHV Migration Guide
 
-Transiva supports **Nutanix AHV** VM discovery and **offline NFS pickup export** for migration to KVM via [h2kvm](https://github.com/zyvorai/h2kvm).
+Transiva supports **Nutanix AHV** VM discovery and **offline NFS pickup export** for migration to KVM via [h2kvm](https://github.com/zyvorai/zyvor-h2kvm).
 
 ## Overview
 
@@ -22,7 +22,7 @@ Nutanix export is **not** a live API pull of disk bytes. You mount storage conta
 
 ## Configuration
 
-Copy `config.example.yaml` → `config.yaml` and configure the `nutanix` section, or use environment variables:
+Use environment variables, or (for the daemon) a `nutanix` section in the file you pass with `--config`. `transivaexport` reads environment variables only, and a daemon started with `--config` does not read the `NUTANIX_*` variables.
 
 | Variable | Description |
 |----------|-------------|
@@ -52,60 +52,41 @@ nutanix:
   enabled: true
 ```
 
-## CLI Workflows
+## CLI workflows
+
+`transivaexport` reads `NUTANIX_HOST`, `NUTANIX_USERNAME` and `NUTANIX_PASSWORD` from the environment. Build it with `make build` ([quick start](quick-start.md)).
 
 ### Discovery
 
 ```bash
-# Via hyperctl (daemon must be running)
-hyperctl list --provider nutanix --server prism.example.com --user admin --pass 'xxx'
-
-# VM details
-hyperctl info --provider nutanix --vm web-prod-01 --server prism.example.com --user admin --pass 'xxx'
-
-# Standalone pickup plan
-go run ./cmd/nutanix-pickup \
-  --prism prism.example.com --user admin --pass 'xxx' \
+# Standalone listing and pickup plan
+go run ./cmd/nutanix-pickup --prism prism.example.com --user admin --pass 'xxx'
+go run ./cmd/nutanix-pickup --prism prism.example.com --user admin --pass 'xxx' \
   --format pickup-plan --resolve-containers --out plan.json
 ```
 
-### Export (sync)
+### Export
 
 ```bash
-hyperctl export --provider nutanix \
-  --vm web-prod-01 \
-  --output /var/lib/transiva/nutanix \
-  --mounts 'default-container-12345:/mnt/nutanix/default' \
-  --resolve-containers
-
-hyperexport --provider nutanix \
+./build/transivaexport --provider nutanix \
   -vm web-prod-01 \
   -output /var/lib/transiva/nutanix \
-  -mounts 'default-container-12345:/mnt/nutanix/default'
-```
-
-### Export (async job queue)
-
-```bash
-hyperctl submit --provider nutanix \
-  --vm web-prod-01 \
-  --output /var/lib/transiva/nutanix \
-  --mounts 'default-container-12345:/mnt/nutanix/default' \
-  --resolve-containers --pipeline
-
-hyperctl query -status running
+  -mounts 'default-container-12345:/mnt/nutanix/default' \
+  -resolve-containers
 ```
 
 ### Batch export
 
 ```bash
 # One VM name/UUID per line in vms.txt
-hyperexport --provider nutanix --batch vms.txt \
+./build/transivaexport --provider nutanix --batch vms.txt \
   -mounts 'default-container-12345:/mnt/nutanix/default' \
   -output /var/lib/transiva/nutanix
 ```
 
 ## REST API
+
+Send the API key (`-H "X-API-Key: $TRANSIVA_API_KEY"`) with each request; see [authentication.md](authentication.md).
 
 | Endpoint | Method | Purpose |
 |----------|--------|---------|
@@ -121,6 +102,7 @@ Example export request:
 ```bash
 curl -X POST 'http://localhost:8080/vms/export?provider=nutanix' \
   -H 'Content-Type: application/json' \
+  -H "X-API-Key: $TRANSIVA_API_KEY" \
   -d '{
     "vm": "web-prod-01",
     "output_path": "/var/lib/transiva/nutanix",
@@ -152,11 +134,7 @@ Open **Export Workflow** in the web dashboard (`http://localhost:8080/web/dashbo
 
 ## Progress
 
-Nutanix exports report live progress during `qemu-img convert` (parsed from `-p` stderr). Job progress is visible via:
-
-```bash
-hyperctl watch <job-id>
-```
+Nutanix exports report progress during `qemu-img convert` (parsed from `-p` output). For daemon jobs, poll `/jobs/progress/{job-id}`.
 
 Phases: `connecting` → `locating` → `converting` → `manifest` → `completed`.
 

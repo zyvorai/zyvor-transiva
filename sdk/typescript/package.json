@@ -37,13 +37,13 @@
   "license": "LicenseRef-Zyvor-Production-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ssahani/transiva.git",
+    "url": "https://github.com/zyvorai/zyvor-transiva.git",
     "directory": "sdk/typescript"
   },
   "bugs": {
-    "url": "https://github.com/ssahani/transiva/issues"
+    "url": "https://github.com/zyvorai/zyvor-transiva/issues"
   },
-  "homepage": "https://github.com/ssahani/transiva#readme",
+  "homepage": "https://github.com/zyvorai/zyvor-transiva#readme",
   "files": [
     "dist",
     "README.md",

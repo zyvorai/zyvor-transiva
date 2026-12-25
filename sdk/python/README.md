@@ -19,14 +19,11 @@ Python client library for the Transiva VM migration and export platform.
 
 ## Installation
 
-```bash
-pip install transiva
-```
-
-Or install from source:
+The SDK is not published to a package registry; install it from this repository.
 
 ```bash
-cd sdk/python
+git clone https://github.com/zyvorai/zyvor-transiva.git
+cd zyvor-transiva/sdk/python
 pip install -e .
 ```
 
@@ -543,5 +540,5 @@ Please contact sales@zyvor.dev before sending a contribution; contributions are 
 Zyvor Production Licence v2.0 (LicenseRef-Zyvor-Production-2.0). See the repository LICENSE. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0.
 ## Support
 
-- **Issues**: https://github.com/zyvorai/transiva/issues
-- **Documentation**: https://github.com/zyvorai/transiva
+- **Issues**: https://github.com/zyvorai/zyvor-transiva/issues
+- **Documentation**: https://github.com/zyvorai/zyvor-transiva

@@ -401,8 +401,6 @@ Improvements to these scripts are welcome! Please:
 
 - **Main README:** [../README.md](../README.md)
 - **README:** [../README.md](../README.md)
-- **Test Results:** [../docs/test-results.md](../docs/test-results.md)
-- **Development Guide:** [../docs/development-guide.md](../docs/development-guide.md)
 
 ---
 

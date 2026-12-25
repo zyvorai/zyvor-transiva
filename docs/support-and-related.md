@@ -24,7 +24,7 @@ If it saved you a licence renewal, a ⭐ helps more people find it.
 | | |
 |---|---|
 | **Production / Platform** | [Book a demo](https://zyvor.dev/schedule?utm_source=github&utm_medium=transiva&utm_campaign=readme_footer) · [30-day PoC](https://zyvor.dev/poc?utm_source=github&utm_medium=transiva&utm_campaign=readme_footer) · [sales@zyvor.dev](mailto:sales@zyvor.dev) |
-| **Issues** | [GitHub Issues](https://github.com/zyvorai/transiva/issues) |
+| **Issues** | [GitHub Issues](https://github.com/zyvorai/zyvor-transiva/issues) |
 | **General** | [info@zyvor.dev](mailto:info@zyvor.dev) |
 
 Social assets: [docs/social/](social/).
@@ -33,9 +33,9 @@ Social assets: [docs/social/](social/).
 
 | Repo | Role |
 |---|---|
-| [h2kvm](https://github.com/zyvorai/h2kvm) | Convert exported disks → KVM |
-| [guestkit](https://github.com/zyvorai/guestkit) | Offline disk doctor + Passport |
+| [h2kvm](https://github.com/zyvorai/zyvor-h2kvm) | Convert exported disks → KVM |
+| [guestkit](https://github.com/zyvorai/zyvor-guestkit) | Offline disk doctor + Passport |
 | [chimera](https://github.com/zyvorai/chimera) | Infrastructure simulation for export CI |
-| [netevd](https://github.com/zyvorai/netevd) | Real-time network event tracking |
+| [netevd](https://github.com/zyvorai/zyvor-netevd) | Real-time network event tracking |
 
 [Browse all Zyvor projects →](https://zyvor.dev/about?utm_source=github&utm_medium=transiva&utm_campaign=readme_footer#support-open-source)

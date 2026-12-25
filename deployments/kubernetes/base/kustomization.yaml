@@ -44,4 +44,4 @@ images:
 # Common annotations
 commonAnnotations:
   description: "Transiva multi-cloud VM migration platform"
-  documentation: "https://github.com/zyvorai/transiva"
+  documentation: "https://github.com/zyvorai/zyvor-transiva"

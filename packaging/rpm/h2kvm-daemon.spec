@@ -4,7 +4,7 @@ Release:        1%{?dist}
 Summary:        Systemd daemon for h2kvm VM conversion
 
 License:        LicenseRef-Zyvor-Production-2.0
-URL:            https://github.com/zyvorai/h2kvm
+URL:            https://github.com/zyvorai/zyvor-h2kvm
 Source0:        %{name}-%{version}.tar.gz
 
 # This package is the renamed successor to hyper2kvm-daemon; Provides/Obsoletes

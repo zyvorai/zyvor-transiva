@@ -16,14 +16,14 @@ contact_links:
     url: https://zyvor.dev/roi?utm_source=github&utm_medium=transiva
     about: Estimate savings from VMware exit and platform migration
   - name: "Discussions"
-    url: https://github.com/zyvorai/transiva/discussions
+    url: https://github.com/zyvorai/zyvor-transiva/discussions
     about: Ask questions and discuss ideas with the community
   - name: "Documentation"
-    url: https://github.com/zyvorai/transiva/blob/main/README.md
+    url: https://github.com/zyvorai/zyvor-transiva/blob/main/README.md
     about: Install, quick start, and enterprise options
   - name: "API schema"
-    url: https://github.com/zyvorai/transiva/blob/main/openapi.yaml
+    url: https://github.com/zyvorai/zyvor-transiva/blob/main/openapi.yaml
     about: REST API OpenAPI specification
   - name: "Security"
-    url: https://github.com/zyvorai/transiva/blob/main/SECURITY.md
+    url: https://github.com/zyvorai/zyvor-transiva/blob/main/SECURITY.md
     about: Report vulnerabilities privately

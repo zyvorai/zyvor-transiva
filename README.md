@@ -9,15 +9,15 @@
 
 [![Book a demo](https://img.shields.io/badge/Book_a_demo-0071e3?style=for-the-badge)](https://zyvor.dev/schedule?utm_source=github&utm_medium=transiva&utm_campaign=readme_hero)
 [![30-day PoC](https://img.shields.io/badge/30--day_PoC-000000?style=for-the-badge)](https://zyvor.dev/poc?utm_source=github&utm_medium=transiva&utm_campaign=readme_hero)
-[![Quickstart](https://img.shields.io/badge/Quickstart_in_60_seconds-0a84ff?style=for-the-badge)](#quickstart)
+[![Quickstart](https://img.shields.io/badge/Quickstart-0a84ff?style=for-the-badge)](#quickstart)
 
-![Transiva - Escape the renewal trap. Export becomes a job.](docs/social/transiva-hero-dark.jpg)
+![Transiva: export virtual machines as a job. From VMware vSphere and Nutanix AHV, with a CLI, a REST API and a web dashboard.](docs/social/transiva-social-preview.png)
 
 ### Escape the renewal trap. Export becomes a job.
 
-**Enterprise workload mobility starts with honest offline export.** Transiva is a Go control plane that discovers, inventories, and orchestrates workload exports from VMware vSphere and Nutanix AHV, handing artifacts to [h2kvm](https://github.com/zyvorai/zyvor-h2kvm) for conversion. Fleet jobs run over REST and CLI — **Zyvor Production Licence v2.0** (30-day trial on request), no guest agent, source VM untouched until cutover.
+**Enterprise workload mobility starts with honest offline export.** Transiva is a Go control plane that discovers, inventories, and orchestrates workload exports from VMware vSphere and Nutanix AHV, handing artifacts to [h2kvm](https://github.com/zyvorai/zyvor-h2kvm) for conversion. Fleet jobs run through a REST daemon — **Zyvor Production Licence v2.0** (30-day trial on request), no guest agent, source VM untouched until cutover.
 
-**2 source hypervisors** · **1 workflow for both** · **0 guest agents** · **Resumable export jobs** · **CLI + REST**
+**2 source hypervisors** · **1 workflow for both** · **0 guest agents** · **CLI + REST**
 
 [**Platform docs**](https://zyvor.dev/docs/transiva-platform?utm_source=github&utm_medium=transiva&utm_campaign=readme_hero) · [**Nutanix guide**](docs/nutanix.md) · [**OpenAPI**](openapi.yaml) · [**Enterprise: what is different**](#enterprise)
 
@@ -30,9 +30,9 @@
 | When this happens… | Transiva gives you… |
 |---|---|
 | Every hypervisor renewal buries your VMs deeper in someone else's proprietary API | Discovery via the provider API and an inventory of workloads before you export anything |
-| Getting out means a spreadsheet, a maintenance window and a pile of one-off `ovftool` invocations | Export as a job: interactive CLI for one-offs, `transivad` plus REST for fleets |
-| An export fails mid-transfer and starts again from zero | Resumable jobs via `transivad` and REST |
-| Part of the estate is on vSphere, part on Nutanix AHV | Two sources, one workflow: same CLI, same jobs, same output layout |
+| Getting out means a spreadsheet, a maintenance window and a pile of one-off `ovftool` invocations | Export as a job: interactive CLI for one-offs, the `transivad` daemon plus REST for fleets |
+| A vSphere download drops mid-transfer | Automatic retries that continue from the bytes already written |
+| Part of the estate is on vSphere, part on Nutanix AHV | Two sources, one CLI and one daemon |
 | Nobody will approve an agent in production guests | Offline artifacts, no guest agent, the source VM untouched until cutover |
 | The export is only step one of the exit | A clean hand-off: artifacts flow into h2kvm and GuestKit, then KVM, KubeVirt and Zeus OS |
 
@@ -58,30 +58,43 @@ Methodology: **Discover → Assess → Convert → Deploy → Operate → Optimi
 
 ## Quickstart
 
-Requires Go 1.27+ to build ([go.mod](go.mod)), and a vSphere or Nutanix AHV endpoint to export from.
+Build from source. You need Go 1.27.4+ ([go.mod](go.mod)) and `make`, plus a vCenter/ESXi or Nutanix Prism endpoint to export from.
 
 ```bash
 git clone https://github.com/zyvorai/zyvor-transiva.git
 cd zyvor-transiva
-./scripts/build.sh
+make build            # binaries land in build/
 
-cp config.example.yaml config.yaml
-# edit config.yaml for your vSphere endpoint
-./bin/hyperexport --config config.yaml
+export GOVC_URL=https://vcenter.example.com/sdk
+export GOVC_USERNAME=administrator@vsphere.local
+export GOVC_PASSWORD='your-password'
+export GOVC_INSECURE=1   # only for self-signed certificates
+./build/transivaexport
 ```
 
-Nutanix AHV, the daemon and REST API, and the binaries table are in **[docs/quick-start.md](docs/quick-start.md)**; the Nutanix walkthrough is **[docs/nutanix.md](docs/nutanix.md)**. Legacy `hyper*` binaries remain compatibility aliases for at least one major release.
+To run the daemon, REST API and web dashboard, start it from the repository root:
+
+```bash
+export TRANSIVA_API_KEY="$(openssl rand -hex 24)"
+./build/transivad
+# in another shell with the same key:
+curl -H "X-API-Key: $TRANSIVA_API_KEY" http://localhost:8080/status
+```
+
+The dashboard is at <http://localhost:8080/web/dashboard/>. Signing in to it needs a Linux build with PAM support; other builds refuse every password. See [docs/authentication.md](docs/authentication.md).
+
+> **v0.2.0 note:** the v0.2.0 daemon container image does not start, and no Helm chart has been published for it. The fix is not in a release yet, so build from source (or build the image yourself, see [deployments/](deployments/README.md)).
+
+Nutanix AHV and the REST API are covered in **[docs/quick-start.md](docs/quick-start.md)** and **[docs/nutanix.md](docs/nutanix.md)**.
 
 <a id="binaries"></a>
 
-| Binary | Role |
+| Binary (`make build`) | Role |
 |--------|------|
-| `transivaexport` (compat: `hyperexport`) | Interactive CLI exports (vSphere, Nutanix, …) |
-| `transivad` (compat: `hypervisord`) | REST API daemon |
-| `transivactl` (compat: `hyperctl`) | Job control — `list`, `export`, `info`, `submit` |
-| `nutanix-pickup` | Standalone Nutanix discovery/pickup |
+| `transivaexport` (same program: `hyperexport`) | Interactive and scriptable exports, offline artifact checks |
+| `transivad` (same program: `hypervisord`) | REST API daemon and web dashboard |
 
-The example config's daemon address is `0.0.0.0:8080` (`daemon_addr` in [config.example.yaml](config.example.yaml)).
+`go run ./cmd/nutanix-pickup` runs standalone Nutanix discovery and pickup. The legacy `hyper*` names are built alongside for compatibility.
 
 ---
 
@@ -105,13 +118,13 @@ Discover via the provider API and inventory workloads before you export anything
 <a href="docs/renewal-trap.md">The renewal trap</a>
 </td>
 <td valign="top" width="33%">
-<b>Resumable exports</b><br>
-Export fails mid-transfer? Resumable jobs via <code>transivad</code> and REST, not a restart from zero.<br>
+<b>Retried downloads</b><br>
+A download drops mid-transfer? Retries continue from the bytes already written.<br>
 <a href="docs/quick-start.md">Quick start</a>
 </td>
 <td valign="top" width="33%">
 <b>Two sources, one workflow</b><br>
-vSphere and Nutanix AHV behave identically: same CLI, same jobs, same output layout.<br>
+vSphere and Nutanix AHV through the same CLI and daemon.<br>
 <a href="docs/nutanix.md">Nutanix guide</a>
 </td>
 </tr>
@@ -123,7 +136,7 @@ Offline artifacts; the source VM is untouched until cutover.<br>
 </td>
 <td valign="top" width="33%">
 <b>Scriptable end to end</b><br>
-Interactive CLI for one-offs; daemon plus REST for fleets. Source, Docker and RPMs.<br>
+Interactive CLI for one-offs; daemon plus REST for fleets. Source, Dockerfiles and RPM packaging.<br>
 <a href="openapi.yaml">OpenAPI</a>
 </td>
 <td valign="top" width="33%">
@@ -206,8 +219,6 @@ Transiva is source-available, maintained by **Susant Sahani** at [Zyvor AI Labs]
 ## Maturity
 
 > **Maturity (honest):** this repository covers **two sources** and **full exports** (no CBT, no multi-provider dashboard). More sources, built-in conversion, company sign-in and supported releases are [**Transiva Platform**](#enterprise).
-
-Legacy `hyper*` binaries remain compatibility aliases for at least one major release.
 
 ---
 

@@ -15,7 +15,7 @@ setup(
     description="Python client library for Transiva VM migration platform",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/transiva/transiva",
+    url="https://github.com/zyvorai/zyvor-transiva",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 4 - Beta",
@@ -47,8 +47,8 @@ setup(
     },
     keywords="vm migration export vmware vsphere aws azure gcp hypervisor kvm libvirt",
     project_urls={
-        "Bug Reports": "https://github.com/ssahani/transiva/issues",
-        "Source": "https://github.com/ssahani/transiva",
-        "Documentation": "https://github.com/ssahani/transiva/blob/main/sdk/python/README.md",
+        "Bug Reports": "https://github.com/zyvorai/zyvor-transiva/issues",
+        "Source": "https://github.com/zyvorai/zyvor-transiva",
+        "Documentation": "https://github.com/zyvorai/zyvor-transiva/blob/main/sdk/python/README.md",
     },
 )

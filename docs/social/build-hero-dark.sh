@@ -2,7 +2,7 @@
 # Copyright 2026 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
-# Render docs/social/transiva-hero-dark.html to transiva-hero-dark.jpg (2400x1260): README hero and GitHub social preview.
+# Render docs/social/transiva-hero-dark.html to transiva-hero-dark.jpg (2400x1260): dark illustration.
 # Needs Google Chrome and macOS `sips`; nothing is installed.
 #   ./docs/social/build-hero-dark.sh
 set -euo pipefail

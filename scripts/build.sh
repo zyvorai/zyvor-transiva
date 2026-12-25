@@ -341,7 +341,7 @@ Documentation (in docs/ directory):
   - hypervisord.service: Systemd service file
 
 Support:
-  - GitHub: https://github.com/your-org/transiva
+  - GitHub: https://github.com/zyvorai/zyvor-transiva
   - Documentation: https://docs.transiva.zyvor.ai
   - Email: support@transiva.zyvor.ai
 

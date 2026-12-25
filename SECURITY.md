@@ -49,13 +49,11 @@ Include the following information in your report:
    ./hypervisord --disable-web
    ```
 
-2. **Enable Authentication**
-   ```yaml
-   # config.yaml
-   security:
-     enable_auth: true
-     api_key: "your-strong-random-key-here"
+2. **Keep authentication on** (it is on by default; do not pass `--no-auth`)
+   ```bash
+   export TRANSIVA_API_KEY="$(openssl rand -hex 24)"
    ```
+   See [docs/authentication.md](docs/authentication.md).
 
 3. **Configure TLS**
    ```yaml
@@ -143,9 +141,8 @@ Review and customize based on your environment.
 
 ### 2. Web Dashboard
 
-- Default deployment serves static files without authentication
-- Disable in production using `--disable-web` flag
-- If needed, place behind authenticated reverse proxy
+- Dashboard files are served without sign-in; API calls require a session or the API key
+- Use `--disable-web` to run API-only
 
 ### 3. Libvirt Access
 
@@ -155,10 +152,8 @@ Review and customize based on your environment.
 
 ### 4. API Authentication
 
-- Default: authentication disabled for development
-- **Always enable authentication in production**
-- API keys transmitted in headers (use HTTPS)
-- Session tokens have limited lifetime
+- On by default; `--no-auth` and `TRANSIVA_DISABLE_AUTH=1` are for development only
+- API keys and session tokens travel in headers, so put TLS in front of the daemon
 
 ### 5. Download Operations
 
@@ -177,8 +172,6 @@ Review and customize based on your environment.
 - **Added:** Private IP blocking for webhooks (SSRF protection)
 - **Added:** Input sanitization for VM names
 - **Added:** Optional web dashboard disable for reduced attack surface
-
-See [SECURITY_FIXES_APPLIED.md](SECURITY_FIXES_APPLIED.md) for detailed technical information.
 
 ## Vulnerability Disclosure Policy
 

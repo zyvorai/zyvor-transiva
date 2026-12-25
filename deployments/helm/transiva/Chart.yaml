@@ -22,7 +22,7 @@ maintainers:
   - name: ZyvorAI Labs Private Limited
     email: ssahani@zyvor.dev
 
-icon: https://raw.githubusercontent.com/zyvorai/zyvor-transiva/main/docs/images/logo.png
+icon: https://raw.githubusercontent.com/zyvorai/zyvor-transiva/main/daemon/dashboard/static-react/zyvor-logo.png
 
 annotations:
   category: Infrastructure

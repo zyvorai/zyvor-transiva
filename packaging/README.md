@@ -331,7 +331,7 @@ sudo usermod -aG kvm,libvirt h2kvm
 ## Support
 
 For issues or questions:
-- GitHub Issues: https://github.com/zyvorai/transiva/issues
+- GitHub Issues: https://github.com/zyvorai/zyvor-transiva/issues
 - Documentation: See [systemd/README.md](../systemd/README.md)
 
 ## License
@@ -344,5 +344,4 @@ Please contact sales@zyvor.dev before sending a contribution; contributions are 
 ## See Also
 
 - [systemd/README.md](../systemd/README.md) - Deployment guide
-- [SYSTEMD_DAEMON_INTEGRATION.md](../SYSTEMD_DAEMON_INTEGRATION.md) - Architecture
 - [rpm/README.md](rpm/README.md) - RPM-specific documentation
