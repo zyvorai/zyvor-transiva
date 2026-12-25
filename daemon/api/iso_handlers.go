@@ -13,6 +13,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"github.com/zyvorai/transiva/internal/envcompat"
 )
 
 // deviceNameRegex restricts disk device target names (e.g. "hdc", "sda") to
@@ -24,7 +26,7 @@ var deviceNameRegex = regexp.MustCompile(`^[a-zA-Z][a-zA-Z0-9]{0,7}$`)
 var ISOStorageDir = getISOStorageDir()
 
 func getISOStorageDir() string {
-	if dir := os.Getenv("HYPERSDK_ISO_DIR"); dir != "" {
+	if dir := envcompat.Getenv("ISO_DIR"); dir != "" {
 		return dir
 	}
 	return "/var/lib/libvirt/images/isos"

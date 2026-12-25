@@ -45,7 +45,7 @@ India; courts at Pune, Maharashtra.
 
 ## 8. Acceptance record
 
-Set `$HYPERSDK_ZYVOR_ACCEPT=1` or type **ACCEPT** when prompted; record under `~/.transiva/`.
+Set `$TRANSIVA_ZYVOR_ACCEPT=1` or type **ACCEPT** when prompted; record under `~/.transiva/`.
 
 ---
 

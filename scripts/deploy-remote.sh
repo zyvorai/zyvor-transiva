@@ -141,7 +141,7 @@ if $DRY_RUN; then
 fi
 
 transiva_build_metadata "$REPO_DIR"
-deploy_ui_banner "Remote Deploy" "${HYPERSDK_VERSION} (${HYPERSDK_COMMIT}) → ${USER}@${HOST}"
+deploy_ui_banner "Remote Deploy" "${TRANSIVA_BUILD_VERSION} (${TRANSIVA_BUILD_COMMIT}) → ${USER}@${HOST}"
 deploy_ui_kv "🎯" "Target" "${USER}@${HOST}"
 deploy_ui_kv "🔐" "Auth" "$([ -n "$PASS" ] && echo 'password' || echo 'SSH key')"
 deploy_ui_kv "🌐" "Port" "$TRANSIVA_PORT"
@@ -197,7 +197,7 @@ _ssh "
     set -e; $REMOTE_PATH; cd $REMOTE_SRC
     for pair in transivad:cmd/hypervisord hyperexport:cmd/hyperexport; do
         n=\${pair%%:*}; pkg=\${pair#*:}
-        CGO_ENABLED=1 go build -tags pam -trimpath -ldflags '$HYPERSDK_LDFLAGS' -o /tmp/\$n.new ./\$pkg/
+        CGO_ENABLED=1 go build -tags pam -trimpath -ldflags '$TRANSIVA_BUILD_LDFLAGS' -o /tmp/\$n.new ./\$pkg/
         echo \"  ✅ \$n\"
     done
 " || error "remote Go build failed"

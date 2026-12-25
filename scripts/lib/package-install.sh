@@ -39,6 +39,6 @@ pkg_step_done
 
 pkg_install_finish "Transiva" https 5080 "/web/dashboard/" \
   "Start: ./bin/hypervisord" \
-  "CLI: ./bin/hyperctl --help" \
+  "CLI: ./bin/hyperexport --help" \
   "Help: cat HELP.txt · ./install.sh --help" \
   "Config: ~/.config/transiva/config.yaml"

@@ -25,7 +25,7 @@ package_transiva_client_bundle() {
 
     cat > "${stage}/transiva.env.example" <<'ENV_EOF'
 # Copy to transiva.env and adjust
-HYPERSDK_CONFIG=/etc/transiva/config.yaml
+# Config file: pass it with  hypervisord --config /etc/transiva/config.yaml
 # VCENTER_HOST=
 # VCENTER_USER=
 # VCENTER_PASSWORD=
@@ -59,7 +59,7 @@ ACCESS_PORT=5080
 ACCESS_PATH=/web/dashboard/
 AUTO_FULL_INSTALL=0
 FINISH_EXTRA_1='Start: ./bin/hypervisord'
-FINISH_EXTRA_2='CLI: ./bin/hyperctl --help'
+FINISH_EXTRA_2='CLI: ./bin/hyperexport --help'
 FINISH_EXTRA_3=
 META
 
@@ -94,7 +94,7 @@ Transiva ${version} — Linux amd64 client bundle
 START: cat START_HERE.txt  |  full help: cat HELP.txt
 
 WHAT IS IN THIS ARCHIVE
-  bin/           hypervisord, hyperctl, hyperexport, …
+  bin/           hypervisord, hyperexport, …
   dashboard/     UI files (also embedded in hypervisord)
   install.sh, uninstall.sh  ← install / remove on this machine
   install-client-deps.sh, test-package.sh

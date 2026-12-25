@@ -16,7 +16,7 @@ export PKG_INSTALL_ROOT="${ROOT}"
 
 _PKG_SESSION_START=${SECONDS}
 pkg_counters_reset
-pkg_banner "Transiva package test" "hypervisord · hyperctl · optional API"
+pkg_banner "Transiva package test" "hypervisord · hyperexport · optional API"
 
 if [[ -x ./bin/hypervisord ]]; then
   pkg_ok "bin/hypervisord present"
@@ -24,10 +24,10 @@ else
   pkg_fail "bin/hypervisord missing"
 fi
 
-if [[ -x ./bin/hyperctl ]]; then
-  ./bin/hyperctl --help >/dev/null 2>&1 && pkg_ok "hyperctl --help" || pkg_fail "hyperctl --help"
+if [[ -x ./bin/hyperexport ]]; then
+  ./bin/hyperexport --help >/dev/null 2>&1 && pkg_ok "hyperexport --help" || pkg_fail "hyperexport --help"
 else
-  pkg_warn "bin/hyperctl missing"
+  pkg_warn "bin/hyperexport missing"
 fi
 
 if systemctl is-active libvirtd &>/dev/null 2>&1; then

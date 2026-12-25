@@ -184,14 +184,14 @@ func (b *Builder) AddWarning(stage, message string) *Builder {
 }
 
 // WithMetadata sets metadata fields
-func (b *Builder) WithMetadata(hypersdkVersion, jobID string, tags map[string]string) *Builder {
+func (b *Builder) WithMetadata(transivaVersion, jobID string, tags map[string]string) *Builder {
 	if b.manifest.Metadata == nil {
 		now := time.Now()
 		b.manifest.Metadata = &ManifestMetadata{
 			CreatedAt: &now,
 		}
 	}
-	b.manifest.Metadata.HyperSDKVersion = hypersdkVersion
+	b.manifest.Metadata.TransivaVersion = transivaVersion
 	b.manifest.Metadata.JobID = jobID
 	if tags != nil {
 		b.manifest.Metadata.Tags = tags

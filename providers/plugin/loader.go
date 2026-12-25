@@ -10,6 +10,7 @@ import (
 	"plugin"
 	"strings"
 
+	"github.com/zyvorai/transiva/internal/envcompat"
 	"github.com/zyvorai/transiva/logger"
 	"github.com/zyvorai/transiva/providers"
 )
@@ -173,9 +174,9 @@ func GetDefaultPluginDirs() []string {
 	return dirs
 }
 
-// ParsePluginPath parses HYPERSDK_PLUGIN_PATH environment variable
+// ParsePluginPath parses the TRANSIVA_PLUGIN_PATH environment variable
 func ParsePluginPath() []string {
-	pluginPath := os.Getenv("HYPERSDK_PLUGIN_PATH")
+	pluginPath := envcompat.Getenv("PLUGIN_PATH")
 	if pluginPath == "" {
 		return nil
 	}

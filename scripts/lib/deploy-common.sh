@@ -32,29 +32,26 @@ transiva_print_success_art() {
 # ── Build metadata ────────────────────────────────────────────────────────────
 transiva_build_metadata() {
     local repo_dir="$1"
-    HYPERSDK_VERSION=$(git -C "$repo_dir" describe --tags --always --dirty 2>/dev/null || echo 'dev')
-    HYPERSDK_COMMIT=$(git -C "$repo_dir" rev-parse --short HEAD 2>/dev/null || echo 'unknown')
-    HYPERSDK_BUILD_TIME=$(date -u '+%Y-%m-%d_%H:%M:%S')
-    HYPERSDK_GO_VERSION=$(go version 2>/dev/null | awk '{print $3}' || echo 'unknown (local)')
-    export HYPERSDK_VERSION HYPERSDK_COMMIT HYPERSDK_BUILD_TIME HYPERSDK_GO_VERSION
-    HYPERSDK_LDFLAGS="-s -w \
-        -X main.version=${HYPERSDK_VERSION} \
-        -X main.commit=${HYPERSDK_COMMIT} \
-        -X main.buildTime=${HYPERSDK_BUILD_TIME} \
-        -X main.goVersion=${HYPERSDK_GO_VERSION}"
-    export HYPERSDK_LDFLAGS
+    TRANSIVA_BUILD_VERSION=$(git -C "$repo_dir" describe --tags --always --dirty 2>/dev/null || echo 'dev')
+    TRANSIVA_BUILD_COMMIT=$(git -C "$repo_dir" rev-parse --short HEAD 2>/dev/null || echo 'unknown')
+    TRANSIVA_BUILD_TIME=$(date -u '+%Y-%m-%d_%H:%M:%S')
+    TRANSIVA_BUILD_GO_VERSION=$(go version 2>/dev/null | awk '{print $3}' || echo 'unknown (local)')
+    export TRANSIVA_BUILD_VERSION TRANSIVA_BUILD_COMMIT TRANSIVA_BUILD_TIME TRANSIVA_BUILD_GO_VERSION
+    TRANSIVA_BUILD_LDFLAGS="-s -w \
+        -X main.version=${TRANSIVA_BUILD_VERSION} \
+        -X main.commit=${TRANSIVA_BUILD_COMMIT} \
+        -X main.buildTime=${TRANSIVA_BUILD_TIME} \
+        -X main.goVersion=${TRANSIVA_BUILD_GO_VERSION}"
+    export TRANSIVA_BUILD_LDFLAGS
 }
 
 # All Go binaries we ship
 transiva_binary_cmds() {
     cat <<'EOF'
 hypervisord:cmd/hypervisord
-hyperctl:cmd/hyperctl
 hyperexport:cmd/hyperexport
 hyperconvert:cmd/hyperconvert
 transiva-dashboard:cmd/transiva-dashboard
-transiva-agent:cmd/transiva-agent
-transiva-control:cmd/transiva-control
 transiva-operator:cmd/transiva-operator
 EOF
 }
@@ -86,7 +83,7 @@ transiva_parse_target() { deploy_ui_parse_target "$@"; }
 # ── Spinner / step timer ──────────────────────────────────────────────────────
 
 transiva_step_start() {
-    HYPERSDK_CURRENT_STEP="$1"
+    TRANSIVA_BUILD_CURRENT_STEP="$1"
     deploy_ui_step_start "$1"
 }
 
@@ -110,7 +107,7 @@ transiva_build_go_binaries() {
 
     _build_one() {
         local name="$1" pkg="$2"
-        if env "${env_prefix[@]}" go build -ldflags "$HYPERSDK_LDFLAGS" -o "$build_dir/$name" "./$pkg/" 2>/dev/null; then
+        if env "${env_prefix[@]}" go build -ldflags "$TRANSIVA_BUILD_LDFLAGS" -o "$build_dir/$name" "./$pkg/" 2>/dev/null; then
             printf '  ✅ %s\n' "$name"
             return 0
         fi
@@ -230,9 +227,9 @@ if [ ! -f daemon/dashboard/static-react/index.html ]; then
 fi
 echo '✅ static-react ready for go:embed'
 
-export VERSION='${HYPERSDK_VERSION}'
-export COMMIT='${HYPERSDK_COMMIT}'
-export BUILD_TIME='${HYPERSDK_BUILD_TIME}'
+export VERSION='${TRANSIVA_BUILD_VERSION}'
+export COMMIT='${TRANSIVA_BUILD_COMMIT}'
+export BUILD_TIME='${TRANSIVA_BUILD_TIME}'
 export GO_VERSION=\$(go version 2>/dev/null | awk '{print \$3}' || echo unknown)
 mkdir -p build
 if [ -f Makefile ]; then
@@ -309,7 +306,7 @@ transiva_build_all_parallel() {
 # ── Last deploy target (no secrets) ───────────────────────────────────────────
 transiva_deploy_state_file() { deploy_ui_deploy_state_file "$1"; }
 transiva_save_deploy_last() {
-    deploy_ui_save_deploy_last "$1" "$2" "$3" "$4" "${HYPERSDK_VERSION:-}" "${HYPERSDK_COMMIT:-}"
+    deploy_ui_save_deploy_last "$1" "$2" "$3" "$4" "${TRANSIVA_BUILD_VERSION:-}" "${TRANSIVA_BUILD_COMMIT:-}"
 }
 transiva_load_deploy_last() { deploy_ui_load_deploy_last "$1"; }
 

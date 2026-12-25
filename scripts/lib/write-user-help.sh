@@ -210,7 +210,7 @@ PLATFORM NOTES (Transiva / h2kvm)
 --------------------------------------------------------------------------------
   Config: ~/.config/transiva/config.yaml or *.env in this folder (see README.txt)
   Dashboard: often https://<host>:5080/web/dashboard/  (subpath — use printed URL)
-  CLI: ./bin/hyperctl --help  ./bin/hypervisord --help  (if bundled)
+  CLI: ./bin/hyperexport --help  ./bin/hypervisord --help  (if bundled)
 
 EOF
       ;;

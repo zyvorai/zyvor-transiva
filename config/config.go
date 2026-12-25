@@ -13,26 +13,26 @@ import (
 )
 
 type Config struct {
-	VCenterURL      string
-	Username        string
-	Password        string
-	Insecure        bool
-	Timeout         time.Duration
-	DownloadWorkers int
-	ChunkSize       int64
-	RetryAttempts   int
-	RetryDelay      time.Duration
-	LogLevel        string
-	ProgressStyle   string // "bar", "spinner", "quiet"
-	ShowETA         bool
-	RefreshRate     time.Duration
-	DaemonAddr      string // Daemon API server address
+	VCenterURL      string        `yaml:"vcenter_url"`
+	Username        string        `yaml:"username"`
+	Password        string        `yaml:"password"`
+	Insecure        bool          `yaml:"insecure"`
+	Timeout         time.Duration `yaml:"timeout"`
+	DownloadWorkers int           `yaml:"download_workers"`
+	ChunkSize       int64         `yaml:"chunk_size"`
+	RetryAttempts   int           `yaml:"retry_attempts"`
+	RetryDelay      time.Duration `yaml:"retry_delay"`
+	LogLevel        string        `yaml:"log_level"`
+	ProgressStyle   string        `yaml:"progress_style"` // "bar", "spinner", "quiet"
+	ShowETA         bool          `yaml:"show_eta"`
+	RefreshRate     time.Duration `yaml:"refresh_rate"`
+	DaemonAddr      string        `yaml:"daemon_addr"` // Daemon API server address
 	// ArtifactRoot confines the /artifacts/* verification endpoints to one
 	// directory tree (env ARTIFACT_ROOT). Empty disables them.
 	ArtifactRoot string `yaml:"artifact_root"`
 
 	// Connection pool configuration (Phase 1.1)
-	ConnectionPool *ConnectionPoolConfig
+	ConnectionPool *ConnectionPoolConfig `yaml:"connection_pool"`
 
 	// Webhook configuration (Phase 1.2)
 	Webhooks []WebhookConfig `yaml:"webhooks"`
@@ -252,8 +252,11 @@ func FromFile(path string) (*Config, error) {
 		return nil, fmt.Errorf("read config file: %w", err)
 	}
 
-	cfg := &Config{}
+	cfg := &Config{ShowETA: true}
 	if err := yaml.Unmarshal(data, cfg); err != nil {
+		return nil, fmt.Errorf("parse config file: %w", err)
+	}
+	if err := applyLegacyKeys(data, cfg); err != nil {
 		return nil, fmt.Errorf("parse config file: %w", err)
 	}
 
@@ -512,6 +515,24 @@ func (c *Config) MergeWithEnv() *Config {
 	}
 	if os.Getenv("DOWNLOAD_WORKERS") != "" {
 		c.DownloadWorkers = envCfg.DownloadWorkers
+	}
+	if os.Getenv("GOVC_TIMEOUT") != "" {
+		c.Timeout = envCfg.Timeout
+	}
+	if os.Getenv("CHUNK_SIZE") != "" {
+		c.ChunkSize = envCfg.ChunkSize
+	}
+	if os.Getenv("RETRY_ATTEMPTS") != "" {
+		c.RetryAttempts = envCfg.RetryAttempts
+	}
+	if os.Getenv("PROGRESS_STYLE") != "" {
+		c.ProgressStyle = envCfg.ProgressStyle
+	}
+	if os.Getenv("SHOW_ETA") != "" {
+		c.ShowETA = envCfg.ShowETA
+	}
+	if os.Getenv("PROGRESS_REFRESH_RATE") != "" {
+		c.RefreshRate = envCfg.RefreshRate
 	}
 	if os.Getenv("LOG_LEVEL") != "" {
 		c.LogLevel = envCfg.LogLevel

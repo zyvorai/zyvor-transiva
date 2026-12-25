@@ -53,12 +53,12 @@ if [[ -z "${HOST}" ]]; then
 fi
 
 transiva_build_metadata "${REPO_DIR}"
-VERSION="${HYPERSDK_PACKAGE_VERSION:-${HYPERSDK_VERSION:-dev}}"
+VERSION="${TRANSIVA_PACKAGE_VERSION:-${HYPERSDK_PACKAGE_VERSION:-${TRANSIVA_BUILD_VERSION:-dev}}}"
 ARCH="linux-amd64"
 REMOTE="${USER}@${HOST}"
 REMOTE_HOME=$(ssh -o BatchMode=yes -o ConnectTimeout="${SSH_TIMEOUT}" "${REMOTE}" 'echo "$HOME"')
 BUILD_DIR="${REMOTE_HOME}/.deployment/transiva-package"
-OUT_DIR="${HYPERSDK_PACKAGE_DIR:-${REMOTE_HOME}/transiva-dist}"
+OUT_DIR="${TRANSIVA_PACKAGE_DIR:-${HYPERSDK_PACKAGE_DIR:-${REMOTE_HOME}/transiva-dist}}"
 ARTIFACT="transiva-${VERSION}-${ARCH}"
 LOCAL_DIST="${REPO_DIR}/dist"
 
@@ -74,7 +74,7 @@ source "${SCRIPT_DIR}/lib/package-remote-ui.sh"
 
 pkg_remote_banner "Transiva" "${VERSION}" "${REMOTE}" "${ARCH}"
 
-if [[ "${HYPERSDK_REMOTE_SKIP_SSH_CHECK:-}" != "1" ]]; then
+if [[ "${TRANSIVA_REMOTE_SKIP_SSH_CHECK:-${HYPERSDK_REMOTE_SKIP_SSH_CHECK:-}}" != "1" ]]; then
     pkg_remote_phase "Preflight"
     ssh -o BatchMode=yes -o ConnectTimeout="${SSH_TIMEOUT}" -o StrictHostKeyChecking=accept-new \
         "${REMOTE}" "true"
@@ -125,8 +125,8 @@ BUILD_DIR='${BUILD_DIR}'
 ARTIFACT='${ARTIFACT}'
 VERSION='${VERSION}'
 
-# shellcheck source=scripts/lib/package-hypersdk-client-bundle.sh
-source "\${BUILD_DIR}/scripts/lib/package-hypersdk-client-bundle.sh"
+# shellcheck source=scripts/lib/package-transiva-client-bundle.sh
+source "\${BUILD_DIR}/scripts/lib/package-transiva-client-bundle.sh"
 STAGE="\${OUT_DIR}/\${ARTIFACT}"
 package_transiva_client_bundle "\${STAGE}" "\${BUILD_DIR}" "\${VERSION}"
 package_transiva_client_tarball "\${OUT_DIR}" "\${ARTIFACT}" "\${STAGE}"

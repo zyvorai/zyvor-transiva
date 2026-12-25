@@ -136,29 +136,6 @@ if [[ "${TARGETS}" == "all" ]] || [[ "${TARGETS}" == "transivad" ]] || [[ "${TAR
     fi
 fi
 
-# Build transivactl (CLI) and compat hyperctl
-if [[ "${TARGETS}" == "all" ]] || [[ "${TARGETS}" == "transivactl" ]] || [[ "${TARGETS}" == "hyperctl" ]]; then
-    print_step "Building transivactl (CLI) and compat hyperctl..."
-    go build ${VERBOSE} \
-        -ldflags "${LDFLAGS}" \
-        -gcflags "${GCFLAGS}" \
-        -o ${BUILD_DIR}/transivactl \
-        ./cmd/hyperctl
-    go build ${VERBOSE} \
-        -ldflags "${LDFLAGS}" \
-        -gcflags "${GCFLAGS}" \
-        -o ${BUILD_DIR}/hyperctl \
-        ./cmd/hyperctl
-
-    if [ $? -eq 0 ]; then
-        SIZE=$(du -h ${BUILD_DIR}/transivactl | cut -f1)
-        print_success "transivactl built successfully (${SIZE})"
-    else
-        print_error "Failed to build transivactl"
-        exit 1
-    fi
-fi
-
 # Build transivaexport (standalone) and compat hyperexport
 if [[ "${TARGETS}" == "all" ]] || [[ "${TARGETS}" == "transivaexport" ]] || [[ "${TARGETS}" == "hyperexport" ]]; then
     print_step "Building transivaexport (standalone) and compat hyperexport..."
@@ -187,7 +164,6 @@ print_step "Running core tests (skipping provider tests)..."
 # Test only core packages that we know pass
 if go test \
     ./cmd/completion \
-    ./cmd/hyperctl \
     ./config \
     ./daemon/audit \
     ./daemon/auth \
@@ -209,7 +185,7 @@ fi
 
 echo ""
 print_step "Verifying binaries..."
-for binary in transivad transivactl transivaexport hypervisord hyperctl hyperexport; do
+for binary in transivad transivaexport hypervisord hyperexport; do
     if [[ -f "${BUILD_DIR}/${binary}" ]]; then
         VERSION_OUTPUT=$(${BUILD_DIR}/${binary} --version 2>&1 || echo "No version")
         print_info "${binary}: ${VERSION_OUTPUT}"
@@ -233,8 +209,6 @@ if [[ "${TARGETS}" == "all" ]]; then
 
     # Copy documentation to docs/
     cp README.md ${DIST_PATH}/docs/
-    cp DEPLOYMENT.md ${DIST_PATH}/docs/
-    cp MULTI_CLOUD_GUIDE.md ${DIST_PATH}/docs/
     cp LICENSE ${DIST_PATH}/docs/ 2>/dev/null || true
 
     # Copy config example to docs/
@@ -291,7 +265,7 @@ if [ ! -f /etc/transiva/config.yaml ]; then
 fi
 
 # Install systemd service from docs/ directory
-sudo cp docs/hypervisord.service /etc/systemd/system/
+sudo cp docs/transivad.service /etc/systemd/system/
 sudo systemctl daemon-reload
 
 # Set permissions
@@ -304,9 +278,9 @@ echo "Installation complete!"
 echo ""
 echo "Next steps:"
 echo "1. Edit configuration: sudo nano /etc/transiva/config.yaml"
-echo "2. Enable service: sudo systemctl enable hypervisord"
-echo "3. Start service: sudo systemctl start hypervisord"
-echo "4. Check status: sudo systemctl status hypervisord"
+echo "2. Enable service: sudo systemctl enable transivad"
+echo "3. Start service: sudo systemctl start transivad"
+echo "4. Check status: sudo systemctl status transivad"
 echo ""
 EOF
 
@@ -318,7 +292,7 @@ Transiva v${VERSION} - Installation Instructions
 ================================================
 
 Directory Structure:
-  bin/                 - Binaries (hypervisord, hyperctl, hyperexport)
+  bin/                 - Binaries (hypervisord, hyperexport)
   docs/                - Documentation and configuration files
   install.sh           - Automated installation script
   INSTALL.txt          - This file
@@ -330,15 +304,13 @@ Manual Install:
   1. Copy bin/* to /usr/local/bin/ or /opt/transiva/bin/
   2. Copy docs/config.example.yaml to /etc/transiva/config.yaml
   3. Edit /etc/transiva/config.yaml with your settings
-  4. Copy docs/hypervisord.service to /etc/systemd/system/
-  5. Run: sudo systemctl enable --now hypervisord
+  4. Copy docs/transivad.service to /etc/systemd/system/
+  5. Run: sudo systemctl enable --now transivad
 
 Documentation (in docs/ directory):
-  - DEPLOYMENT.md: Complete deployment guide
-  - MULTI_CLOUD_GUIDE.md: Multi-cloud setup instructions
   - README.md: Project overview and features
   - config.example.yaml: Configuration template
-  - hypervisord.service: Systemd service file
+  - transivad.service: Systemd service file
 
 Support:
   - GitHub: https://github.com/zyvorai/zyvor-transiva
@@ -386,7 +358,7 @@ if [[ "${TARGETS}" == "all" ]]; then
     echo ""
     print_step "Distribution structure:"
     echo "    ${DIST_NAME}/"
-    echo "    ├── bin/              (binaries: hypervisord, hyperctl, hyperexport)"
+    echo "    ├── bin/              (binaries: hypervisord, hyperexport)"
     echo "    ├── docs/             (documentation and configs)"
     echo "    ├── install.sh        (installation script)"
     echo "    └── INSTALL.txt       (installation instructions)"

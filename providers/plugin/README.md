@@ -96,7 +96,7 @@ Plugins are discovered in:
 2. `/usr/lib/transiva/plugins/`
 3. `~/.transiva/plugins/`
 4. `./plugins/` (current directory)
-5. `$HYPERSDK_PLUGIN_PATH` (environment variable)
+5. `$TRANSIVA_PLUGIN_PATH` (environment variable)
 
 ### Required Exports
 

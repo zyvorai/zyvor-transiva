@@ -164,8 +164,8 @@ type Warning struct {
 
 // ManifestMetadata contains additional metadata
 type ManifestMetadata struct {
-	// HyperSDKVersion is the transiva version that created this manifest
-	HyperSDKVersion string `json:"hypersdk_version,omitempty" yaml:"hypersdk_version,omitempty"`
+	// TransivaVersion is the Transiva version that created this manifest
+	TransivaVersion string `json:"transiva_version,omitempty" yaml:"transiva_version,omitempty"`
 
 	// JobID is the transiva job identifier
 	JobID string `json:"job_id,omitempty" yaml:"job_id,omitempty"`
