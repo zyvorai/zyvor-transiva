@@ -5,6 +5,17 @@ All notable changes to Transiva are recorded here. The format follows
 
 ## [Unreleased]
 
+## [Unreleased]
+
+### Fixed
+- The `transiva-hypervisord` image could not start: a musl binary on a glibc base. It is now linked statically.
+- Helm chart release: the chart directory did not match what the tests and workflows expected.
+- Helm chart: the pod never started, because the permissions init container needs root under `runAsNonRoot`.
+
+### Changed
+- **Breaking:** Prometheus metrics are renamed from `hypersdk_*` to `transiva_*`. Update dashboards and alerts.
+- The chart is published only to `oci://ghcr.io/zyvorai/charts/transiva`, and its image tag defaults to the chart's app version.
+
 ## [0.2.0] - 2026-12-24
 
 ### Changed

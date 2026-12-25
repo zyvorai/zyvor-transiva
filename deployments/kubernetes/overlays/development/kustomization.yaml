@@ -11,7 +11,7 @@ resources:
 # Images (use latest for testing)
 images:
 - name: transiva/hypervisord
-  newName: ghcr.io/ssahani/transiva-hypervisord
+  newName: ghcr.io/zyvorai/transiva-hypervisord
   newTag: latest
 
 # Replicas

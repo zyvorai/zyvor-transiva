@@ -101,7 +101,7 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
-    ["hypersdk_username", "hypersdk_password", "hypersdk_remember"].forEach(
+    ["transiva_username", "transiva_password", "transiva_remember"].forEach(
       (k) => localStorage.removeItem(k),
     );
     const sync = () => setView(initialView());

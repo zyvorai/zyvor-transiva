@@ -1,4 +1,4 @@
-# HyperSDK Helm Chart Examples
+# Transiva Helm Chart Examples
 
 This directory contains example values files for different deployment scenarios.
 
@@ -19,17 +19,13 @@ This directory contains example values files for different deployment scenarios.
 **Installation**:
 
 ```bash
-# Add Helm repository
-helm repo add transiva https://ssahani.github.io/transiva/helm-charts
-helm repo update
-
 # Install with OpenShift values
-helm install transiva transiva/transiva \
-  -f https://raw.githubusercontent.com/ssahani/transiva/main/deployments/helm/transiva/examples/openshift-values.yaml \
+helm install transiva oci://ghcr.io/zyvorai/charts/transiva \
+  -f https://raw.githubusercontent.com/zyvorai/zyvor-transiva/main/deployments/helm/transiva/examples/openshift-values.yaml \
   -n transiva --create-namespace
 
 # Or if you have the file locally
-helm install transiva transiva/transiva \
+helm install transiva oci://ghcr.io/zyvorai/charts/transiva \
   -f examples/openshift-values.yaml \
   -n transiva --create-namespace
 ```
@@ -39,7 +35,7 @@ helm install transiva transiva/transiva \
 You can override specific values:
 
 ```bash
-helm install transiva transiva/transiva \
+helm install transiva oci://ghcr.io/zyvorai/charts/transiva \
   -f examples/openshift-values.yaml \
   --set route.host=transiva.apps.my-cluster.example.com \
   --set persistence.data.storageClass=ocs-storagecluster-ceph-rbd \
@@ -50,7 +46,7 @@ helm install transiva transiva/transiva \
 
 **Accessing the Application**:
 
-After installation, access the HyperSDK web server (port 8080):
+After installation, access the Transiva web server (port 8080):
 
 ```bash
 # Get the Route URL
@@ -71,13 +67,13 @@ You can create your own values file by starting with one of these examples:
 
 ```bash
 # Download example
-curl -O https://raw.githubusercontent.com/ssahani/transiva/main/deployments/helm/transiva/examples/openshift-values.yaml
+curl -O https://raw.githubusercontent.com/zyvorai/zyvor-transiva/main/deployments/helm/transiva/examples/openshift-values.yaml
 
 # Edit for your environment
 vi openshift-values.yaml
 
 # Install with your custom values
-helm install transiva transiva/transiva -f openshift-values.yaml -n transiva
+helm install transiva oci://ghcr.io/zyvorai/charts/transiva -f openshift-values.yaml -n transiva
 ```
 
 ## Testing Values
@@ -86,13 +82,13 @@ Before installing, you can test your values file:
 
 ```bash
 # Dry run
-helm install transiva transiva/transiva \
+helm install transiva oci://ghcr.io/zyvorai/charts/transiva \
   -f examples/openshift-values.yaml \
   --dry-run --debug \
   -n transiva
 
 # Template rendering
-helm template transiva transiva/transiva \
+helm template transiva oci://ghcr.io/zyvorai/charts/transiva \
   -f examples/openshift-values.yaml \
   -n transiva > rendered.yaml
 
@@ -151,5 +147,5 @@ oc create secret generic vsphere-credentials \
 ## Support
 
 For issues or questions:
-- **GitHub Issues**: https://github.com/zyvorai/transiva/issues
-- **Documentation**: https://github.com/zyvorai/transiva
+- **GitHub Issues**: https://github.com/zyvorai/zyvor-transiva/issues
+- **Documentation**: https://github.com/zyvorai/zyvor-transiva

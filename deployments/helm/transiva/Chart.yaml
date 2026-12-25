@@ -14,15 +14,15 @@ keywords:
   - backup
   - disaster-recovery
 
-home: https://github.com/zyvorai/transiva
+home: https://github.com/zyvorai/zyvor-transiva
 sources:
-  - https://github.com/zyvorai/transiva
+  - https://github.com/zyvorai/zyvor-transiva
 
 maintainers:
   - name: ZyvorAI Labs Private Limited
     email: ssahani@zyvor.dev
 
-icon: https://raw.githubusercontent.com/ssahani/transiva/main/docs/images/logo.png
+icon: https://raw.githubusercontent.com/zyvorai/zyvor-transiva/main/docs/images/logo.png
 
 annotations:
   category: Infrastructure

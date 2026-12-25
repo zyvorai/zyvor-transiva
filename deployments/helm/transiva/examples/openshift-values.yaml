@@ -1,4 +1,4 @@
-# OpenShift-specific values for HyperSDK Helm chart
+# OpenShift-specific values for Transiva Helm chart
 # This configuration enables OpenShift-specific features and optimizations
 
 # OpenShift configuration
@@ -10,7 +10,7 @@ openshift:
   scc:
     enabled: true
     annotations:
-      kubernetes.io/description: "Custom SCC for HyperSDK allowing specific UIDs and volumes"
+      kubernetes.io/description: "Custom SCC for Transiva allowing specific UIDs and volumes"
 
 # Route configuration (OpenShift-native ingress)
 route:
@@ -35,7 +35,7 @@ ingress:
 
 # Image configuration
 image:
-  repository: ghcr.io/ssahani/transiva
+  repository: ghcr.io/zyvorai/transiva-hypervisord
   pullPolicy: IfNotPresent
   tag: "" # Defaults to chart appVersion
 

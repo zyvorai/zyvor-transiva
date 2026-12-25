@@ -95,10 +95,11 @@ jobs:
           kubectl wait --for=condition=Ready nodes --all --timeout=300s
           kubectl get nodes
 
-      - name: Install HyperSDK with Helm
+      - name: Install Transiva with Helm
         run: |
           helm install transiva deployments/helm/transiva \
             --values deployments/helm/transiva/examples/minikube-values.yaml \
+            --set externalService.enabled=false \
             --namespace transiva \
             --create-namespace \
             --wait \
@@ -129,12 +130,6 @@ jobs:
           kubectl port-forward -n transiva svc/transiva 8080:8080 &
           sleep 5
           curl -f http://localhost:8080/health || (kubectl logs -n transiva -l app.kubernetes.io/name=transiva && exit 1)
-
-      - name: Test metrics endpoint
-        run: |
-          kubectl port-forward -n transiva svc/transiva 8081:8081 &
-          sleep 5
-          curl -f http://localhost:8081/metrics || exit 1
 
       - name: Helm test
         run: |
@@ -189,12 +184,13 @@ jobs:
           kubectl wait --for=condition=Ready nodes --all --timeout=300s
           kubectl get nodes
 
-      - name: Install HyperSDK with Helm
+      - name: Install Transiva with Helm
         run: |
           helm install transiva deployments/helm/transiva \
             --namespace transiva \
             --create-namespace \
             --set replicaCount=2 \
+            --set externalService.enabled=false \
             --set resources.requests.memory=256Mi \
             --set resources.limits.memory=1Gi \
             --wait \

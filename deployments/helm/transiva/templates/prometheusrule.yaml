@@ -19,17 +19,17 @@ spec:
       interval: 30s
       rules:
         # Default alerting rules
-        - alert: HyperSDKDown
+        - alert: TransivaDown
           expr: up{job="{{ include "transiva.fullname" . }}"} == 0
           for: 5m
           labels:
             severity: critical
             component: transiva
           annotations:
-            summary: "HyperSDK instance is down"
-            description: "HyperSDK instance {{ "{{" }} $labels.instance {{ "}}" }} has been down for more than 5 minutes."
+            summary: "Transiva instance is down"
+            description: "Transiva instance {{ "{{" }} $labels.instance {{ "}}" }} has been down for more than 5 minutes."
 
-        - alert: HyperSDKHighMemoryUsage
+        - alert: TransivaHighMemoryUsage
           expr: |
             (container_memory_working_set_bytes{pod=~"{{ include "transiva.fullname" . }}-.*"}
             / container_spec_memory_limit_bytes{pod=~"{{ include "transiva.fullname" . }}-.*"}) * 100 > 90
@@ -38,10 +38,10 @@ spec:
             severity: warning
             component: transiva
           annotations:
-            summary: "HyperSDK high memory usage"
-            description: "HyperSDK pod {{ "{{" }} $labels.pod {{ "}}" }} is using {{ "{{" }} $value | humanizePercentage {{ "}}" }} of memory."
+            summary: "Transiva high memory usage"
+            description: "Transiva pod {{ "{{" }} $labels.pod {{ "}}" }} is using {{ "{{" }} $value | humanizePercentage {{ "}}" }} of memory."
 
-        - alert: HyperSDKHighCPUUsage
+        - alert: TransivaHighCPUUsage
           expr: |
             (rate(container_cpu_usage_seconds_total{pod=~"{{ include "transiva.fullname" . }}-.*"}[5m])
             / container_spec_cpu_quota{pod=~"{{ include "transiva.fullname" . }}-.*"}
@@ -51,20 +51,20 @@ spec:
             severity: warning
             component: transiva
           annotations:
-            summary: "HyperSDK high CPU usage"
-            description: "HyperSDK pod {{ "{{" }} $labels.pod {{ "}}" }} is using {{ "{{" }} $value | humanizePercentage {{ "}}" }} of CPU."
+            summary: "Transiva high CPU usage"
+            description: "Transiva pod {{ "{{" }} $labels.pod {{ "}}" }} is using {{ "{{" }} $value | humanizePercentage {{ "}}" }} of CPU."
 
-        - alert: HyperSDKPodCrashLooping
+        - alert: TransivaPodCrashLooping
           expr: rate(kube_pod_container_status_restarts_total{pod=~"{{ include "transiva.fullname" . }}-.*"}[15m]) > 0
           for: 5m
           labels:
             severity: critical
             component: transiva
           annotations:
-            summary: "HyperSDK pod is crash looping"
-            description: "HyperSDK pod {{ "{{" }} $labels.pod {{ "}}" }} is restarting frequently."
+            summary: "Transiva pod is crash looping"
+            description: "Transiva pod {{ "{{" }} $labels.pod {{ "}}" }} is restarting frequently."
 
-        - alert: HyperSDKPersistentVolumeUsageHigh
+        - alert: TransivaPersistentVolumeUsageHigh
           expr: |
             (kubelet_volume_stats_used_bytes{persistentvolumeclaim=~"{{ include "transiva.fullname" . }}-.*"}
             / kubelet_volume_stats_capacity_bytes{persistentvolumeclaim=~"{{ include "transiva.fullname" . }}-.*"}) * 100 > 85
@@ -73,7 +73,7 @@ spec:
             severity: warning
             component: transiva
           annotations:
-            summary: "HyperSDK persistent volume usage high"
+            summary: "Transiva persistent volume usage high"
             description: "PVC {{ "{{" }} $labels.persistentvolumeclaim {{ "}}" }} is {{ "{{" }} $value | humanizePercentage {{ "}}" }} full."
 
         {{- if .Values.monitoring.prometheusRule.rules }}

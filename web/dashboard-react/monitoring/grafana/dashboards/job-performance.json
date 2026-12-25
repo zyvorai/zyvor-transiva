@@ -89,7 +89,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(hypersdk_jobs_completed_total[5m]) * 60",
+          "expr": "rate(transiva_jobs_completed_total[5m]) * 60",
           "legendFormat": "Completed/min",
           "refId": "A"
         },
@@ -98,7 +98,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(hypersdk_jobs_failed_total[5m]) * 60",
+          "expr": "rate(transiva_jobs_failed_total[5m]) * 60",
           "legendFormat": "Failed/min",
           "refId": "B"
         },
@@ -107,7 +107,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(hypersdk_jobs_cancelled_total[5m]) * 60",
+          "expr": "rate(transiva_jobs_cancelled_total[5m]) * 60",
           "legendFormat": "Cancelled/min",
           "refId": "C"
         }
@@ -195,7 +195,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "histogram_quantile(0.50, rate(hypersdk_job_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.50, rate(transiva_job_duration_seconds_bucket[5m]))",
           "legendFormat": "p50 Duration",
           "refId": "A"
         },
@@ -204,7 +204,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "histogram_quantile(0.95, rate(hypersdk_job_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.95, rate(transiva_job_duration_seconds_bucket[5m]))",
           "legendFormat": "p95 Duration",
           "refId": "B"
         },
@@ -213,7 +213,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "histogram_quantile(0.99, rate(hypersdk_job_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.99, rate(transiva_job_duration_seconds_bucket[5m]))",
           "legendFormat": "p99 Duration",
           "refId": "C"
         }
@@ -301,7 +301,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "avg by (provider) (rate(hypersdk_job_duration_seconds_sum{provider!=\"\"}[5m]) / rate(hypersdk_job_duration_seconds_count{provider!=\"\"}[5m]))",
+          "expr": "avg by (provider) (rate(transiva_job_duration_seconds_sum{provider!=\"\"}[5m]) / rate(transiva_job_duration_seconds_count{provider!=\"\"}[5m]))",
           "legendFormat": "{{provider}}",
           "refId": "A"
         }
@@ -356,7 +356,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (status) (hypersdk_job_status_total)",
+          "expr": "sum by (status) (transiva_job_status_total)",
           "legendFormat": "{{status}}",
           "refId": "A"
         }
@@ -444,7 +444,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(hypersdk_export_bytes_total[5m])",
+          "expr": "rate(transiva_export_bytes_total[5m])",
           "legendFormat": "Export Throughput",
           "refId": "A"
         }
@@ -545,7 +545,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (provider) (hypersdk_provider_jobs_total)",
+          "expr": "sum by (provider) (transiva_provider_jobs_total)",
           "format": "table",
           "instant": true,
           "legendFormat": "{{provider}}",
@@ -556,7 +556,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (provider) (hypersdk_provider_jobs_failed)",
+          "expr": "sum by (provider) (transiva_provider_jobs_failed)",
           "format": "table",
           "instant": true,
           "refId": "B"

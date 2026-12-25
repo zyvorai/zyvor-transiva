@@ -52,7 +52,7 @@ if [[ -z "${HOST}" ]]; then
     exit 1
 fi
 
-hypersdk_build_metadata "${REPO_DIR}"
+transiva_build_metadata "${REPO_DIR}"
 VERSION="${HYPERSDK_PACKAGE_VERSION:-${HYPERSDK_VERSION:-dev}}"
 ARCH="linux-amd64"
 REMOTE="${USER}@${HOST}"
@@ -93,7 +93,7 @@ $SKIP_DASHBOARD && SKIP_FLAG=1
 
 if ! $SKIP_DEPS; then
     pkg_remote_phase "Build dependencies"
-    DEPS_SCRIPT=$(hypersdk_package_install_build_deps)
+    DEPS_SCRIPT=$(transiva_package_install_build_deps)
     ssh "${REMOTE}" bash -s <<< "${DEPS_SCRIPT}" 2>&1 | sed 's/^/  [deps] /'
     pkg_ok "go + npm deps"
 fi
@@ -103,14 +103,14 @@ if $REUSE_BUILD; then
         pkg_ok "Reusing build/ (--reuse-build)"
     else
         pkg_remote_phase "Compile (go + npm)"
-        REMOTE_BUILD_SCRIPT=$(hypersdk_remote_build_go_body "${BUILD_DIR}" "${SKIP_FLAG}")
+        REMOTE_BUILD_SCRIPT=$(transiva_remote_build_go_body "${BUILD_DIR}" "${SKIP_FLAG}")
         pkg_info "First build often 10–20 minutes…"
         ssh "${REMOTE}" "${REMOTE_BUILD_SCRIPT}" 2>&1 | sed 's/^/  [build] /'
         pkg_ok "build/ ready"
     fi
 else
     pkg_remote_phase "Compile (go + npm)"
-    REMOTE_BUILD_SCRIPT=$(hypersdk_remote_build_go_body "${BUILD_DIR}" "${SKIP_FLAG}")
+    REMOTE_BUILD_SCRIPT=$(transiva_remote_build_go_body "${BUILD_DIR}" "${SKIP_FLAG}")
     pkg_info "First build often 10–20 minutes…"
     ssh "${REMOTE}" "${REMOTE_BUILD_SCRIPT}" 2>&1 | sed 's/^/  [build] /'
     pkg_ok "build/ ready"
@@ -128,8 +128,8 @@ VERSION='${VERSION}'
 # shellcheck source=scripts/lib/package-hypersdk-client-bundle.sh
 source "\${BUILD_DIR}/scripts/lib/package-hypersdk-client-bundle.sh"
 STAGE="\${OUT_DIR}/\${ARTIFACT}"
-package_hypersdk_client_bundle "\${STAGE}" "\${BUILD_DIR}" "\${VERSION}"
-package_hypersdk_client_tarball "\${OUT_DIR}" "\${ARTIFACT}" "\${STAGE}"
+package_transiva_client_bundle "\${STAGE}" "\${BUILD_DIR}" "\${VERSION}"
+package_transiva_client_tarball "\${OUT_DIR}" "\${ARTIFACT}" "\${STAGE}"
 ls -lh "\${OUT_DIR}/\${ARTIFACT}.tar.gz"
 ls -1 "\${STAGE}/bin" | head -10
 REMOTE_PACK

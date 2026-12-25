@@ -33,7 +33,7 @@ spec:
         description: "HyperSDK service in namespace {{ $labels.namespace }} has been down for more than 5 minutes."
 
     - alert: HyperSDKHighErrorRate
-      expr: rate(hypersdk_http_requests_total{status=~"5.."}[5m]) > 0.1
+      expr: rate(transiva_http_requests_total{status=~"5.."}[5m]) > 0.1
       for: 5m
       labels:
         severity: warning
@@ -49,7 +49,7 @@ spec:
     interval: 30s
     rules:
     - alert: HyperSDKJobFailureRateHigh
-      expr: rate(hypersdk_export_jobs_failed_total[15m]) > 0.5
+      expr: rate(transiva_export_jobs_failed_total[15m]) > 0.5
       for: 10m
       labels:
         severity: warning
@@ -59,7 +59,7 @@ spec:
         description: "HyperSDK is experiencing high job failure rate ({{ $value }} failures/sec) in namespace {{ $labels.namespace }}."
 
     - alert: HyperSDKJobQueueBacklog
-      expr: hypersdk_export_jobs_queued > 20
+      expr: transiva_export_jobs_queued > 20
       for: 30m
       labels:
         severity: warning
@@ -69,7 +69,7 @@ spec:
         description: "HyperSDK has {{ $value }} jobs queued for more than 30 minutes in namespace {{ $labels.namespace }}."
 
     - alert: HyperSDKJobStuck
-      expr: hypersdk_export_job_duration_seconds{quantile="0.99"} > 7200
+      expr: transiva_export_job_duration_seconds{quantile="0.99"} > 7200
       for: 15m
       labels:
         severity: warning
@@ -128,7 +128,7 @@ spec:
     interval: 30s
     rules:
     - alert: HyperSDKProviderConnectionFailure
-      expr: hypersdk_provider_connection_errors_total > 10
+      expr: transiva_provider_connection_errors_total > 10
       for: 5m
       labels:
         severity: warning
@@ -138,7 +138,7 @@ spec:
         description: "HyperSDK is experiencing connection failures to {{ $labels.provider }} ({{ $value }} errors)."
 
     - alert: HyperSDKProviderAuthenticationFailure
-      expr: rate(hypersdk_provider_auth_errors_total[5m]) > 0
+      expr: rate(transiva_provider_auth_errors_total[5m]) > 0
       for: 2m
       labels:
         severity: critical
@@ -154,7 +154,7 @@ spec:
     interval: 30s
     rules:
     - alert: HyperSDKAPIHighLatency
-      expr: histogram_quantile(0.99, rate(hypersdk_http_request_duration_seconds_bucket[5m])) > 2
+      expr: histogram_quantile(0.99, rate(transiva_http_request_duration_seconds_bucket[5m])) > 2
       for: 10m
       labels:
         severity: warning
@@ -164,7 +164,7 @@ spec:
         description: "HyperSDK API p99 latency is {{ $value }}s in namespace {{ $labels.namespace }}."
 
     - alert: HyperSDKAPIRateLimitExceeded
-      expr: rate(hypersdk_rate_limit_exceeded_total[5m]) > 1
+      expr: rate(transiva_rate_limit_exceeded_total[5m]) > 1
       for: 5m
       labels:
         severity: info
@@ -180,7 +180,7 @@ spec:
     interval: 30s
     rules:
     - alert: HyperSDKDatabaseSlowQueries
-      expr: hypersdk_database_query_duration_seconds{quantile="0.99"} > 1
+      expr: transiva_database_query_duration_seconds{quantile="0.99"} > 1
       for: 10m
       labels:
         severity: warning
@@ -190,7 +190,7 @@ spec:
         description: "HyperSDK database p99 query latency is {{ $value }}s in namespace {{ $labels.namespace }}."
 
     - alert: HyperSDKDatabaseConnectionPoolExhausted
-      expr: hypersdk_database_connections_in_use >= hypersdk_database_connections_max
+      expr: transiva_database_connections_in_use >= transiva_database_connections_max
       for: 5m
       labels:
         severity: critical

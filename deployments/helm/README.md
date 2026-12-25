@@ -1,18 +1,14 @@
-# HyperSDK Helm Charts - Complete Deployment Solution
+# Transiva Helm Charts - Complete Deployment Solution
 
-Enterprise-grade Helm charts and comprehensive documentation for deploying HyperSDK on Kubernetes and OpenShift.
+Enterprise-grade Helm charts and comprehensive documentation for deploying Transiva on Kubernetes and OpenShift.
 
 ## 🚀 Quick Start
 
 ### 30-Second Installation
 
 ```bash
-# Install from Helm repository
-helm repo add transiva https://ssahani.github.io/transiva/helm-charts
-helm install transiva transiva/transiva --namespace transiva --create-namespace
-
-# Or from OCI registry
-helm install transiva oci://ghcr.io/ssahani/charts/transiva --version 0.2.0 \
+# Install from the OCI registry
+helm install transiva oci://ghcr.io/zyvorai/charts/transiva --version 0.2.0 \
   --namespace transiva --create-namespace
 ```
 
@@ -20,8 +16,8 @@ helm install transiva oci://ghcr.io/ssahani/charts/transiva --version 0.2.0 \
 
 ```bash
 # Install with OpenShift-specific configuration
-helm install transiva transiva/transiva \
-  -f https://raw.githubusercontent.com/ssahani/transiva/main/deployments/helm/transiva/examples/openshift-values.yaml \
+helm install transiva oci://ghcr.io/zyvorai/charts/transiva \
+  -f https://raw.githubusercontent.com/zyvorai/zyvor-transiva/main/deployments/helm/transiva/examples/openshift-values.yaml \
   --namespace transiva --create-namespace
 
 # Access via Route
@@ -65,17 +61,10 @@ See [OPERATIONAL-EXCELLENCE.md](OPERATIONAL-EXCELLENCE.md) for the complete inde
 
 ## 🏗️ Installation Methods
 
-### 1. Helm Repository
+### 1. OCI Registry
 
 ```bash
-helm repo add transiva https://ssahani.github.io/transiva/helm-charts
-helm install transiva transiva/transiva -n transiva --create-namespace
-```
-
-### 2. OCI Registry
-
-```bash
-helm install transiva oci://ghcr.io/ssahani/charts/transiva --version 0.2.0
+helm install transiva oci://ghcr.io/zyvorai/charts/transiva --version 0.2.0
 ```
 
 ### 3. GitOps (ArgoCD)
@@ -85,7 +74,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 spec:
   source:
-    repoURL: oci://ghcr.io/ssahani/charts
+    repoURL: oci://ghcr.io/zyvorai/charts
     chart: transiva
   syncPolicy:
     automated: {}
@@ -105,7 +94,7 @@ spec:
 ### 5. Local Chart
 
 ```bash
-git clone https://github.com/zyvorai/transiva.git
+git clone https://github.com/zyvorai/zyvor-transiva.git
 helm install transiva ./transiva/deployments/helm/transiva
 ```
 
@@ -126,7 +115,7 @@ helm install transiva ./transiva/deployments/helm/transiva
 
 ```bash
 k3d cluster create transiva
-helm install transiva ./transiva -f transiva/examples/k3d-values.yaml -n transiva --create-namespace
+helm install transiva deployments/helm/transiva -f deployments/helm/transiva/examples/k3d-values.yaml -n transiva --create-namespace
 kubectl port-forward -n transiva svc/transiva 8080:8080
 ```
 
@@ -134,13 +123,13 @@ kubectl port-forward -n transiva svc/transiva 8080:8080
 
 ```bash
 gcloud container clusters create transiva-prod --num-nodes=3
-helm install transiva transiva/transiva -f transiva/examples/gke-values.yaml -n transiva --create-namespace
+helm install transiva oci://ghcr.io/zyvorai/charts/transiva -f deployments/helm/transiva/examples/gke-values.yaml -n transiva --create-namespace
 ```
 
 ### Enable Monitoring
 
 ```bash
-helm upgrade transiva transiva/transiva \
+helm upgrade transiva oci://ghcr.io/zyvorai/charts/transiva \
   --set monitoring.serviceMonitor.enabled=true \
   --set monitoring.prometheusRule.enabled=true
 ```
@@ -148,7 +137,7 @@ helm upgrade transiva transiva/transiva \
 ### Upgrade Safely
 
 ```bash
-helm upgrade transiva transiva/transiva -f values.yaml
+helm upgrade transiva oci://ghcr.io/zyvorai/charts/transiva -f values.yaml
 helm rollback transiva  # if needed
 ```
 

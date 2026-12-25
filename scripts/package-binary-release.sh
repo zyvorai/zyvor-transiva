@@ -28,7 +28,7 @@ done
 
 # shellcheck source=lib/deploy-common.sh
 source "${SCRIPT_DIR}/lib/deploy-common.sh"
-hypersdk_build_metadata "${REPO_DIR}"
+transiva_build_metadata "${REPO_DIR}"
 VERSION="${HYPERSDK_PACKAGE_VERSION:-${HYPERSDK_VERSION:-dev}}"
 ARTIFACT="transiva-${VERSION}-linux-amd64"
 
@@ -39,7 +39,7 @@ if $DO_BUILD; then
         mkdir -p daemon/dashboard/static-react
         printf '%s\n' '<!DOCTYPE html><html><body>Dashboard disabled</body></html>' > daemon/dashboard/static-react/index.html
     else
-        hypersdk_build_dashboard "${REPO_DIR}"
+        transiva_build_dashboard "${REPO_DIR}"
     fi
     make build-daemon build-export
     make build-ctl || echo "WARN: hyperctl build skipped"
@@ -50,8 +50,8 @@ source "${SCRIPT_DIR}/lib/package-hypersdk-client-bundle.sh"
 
 STAGE="${OUT_DIR}/${ARTIFACT}"
 echo "Assemble user bundle → ${OUT_DIR}/${ARTIFACT}.tar.gz"
-package_hypersdk_client_bundle "${STAGE}" "${REPO_DIR}" "${VERSION}"
-package_hypersdk_client_tarball "${OUT_DIR}" "${ARTIFACT}" "${STAGE}"
+package_transiva_client_bundle "${STAGE}" "${REPO_DIR}" "${VERSION}"
+package_transiva_client_tarball "${OUT_DIR}" "${ARTIFACT}" "${STAGE}"
 ls -lh "${OUT_DIR}/${ARTIFACT}.tar.gz"
 ls -1 "${STAGE}/bin" | head -10
 echo "Done: ${OUT_DIR}/${ARTIFACT}.tar.gz"

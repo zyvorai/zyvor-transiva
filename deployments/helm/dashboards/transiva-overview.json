@@ -143,7 +143,7 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "rate(hypersdk_http_requests_total[5m])",
+          "expr": "rate(transiva_http_requests_total[5m])",
           "legendFormat": "{{method}} {{path}}",
           "refId": "A"
         }
@@ -239,17 +239,17 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "sum(rate(hypersdk_http_requests_total{status=~\"2..\"}[5m])) / sum(rate(hypersdk_http_requests_total[5m])) * 100",
+          "expr": "sum(rate(transiva_http_requests_total{status=~\"2..\"}[5m])) / sum(rate(transiva_http_requests_total[5m])) * 100",
           "legendFormat": "2xx Success",
           "refId": "A"
         },
         {
-          "expr": "sum(rate(hypersdk_http_requests_total{status=~\"4..\"}[5m])) / sum(rate(hypersdk_http_requests_total[5m])) * 100",
+          "expr": "sum(rate(transiva_http_requests_total{status=~\"4..\"}[5m])) / sum(rate(transiva_http_requests_total[5m])) * 100",
           "legendFormat": "4xx Client Error",
           "refId": "B"
         },
         {
-          "expr": "sum(rate(hypersdk_http_requests_total{status=~\"5..\"}[5m])) / sum(rate(hypersdk_http_requests_total[5m])) * 100",
+          "expr": "sum(rate(transiva_http_requests_total{status=~\"5..\"}[5m])) / sum(rate(transiva_http_requests_total[5m])) * 100",
           "legendFormat": "5xx Server Error",
           "refId": "C"
         }
@@ -329,17 +329,17 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "histogram_quantile(0.50, rate(hypersdk_http_request_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.50, rate(transiva_http_request_duration_seconds_bucket[5m]))",
           "legendFormat": "p50",
           "refId": "A"
         },
         {
-          "expr": "histogram_quantile(0.95, rate(hypersdk_http_request_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.95, rate(transiva_http_request_duration_seconds_bucket[5m]))",
           "legendFormat": "p95",
           "refId": "B"
         },
         {
-          "expr": "histogram_quantile(0.99, rate(hypersdk_http_request_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.99, rate(transiva_http_request_duration_seconds_bucket[5m]))",
           "legendFormat": "p99",
           "refId": "C"
         }
@@ -397,7 +397,7 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "hypersdk_active_jobs",
+          "expr": "transiva_active_jobs",
           "refId": "A"
         }
       ],
@@ -472,12 +472,12 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "increase(hypersdk_jobs_completed_total{status=\"success\"}[1h])",
+          "expr": "increase(transiva_jobs_completed_total{status=\"success\"}[1h])",
           "legendFormat": "Success",
           "refId": "A"
         },
         {
-          "expr": "increase(hypersdk_jobs_completed_total{status=\"failed\"}[1h])",
+          "expr": "increase(transiva_jobs_completed_total{status=\"failed\"}[1h])",
           "legendFormat": "Failed",
           "refId": "B"
         }
@@ -557,17 +557,17 @@
       "pluginVersion": "9.0.0",
       "targets": [
         {
-          "expr": "histogram_quantile(0.50, rate(hypersdk_export_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.50, rate(transiva_export_duration_seconds_bucket[5m]))",
           "legendFormat": "p50",
           "refId": "A"
         },
         {
-          "expr": "histogram_quantile(0.95, rate(hypersdk_export_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.95, rate(transiva_export_duration_seconds_bucket[5m]))",
           "legendFormat": "p95",
           "refId": "B"
         },
         {
-          "expr": "histogram_quantile(0.99, rate(hypersdk_export_duration_seconds_bucket[5m]))",
+          "expr": "histogram_quantile(0.99, rate(transiva_export_duration_seconds_bucket[5m]))",
           "legendFormat": "p99",
           "refId": "C"
         }
@@ -792,7 +792,7 @@
   },
   "timepicker": {},
   "timezone": "",
-  "title": "HyperSDK Overview",
+  "title": "Transiva Overview",
   "uid": "transiva-overview",
   "version": 1,
   "weekStart": ""

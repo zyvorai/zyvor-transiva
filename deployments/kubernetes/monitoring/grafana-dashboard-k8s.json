@@ -254,7 +254,7 @@
       "pluginVersion": "8.0.0",
       "targets": [
         {
-          "expr": "hypersdk_active_jobs",
+          "expr": "transiva_active_jobs",
           "refId": "A"
         }
       ],
@@ -306,7 +306,7 @@
       "pluginVersion": "8.0.0",
       "targets": [
         {
-          "expr": "hypersdk_total_jobs",
+          "expr": "transiva_total_jobs",
           "refId": "A"
         }
       ],
@@ -443,7 +443,7 @@
       "pluginVersion": "8.0.0",
       "targets": [
         {
-          "expr": "rate(hypersdk_http_requests_total[5m])",
+          "expr": "rate(transiva_http_requests_total[5m])",
           "legendFormat": "{{method}} {{path}}",
           "refId": "A"
         }

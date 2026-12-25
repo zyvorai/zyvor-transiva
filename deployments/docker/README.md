@@ -306,13 +306,13 @@ Access Prometheus at http://localhost:9090 and try these queries:
 
 ```promql
 # Request rate
-rate(hypersdk_http_requests_total[5m])
+rate(transiva_http_requests_total[5m])
 
 # Export jobs
-hypersdk_export_jobs_queued
-hypersdk_export_jobs_running
-hypersdk_export_jobs_completed_total
-hypersdk_export_jobs_failed_total
+transiva_export_jobs_queued
+transiva_export_jobs_running
+transiva_export_jobs_completed_total
+transiva_export_jobs_failed_total
 
 # Resource usage
 process_resident_memory_bytes

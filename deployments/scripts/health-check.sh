@@ -4,7 +4,7 @@
 set -euo pipefail
 
 # ==============================================================================
-# HyperSDK Health Check Script
+# Transiva Health Check Script
 # Validates deployment health across different environments
 # ==============================================================================
 
@@ -52,7 +52,7 @@ usage() {
     cat << EOF
 Usage: $0 [MODE] [OPTIONS]
 
-Health check for HyperSDK deployment
+Health check for Transiva deployment
 
 MODES:
     docker         Check Docker/Docker Compose deployment (default)
@@ -114,7 +114,7 @@ check_docker() {
     fi
 
     # Check hypervisord health endpoint
-    log_check "HyperSDK API health"
+    log_check "Transiva API health"
     if curl -sf http://localhost:8080/health > /dev/null; then
         check_success "API health endpoint responding"
     else
@@ -183,7 +183,7 @@ check_podman() {
     fi
 
     # Check health endpoint
-    log_check "HyperSDK API health"
+    log_check "Transiva API health"
     if curl -sf http://localhost:8080/health > /dev/null; then
         check_success "API health endpoint responding"
     else

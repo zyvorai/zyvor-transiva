@@ -97,7 +97,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hypersdk_memory_bytes",
+          "expr": "transiva_memory_bytes",
           "legendFormat": "Memory Usage",
           "refId": "A"
         }
@@ -195,7 +195,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hypersdk_cpu_usage_percent",
+          "expr": "transiva_cpu_usage_percent",
           "legendFormat": "CPU Usage",
           "refId": "A"
         }
@@ -291,7 +291,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hypersdk_goroutines",
+          "expr": "transiva_goroutines",
           "legendFormat": "Goroutines",
           "refId": "A"
         }
@@ -379,7 +379,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hypersdk_active_connections",
+          "expr": "transiva_active_connections",
           "legendFormat": "Active Connections",
           "refId": "A"
         },
@@ -388,7 +388,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hypersdk_websocket_clients",
+          "expr": "transiva_websocket_clients",
           "legendFormat": "WebSocket Clients",
           "refId": "B"
         }
@@ -492,7 +492,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(hypersdk_http_requests_total[1m])",
+          "expr": "rate(transiva_http_requests_total[1m])",
           "legendFormat": "Request Rate",
           "refId": "A"
         },
@@ -501,7 +501,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "rate(hypersdk_http_errors_total[1m])",
+          "expr": "rate(transiva_http_errors_total[1m])",
           "legendFormat": "Error Rate",
           "refId": "B"
         }
@@ -597,7 +597,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "histogram_quantile(0.50, rate(hypersdk_http_response_time_seconds_bucket[5m])) * 1000",
+          "expr": "histogram_quantile(0.50, rate(transiva_http_response_time_seconds_bucket[5m])) * 1000",
           "legendFormat": "p50",
           "refId": "A"
         },
@@ -606,7 +606,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "histogram_quantile(0.95, rate(hypersdk_http_response_time_seconds_bucket[5m])) * 1000",
+          "expr": "histogram_quantile(0.95, rate(transiva_http_response_time_seconds_bucket[5m])) * 1000",
           "legendFormat": "p95",
           "refId": "B"
         },
@@ -615,7 +615,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "histogram_quantile(0.99, rate(hypersdk_http_response_time_seconds_bucket[5m])) * 1000",
+          "expr": "histogram_quantile(0.99, rate(transiva_http_response_time_seconds_bucket[5m])) * 1000",
           "legendFormat": "p99",
           "refId": "C"
         }

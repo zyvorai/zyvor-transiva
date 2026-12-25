@@ -89,7 +89,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hypersdk_jobs_active",
+          "expr": "transiva_jobs_active",
           "refId": "A",
           "legendFormat": "Active Jobs"
         },
@@ -98,7 +98,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "hypersdk_queue_length",
+          "expr": "transiva_queue_length",
           "refId": "B",
           "legendFormat": "Queue Length"
         }
