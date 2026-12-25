@@ -23,7 +23,7 @@ If it saved you a licence renewal, a ⭐ helps more people find it.
 
 | | |
 |---|---|
-| **Production / Platform** | [Book a demo](https://zyvor.dev/schedule?utm_source=github&utm_medium=transiva&utm_campaign=readme_footer) · [30-day PoC](https://zyvor.dev/poc?utm_source=github&utm_medium=transiva&utm_campaign=readme_footer) · [sales@zyvor.dev](mailto:sales@zyvor.dev) |
+| **Production / Platform** | [sales@zyvor.dev](mailto:sales@zyvor.dev) |
 | **Issues** | [GitHub Issues](https://github.com/zyvorai/zyvor-transiva/issues) |
 | **General** | [info@zyvor.dev](mailto:info@zyvor.dev) |
 
