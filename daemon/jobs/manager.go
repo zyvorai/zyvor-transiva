@@ -25,6 +25,9 @@ const (
 	shutdownTimeout = 30 * time.Second
 )
 
+// Version is the daemon version reported by GetStatus; hypervisord sets it at startup.
+var Version = "0.0.1"
+
 // Manager handles job lifecycle and execution
 type Manager struct {
 	jobs            map[string]*models.Job
@@ -282,7 +285,7 @@ func (m *Manager) GetStatus() *models.DaemonStatus {
 	}
 
 	return &models.DaemonStatus{
-		Version:       "0.0.1",
+		Version:       Version,
 		Uptime:        time.Since(m.startTime).String(),
 		TotalJobs:     len(m.jobs),
 		RunningJobs:   running,

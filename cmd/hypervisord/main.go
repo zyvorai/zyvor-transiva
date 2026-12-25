@@ -30,10 +30,10 @@ import (
 	"github.com/zyvorai/transiva/providers/vsphere"
 )
 
-const (
-	defaultAddr = "localhost:8080"
-	version     = "0.0.1"
-)
+const defaultAddr = "localhost:8080"
+
+// version is set at build time with -ldflags "-X main.version=..."; -X cannot set a const.
+var version = "0.0.1"
 
 func main() {
 	// Parse flags
@@ -44,6 +44,9 @@ func main() {
 	noAuth := flag.Bool("no-auth", false, "DEVELOPMENT ONLY: do not require sign-in or an API key for the API (also TRANSIVA_DISABLE_AUTH=1)")
 	versionFlag := flag.Bool("version", false, "Show version and exit")
 	flag.Parse()
+
+	// /status and the build info metric report the same version as --version.
+	jobs.Version = version
 
 	if *versionFlag {
 		fmt.Printf("hypervisord version %s\n", version)
