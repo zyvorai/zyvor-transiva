@@ -10,6 +10,8 @@
 
 </div>
 
+Transiva is for teams moving virtual machines off VMware vSphere or Nutanix AHV: it discovers them and exports their disks, one at a time from a CLI or as jobs from a daemon with a REST API and web dashboard. Converting the disks to run on KVM is a separate step.
+
 ![Export with Transiva, convert with h2kvm](docs/ux/readme-how-it-works.jpg)
 
 ## Web dashboard
