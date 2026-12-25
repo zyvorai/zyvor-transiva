@@ -25,4 +25,4 @@ This repository proves the export. **[Transiva Platform](https://zyvor.dev/trans
 | **Dashboard** | Export and jobs | **Redesigned**, light and dark: migrate, infrastructure, observe |
 | **Support** | GitHub Issues | **Enterprise subscription** with response targets, up to 24x7 critical intake |
 
-Both editions use the Zyvor Production Licence v2.0: production use needs a paid order. Plans: [docs/SUBSCRIPTION-MODEL.md](SUBSCRIPTION-MODEL.md).
+Both editions use the Zyvor Production Licence v2.0: production use needs a paid order beyond the free grants of the [Free Use Addendum](https://github.com/zyvorai/zyvor-transiva/blob/main/FREE-USE-ADDENDUM.md). Plans: [docs/SUBSCRIPTION-MODEL.md](SUBSCRIPTION-MODEL.md).

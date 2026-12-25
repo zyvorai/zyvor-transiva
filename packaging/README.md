@@ -333,7 +333,7 @@ For issues or questions:
 
 ## License
 
-Zyvor Production Licence v2.0 (LicenseRef-Zyvor-Production-2.0). See the repository LICENSE. A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0.
+Zyvor Production Licence v2.0 (LicenseRef-Zyvor-Production-2.0). See the repository LICENSE. Under the [Free Use Addendum](https://github.com/zyvorai/zyvor-transiva/blob/main/FREE-USE-ADDENDUM.md), evaluation is free for 60 days on any number of nodes (no production use), and use on up to 3 nodes for your own internal operations, production included, is free; beyond that a paid Order is needed.
 ## Contributing
 
 Please contact sales@zyvor.dev before sending a contribution; contributions are accepted only under the terms of the [Zyvor Production Licence v2.0](../LICENSE).

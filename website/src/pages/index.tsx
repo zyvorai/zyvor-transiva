@@ -207,7 +207,7 @@ function Enterprise() {
             </tbody>
           </table>
         </div>
-        <p className="zv-note">Both editions use the Zyvor Production Licence v2.0: production use needs a paid order.</p>
+        <p className="zv-note">Both editions use the Zyvor Production Licence v2.0: production use needs a paid order beyond the free grants of the Free Use Addendum.</p>
         <Actions>
           <Btn to="https://zyvor.dev/pricing" variant="ghost">
             See pricing
@@ -228,7 +228,7 @@ function Open() {
             Zyvor Production Licence v2.0. <Grad>No phone-home.</Grad>
           </>
         }
-        lede="No agent in the guest. Source, Dockerfiles and RPM packaging. Two source hypervisors, CLI and REST; a commercial license is required for production use."
+        lede="No agent in the guest. Source, Dockerfiles and RPM packaging. Two source hypervisors, CLI and REST; a commercial license is required beyond the free grants of the Free Use Addendum for production use."
       />
       <Actions>
         <Btn to="https://zyvor.dev/pricing">See pricing</Btn>
