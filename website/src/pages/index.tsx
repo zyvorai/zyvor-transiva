@@ -8,7 +8,6 @@ import {
   Band,
   Bento,
   Btn,
-  CtaBand,
   Grad,
   Headline,
   List,
@@ -210,7 +209,6 @@ function Enterprise() {
         </div>
         <p className="zv-note">Both editions use the Zyvor Production Licence v2.0: production use needs a paid order.</p>
         <Actions>
-          <Btn to="https://zyvor.dev/contact?intent=demo&utm_source=github-pages&utm_medium=transiva">Book a Platform demo</Btn>
           <Btn to="https://zyvor.dev/pricing" variant="ghost">
             See pricing
           </Btn>
@@ -255,12 +253,6 @@ export default function Home(): ReactNode {
         <Flow />
         <Enterprise />
         <Open />
-        <CtaBand title="Start with one VM." lede="Prove the export in your own lab, then plan the wave.">
-          <Btn to="https://zyvor.dev/poc?utm_source=github-pages&utm_medium=transiva">Start a 30-day PoC</Btn>
-          <Btn to="https://zyvor.dev/contact?intent=demo&utm_source=github-pages&utm_medium=transiva" variant="ghost">
-            Book a Platform demo
-          </Btn>
-        </CtaBand>
       </main>
     </Layout>
   );
