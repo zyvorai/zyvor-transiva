@@ -5,31 +5,11 @@ All notable changes to Transiva are recorded here. The format follows
 
 ## [Unreleased]
 
-- Export directories are created with mode 0750 (was 0755), so other local users can no longer read exported disks. A service that reads exports must share the daemon's group.
-- The Helm chart defaults to image 0.2.1; 0.2.0 could not start. `chunk_size` renders as an integer.
-- The production Kustomize overlay applies again (`DOWNLOAD_WORKERS` was set twice) and uses 5 workers.
+## [0.3.0] - 2026-12-25
 
 ### Added
 - Prometheus metrics at `/metrics` on the API port, behind API authentication. Scrapers send the API key as `Authorization: Bearer <key>` or `X-API-Key`. On by default; turn off with `metrics.enabled: false` or `TRANSIVA_METRICS_ENABLED=false`.
 - Export job metrics (`transiva_jobs_total`, `transiva_job_duration_seconds`, `transiva_active_jobs`) are now recorded.
-
-### Removed
-- **Breaking:** the `ctl` export method, which ran a `hyperctl` binary from `PATH` if one was installed. `hyperctl` is not part of this repository. Jobs now use `govc`, `ovftool` or the built-in web method; a job that asks for `ctl` falls back to the default with a warning. `/capabilities` no longer lists it, and its priority numbers shift to 1-3.
-- **Breaking:** the Go package `cmd/completion` (shell completions for `hyperctl`), `exporters.CTLExporter` and `capabilities.ExportMethodCTL`.
-- **Breaking:** port 8081 in the Helm chart (`service.metricsPort`, `config.metricsAddr`), the Kubernetes manifests and the compose files. Nothing ever listened on it.
-
-### Fixed
-- The `transiva-hypervisord` image could not start: a musl binary on a glibc base. It is now linked statically.
-- Helm chart release: the chart directory did not match what the tests and workflows expected.
-- Helm chart: the pod never started, because the permissions init container needs root under `runAsNonRoot`.
-- Config files: `vcenter_url`, `daemon_addr`, `download_workers`, `chunk_size`, `retry_*`, `log_level`, `progress_style`, `show_eta`, `refresh_rate` and `connection_pool` were silently ignored.
-- The web dashboard is compiled into the daemon, so it is served from any working directory and from the container image.
-- Build, install and packaging scripts no longer refer to commands that are not in this repository.
-- SDK examples failed: `ExportFormat` was not exported from the Python package, and TypeScript exported `JobStatus`, `ExportFormat` and `ExportMethod` as types only.
-- `make docker-build` built a command that does not exist.
-- `Dockerfile.transivad` produced a binary that could not start on its base image.
-
-### Added
 - `linux/arm64` container images alongside `linux/amd64`. The Dockerfiles now need BuildKit.
 
 ### Changed
@@ -39,8 +19,38 @@ All notable changes to Transiva are recorded here. The format follows
 - **Breaking:** manifests record `transiva_version` instead of `hypersdk_version`. Old manifests are still read. Go: `ManifestMetadata.TransivaVersion`, `nutanix.ClientConfigFromTransiva`.
 - Environment variables are now `TRANSIVA_*`. The old `HYPERSDK_*` names still work and are deprecated.
 - `cmd/transiva-dashboard`, `cmd/transiva-operator`, the CRD files and the Grafana dashboard files are renamed to match.
-- **Breaking:** Prometheus metrics are renamed from `hypersdk_*` to `transiva_*`. Update dashboards and alerts.
 - The bundled alerts and Grafana dashboards query only metrics the daemon exports; rules and panels for others were removed.
+- Export directories are created with mode 0750 (was 0755), so other local users can no longer read exported disks. A service that reads exports must share the daemon's group.
+- This release is covered by the [Free Use Addendum](FREE-USE-ADDENDUM.md): a 60-day evaluation and a free tier of up to 3 nodes.
+
+### Removed
+- **Breaking:** the `ctl` export method, which ran a `hyperctl` binary from `PATH` if one was installed. `hyperctl` is not part of this repository. Jobs now use `govc`, `ovftool` or the built-in web method; a job that asks for `ctl` falls back to the default with a warning. `/capabilities` no longer lists it, and its priority numbers shift to 1-3.
+- **Breaking:** the Go package `cmd/completion` (shell completions for `hyperctl`), `exporters.CTLExporter` and `capabilities.ExportMethodCTL`.
+- **Breaking:** port 8081 in the Helm chart (`service.metricsPort`, `config.metricsAddr`), the Kubernetes manifests and the compose files. Nothing ever listened on it.
+
+### Fixed
+- Config files: `vcenter_url`, `daemon_addr`, `download_workers`, `chunk_size`, `retry_*`, `log_level`, `progress_style`, `show_eta`, `refresh_rate` and `connection_pool` were silently ignored.
+- The web dashboard is compiled into the daemon, so it is served from any working directory and from the container image.
+- Build, install and packaging scripts no longer refer to commands that are not in this repository.
+- SDK examples failed: `ExportFormat` was not exported from the Python package, and TypeScript exported `JobStatus`, `ExportFormat` and `ExportMethod` as types only.
+- `make docker-build` built a command that does not exist.
+- `Dockerfile.transivad` produced a binary that could not start on its base image.
+- `chunk_size` renders as an integer in the Helm chart, which now defaults to image 0.3.0.
+- The production Kustomize overlay applies again (`DOWNLOAD_WORKERS` was set twice) and uses 5 workers.
+- `hypervisord` reports the version it was built from; every build used to report 0.0.1.
+
+### Security
+- `golang.org/x/net` updated to 0.64.0 (CVE-2026-97044).
+
+## [0.2.1] - 2026-12-25
+
+### Fixed
+- The `transiva-hypervisord` image could not start: a musl binary on a glibc base. It is now linked statically.
+- Helm chart release: the chart directory did not match what the tests and workflows expected.
+- Helm chart: the pod never started, because the permissions init container needs root under `runAsNonRoot`.
+
+### Changed
+- **Breaking:** Prometheus metrics are renamed from `hypersdk_*` to `transiva_*`. Update dashboards and alerts.
 - The chart is published only to `oci://ghcr.io/zyvorai/charts/transiva`, and its image tag defaults to the chart's app version.
 
 ## [0.2.0] - 2026-12-24
