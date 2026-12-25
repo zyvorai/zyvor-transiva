@@ -137,7 +137,7 @@ func NewEnhancedServer(manager *jobs.Manager, detector *capabilities.Detector, l
 	log.Info("job scheduler enabled")
 
 	// Set build info for metrics
-	metrics.SetBuildInfo("0.0.1", runtime.Version())
+	metrics.SetBuildInfo(jobs.Version, runtime.Version())
 
 	// Initialize WebSocket hub with shutdown context
 	es.wsHub = NewWSHub()
