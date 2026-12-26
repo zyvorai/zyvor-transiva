@@ -625,23 +625,43 @@ func TestIsFull(t *testing.T) {
 }
 
 func TestGetMetrics(t *testing.T) {
+	// A single worker held inside its handler, so that the second job stays
+	// queued while the metrics are read.
+	started := make(chan struct{}, 2)
+	release := make(chan struct{})
 	handler := func(ctx context.Context, job *Job) error {
+		started <- struct{}{}
+		<-release
 		return nil
 	}
 
-	queue, _ := NewQueue(DefaultConfig(), handler)
-	defer func() { _ = queue.Shutdown(context.Background()) }()
+	config := DefaultConfig()
+	config.MaxWorkers = 1
 
-	_ = queue.Enqueue(&Job{ID: "test", Priority: PriorityNormal})
+	queue, _ := NewQueue(config, handler)
+	defer func() { _ = queue.Shutdown(context.Background()) }()
+	defer close(release)
+
+	_ = queue.Enqueue(&Job{ID: "running", Priority: PriorityNormal})
+	select {
+	case <-started:
+	case <-time.After(5 * time.Second):
+		t.Fatal("worker did not start the first job")
+	}
+	_ = queue.Enqueue(&Job{ID: "waiting", Priority: PriorityNormal})
 
 	metrics := queue.GetMetrics()
 
-	if metrics.JobsEnqueued != 1 {
-		t.Errorf("expected 1 enqueued job, got %d", metrics.JobsEnqueued)
+	if metrics.JobsEnqueued != 2 {
+		t.Errorf("expected 2 enqueued jobs, got %d", metrics.JobsEnqueued)
 	}
 
-	if metrics.CurrentQueueSize <= 0 {
-		t.Errorf("expected positive queue size, got %d", metrics.CurrentQueueSize)
+	if metrics.CurrentQueueSize != 1 {
+		t.Errorf("expected queue size 1, got %d", metrics.CurrentQueueSize)
+	}
+
+	if metrics.ActiveWorkers != 1 {
+		t.Errorf("expected 1 active worker, got %d", metrics.ActiveWorkers)
 	}
 }
 
