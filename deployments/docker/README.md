@@ -13,6 +13,7 @@ printf 'database_path: /data/transiva.db\n' > config/config.yaml
 
 cat > .env <<EOF
 TRANSIVA_API_KEY=$(openssl rand -hex 24)
+GRAFANA_PASSWORD=$(openssl rand -hex 16)
 GOVC_URL=https://vcenter.example.com/sdk
 GOVC_USERNAME=administrator@vsphere.local
 GOVC_PASSWORD=your-password

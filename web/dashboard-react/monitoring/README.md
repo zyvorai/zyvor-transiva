@@ -7,10 +7,10 @@ Complete monitoring and observability solution for Transiva using Prometheus, Gr
 ```bash
 # Start the monitoring stack
 cd monitoring
-docker-compose up -d
+GRAFANA_PASSWORD=<a password> docker-compose up -d
 
 # Access dashboards
-# Grafana: http://localhost:3000 (admin/admin)
+# Grafana: http://localhost:3000 (user admin, password GRAFANA_PASSWORD; an existing volume keeps its old one)
 # Prometheus: http://localhost:9090
 # AlertManager: http://localhost:9093
 ```
