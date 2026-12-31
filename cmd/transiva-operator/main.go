@@ -35,13 +35,18 @@ const (
 
 func main() {
 	// Parse flags
-	kubeconfig := flag.String("kubeconfig", "", "Path to kubeconfig file (optional, uses in-cluster config by default)")
 	masterURL := flag.String("master", "", "Kubernetes master URL (optional)")
 	namespace := flag.String("namespace", "", "Namespace to watch (optional, watches all namespaces by default)")
 	workers := flag.Int("workers", 3, "Number of worker threads per controller")
 	logLevel := flag.String("log-level", "info", "Log level (debug, info, warn, error)")
 	versionFlag := flag.Bool("version", false, "Show version and exit")
+	// controller-runtime, linked in through the controllers, already registers --kubeconfig;
+	// defining it again panics at start.
+	if flag.Lookup("kubeconfig") == nil {
+		flag.String("kubeconfig", "", "Path to kubeconfig file (optional, uses in-cluster config by default)")
+	}
 	flag.Parse()
+	kubeconfig := flag.Lookup("kubeconfig").Value.String()
 
 	if *versionFlag {
 		fmt.Printf("transiva-operator version %s\n", version)
@@ -67,9 +72,9 @@ func main() {
 	// Build Kubernetes config
 	var config *rest.Config
 	var err error
-	if *kubeconfig != "" {
-		pterm.Info.Printfln("Using kubeconfig: %s", *kubeconfig)
-		config, err = clientcmd.BuildConfigFromFlags(*masterURL, *kubeconfig)
+	if kubeconfig != "" {
+		pterm.Info.Printfln("Using kubeconfig: %s", kubeconfig)
+		config, err = clientcmd.BuildConfigFromFlags(*masterURL, kubeconfig)
 	} else {
 		pterm.Info.Println("Using in-cluster configuration")
 		config, err = rest.InClusterConfig()

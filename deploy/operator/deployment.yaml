@@ -44,7 +44,9 @@ spec:
           type: RuntimeDefault
       containers:
         - name: operator
-          image: ghcr.io/ssahani/transiva-operator:v2.1.0
+          # Not published, and the operator does not yet run its controllers
+          # (deploy/helm/transiva-operator/README.md).
+          image: ghcr.io/zyvorai/transiva-operator:v2.1.0
           imagePullPolicy: IfNotPresent
           command:
             - /usr/local/bin/transiva-operator
