@@ -21,13 +21,13 @@ The daemon serves `/metrics` on its API port (8080), behind the same authenticat
 
 ```bash
 cd monitoring
-TRANSIVA_API_KEY=<the daemon's key> docker compose up -d
+TRANSIVA_API_KEY=<the daemon's key> GRAFANA_PASSWORD=<a password> docker compose up -d
 ```
 
 Prometheus scrapes `transiva:8080`, so run the daemon on the `transiva-monitoring` network under that name, or edit the target in `prometheus/`.
 
 Access the services:
-- **Grafana**: http://localhost:3000 (admin/admin)
+- **Grafana**: http://localhost:3000 (user `admin`, password `GRAFANA_PASSWORD`; an existing Grafana volume keeps its old password)
 - **Prometheus**: http://localhost:9090
 - **Alertmanager**: http://localhost:9093
 
