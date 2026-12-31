@@ -19,20 +19,16 @@ Helm chart for deploying the Transiva Kubernetes Operator - declarative VM backu
 - Helm 3.8+
 - Cluster admin permissions
 
+## Status
+
+**The operator does not work yet; do not deploy it for backups.** It connects to the cluster but does not start
+its controllers, so `BackupJob`, `BackupSchedule` and `RestoreJob` objects are never processed, and it serves no
+`/healthz` or `/readyz` on port 8081, so the chart's probes fail. No operator image is published either:
+`ghcr.io/zyvorai/transiva-operator` cannot be pulled, and there is no Helm repository.
+
 ## Installation
 
-### Quick Install
-
-```bash
-# Add Transiva Helm repository (when published)
-helm repo add transiva https://ssahani.github.io/transiva-helm-charts
-helm repo update
-
-# Install the chart
-helm install transiva-operator transiva/transiva-operator \
-  --namespace transiva-system \
-  --create-namespace
-```
+The notes below are for developing the chart.
 
 ### Install from Source
 
@@ -133,7 +129,7 @@ kubectl delete namespace transiva-system
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `operator.replicaCount` | Number of operator replicas | `1` |
-| `operator.image.repository` | Operator image repository | `ghcr.io/ssahani/transiva-operator` |
+| `operator.image.repository` | Operator image repository | `ghcr.io/zyvorai/transiva-operator` (not published) |
 | `operator.image.tag` | Operator image tag | `2.1.0` |
 | `operator.image.pullPolicy` | Image pull policy | `IfNotPresent` |
 | `operator.args.workers` | Worker threads per controller | `3` |

@@ -8,7 +8,8 @@ operator:
   replicaCount: 1
 
   image:
-    repository: ghcr.io/ssahani/transiva-operator
+    # Not published, and the operator does not yet run its controllers (see README.md).
+    repository: ghcr.io/zyvorai/transiva-operator
     pullPolicy: IfNotPresent
     # Overrides the image tag whose default is the chart appVersion
     tag: ""
