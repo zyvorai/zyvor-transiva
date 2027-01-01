@@ -1,4 +1,4 @@
-# Copyright 2026 Zyvor AI Labs · https://zyvor.dev
+# Copyright 2027 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 .PHONY: all build build-daemon build-all clean test test-quick test-short test-verbose bench \
         fmt vet lint lint-fix security check ci \
