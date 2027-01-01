@@ -5,6 +5,19 @@ All notable changes to Transiva are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2027-01-02
+
+### Security
+- **Breaking (Compose):** the Compose stacks no longer start Grafana with `admin`/`admin`; set `GRAFANA_PASSWORD` before `docker compose up`.
+- Cleared Trivy advisories in the documentation site's lockfile.
+
+### Fixed
+- The operator no longer panics at start on its flags, and dead image and Helm repository references are corrected.
+- `hyperexport` reports the version it was built from instead of `v0.2.0`.
+
+### Changed
+- Dependencies, toolchains and CI actions updated.
+
 ## [0.3.0] - 2026-12-25
 
 ### Added
