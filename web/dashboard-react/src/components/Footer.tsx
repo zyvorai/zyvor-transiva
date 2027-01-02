@@ -1,4 +1,4 @@
-// Copyright 2026 Zyvor AI Labs · https://zyvor.dev
+// Copyright 2027 Zyvor AI Labs · https://zyvor.dev
 // SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 
 import React from 'react';
@@ -29,7 +29,7 @@ export const Footer: React.FC = () => {
             zyvor.dev
           </a>
           {' · '}
-          <span style={{ color: '#f97316' }}>© 2026</span>
+          <span style={{ color: '#f97316' }}>© 2027</span>
         </p>
       </div>
       <div style={{
@@ -210,7 +210,7 @@ export const Footer: React.FC = () => {
           }}>
             <a href="https://zyvor.dev" target="_blank" rel="noopener noreferrer" style={{ color: '#f0583a', textDecoration: 'none' }}>zyvor.dev</a>
             {' · '}
-            <span style={{ color: '#f97316' }}>© 2026</span>
+            <span style={{ color: '#f97316' }}>© 2027</span>
           </p>
           <div style={{ display: 'flex', gap: '24px' }}>
             <a

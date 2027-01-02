@@ -1,5 +1,5 @@
 #!/bin/bash
-# Copyright 2026 Zyvor AI Labs · https://zyvor.dev
+# Copyright 2027 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 # RPM Build Script for h2kvm-daemon
 #
@@ -171,7 +171,7 @@ else
     cat > "$PACKAGE_DIR/LICENSE" << 'EOF'
 Zyvor Production Licence v2.0 (LicenseRef-Zyvor-Production-2.0)
 
-Copyright 2026 Zyvor AI Labs Private Limited
+Copyright 2027 Zyvor AI Labs Private Limited
 
 A 30-day trial is available on request from sales@zyvor.dev (a paid evaluation Order at no charge); production and any other use needs a paid Order under the Zyvor Production Licence v2.0.
 See https://github.com/zyvorai/zyvor-transiva/blob/main/LICENSE for the full text,

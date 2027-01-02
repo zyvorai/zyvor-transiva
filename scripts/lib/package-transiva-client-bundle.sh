@@ -1,4 +1,4 @@
-# Copyright 2026 Zyvor AI Labs · https://zyvor.dev
+# Copyright 2027 Zyvor AI Labs · https://zyvor.dev
 # SPDX-License-Identifier: LicenseRef-Zyvor-Production-2.0
 # shellcheck shell=bash
 # Assemble Transiva user tarball (shared by remote pack and GitHub release).
@@ -77,7 +77,7 @@ Transiva — 5-minute install
 
 More: README.txt
 
-Packaged by Zyvor — zyvor.dev · Transiva · © 2026
+Packaged by Zyvor — zyvor.dev · Transiva · © 2027
 QEOF
 
     if [[ -f "${build_dir}/scripts/zyvor-branding/ZYVOR_INSTALL.txt" ]]; then
