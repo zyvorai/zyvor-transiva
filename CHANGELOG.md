@@ -10,6 +10,8 @@ All notable changes to Transiva are recorded here. The format follows
 ### Security
 - **Breaking (Compose):** the Compose stacks no longer start Grafana with `admin`/`admin`; set `GRAFANA_PASSWORD` before `docker compose up`.
 - Cleared Trivy advisories in the documentation site's lockfile.
+- Updated the OpenTelemetry Go modules to 1.48.0.
+- Patched critical and high npm advisories in the web dashboard.
 
 ### Fixed
 - The operator no longer panics at start on its flags, and dead image and Helm repository references are corrected.
